@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="amd64">
+      <UniqueIdentifier>{6b9219d7-45ec-4317-a2f5-4ba192da9ddc}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <MASM Include="amd64\socket.swap.handle.asm">
+      <Filter>amd64</Filter>
+    </MASM>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="sockets.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="sockets.cpp" />
+  </ItemGroup>
+</Project>
