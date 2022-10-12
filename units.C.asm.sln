@@ -35,8 +35,6 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "memory", "memory\memory.vcx
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "message.channel", "message.channel\message.channel.vcxproj", "{4CAE6E57-F47B-464B-8DE6-BB2D63E8C741}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "mutexes", "mutexes\mutexes.vcxproj", "{05801566-39F5-4D34-9447-EA34E7FBCD9A}"
-EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "packet.queues", "packet.queues\packet.queues.vcxproj", "{E293E1EC-3D9B-40F8-B2C2-DF5A5CA7252A}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "prime.numbers", "prime.numbers\prime.numbers.vcxproj", "{59D1EE51-5F72-40C0-A5C4-AB699A8CC512}"
@@ -219,14 +217,6 @@ Global
 		{4CAE6E57-F47B-464B-8DE6-BB2D63E8C741}.Release|x64.Build.0 = Release|x64
 		{4CAE6E57-F47B-464B-8DE6-BB2D63E8C741}.Release|x86.ActiveCfg = Release|Win32
 		{4CAE6E57-F47B-464B-8DE6-BB2D63E8C741}.Release|x86.Build.0 = Release|Win32
-		{05801566-39F5-4D34-9447-EA34E7FBCD9A}.Debug|x64.ActiveCfg = Debug|x64
-		{05801566-39F5-4D34-9447-EA34E7FBCD9A}.Debug|x64.Build.0 = Debug|x64
-		{05801566-39F5-4D34-9447-EA34E7FBCD9A}.Debug|x86.ActiveCfg = Debug|Win32
-		{05801566-39F5-4D34-9447-EA34E7FBCD9A}.Debug|x86.Build.0 = Debug|Win32
-		{05801566-39F5-4D34-9447-EA34E7FBCD9A}.Release|x64.ActiveCfg = Release|x64
-		{05801566-39F5-4D34-9447-EA34E7FBCD9A}.Release|x64.Build.0 = Release|x64
-		{05801566-39F5-4D34-9447-EA34E7FBCD9A}.Release|x86.ActiveCfg = Release|Win32
-		{05801566-39F5-4D34-9447-EA34E7FBCD9A}.Release|x86.Build.0 = Release|Win32
 		{E293E1EC-3D9B-40F8-B2C2-DF5A5CA7252A}.Debug|x64.ActiveCfg = Debug|x64
 		{E293E1EC-3D9B-40F8-B2C2-DF5A5CA7252A}.Debug|x64.Build.0 = Debug|x64
 		{E293E1EC-3D9B-40F8-B2C2-DF5A5CA7252A}.Debug|x86.ActiveCfg = Debug|Win32
