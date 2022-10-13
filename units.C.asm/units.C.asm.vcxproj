@@ -18,6 +18,161 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="units\aes.cpp" />
+    <ClCompile Include="units\big.numbers.cpp" />
+    <ClCompile Include="units\cpuid.cpp" />
+    <ClCompile Include="units\critical.sections.cpp" />
+    <ClCompile Include="units\crt.cpp" />
+    <ClCompile Include="units\errors.cpp" />
+    <ClCompile Include="units\events.cpp" />
+    <ClCompile Include="units\executable.cpp" />
+    <ClCompile Include="units\files.cpp" />
+    <ClCompile Include="units\heap.cpp" />
+    <ClCompile Include="units\ini.cpp" />
+    <ClCompile Include="units\interface.cpp" />
+    <ClCompile Include="units\memory.cpp" />
+    <ClCompile Include="units\message.channel.cpp" />
+    <ClCompile Include="units\packet.queues.cpp" />
+    <ClCompile Include="units\prime.numbers.cpp" />
+    <ClCompile Include="units\random.big.numbers.cpp" />
+    <ClCompile Include="units\random.cpp" />
+    <ClCompile Include="units\rds.cpp" />
+    <ClCompile Include="units\registry.cpp" />
+    <ClCompile Include="units\rsa.cpp" />
+    <ClCompile Include="units\semaphores.cpp" />
+    <ClCompile Include="units\sha2m.cpp" />
+    <ClCompile Include="units\sockets.cpp" />
+    <ClCompile Include="units\stack.cpp" />
+    <ClCompile Include="units\strings.cpp" />
+    <ClCompile Include="units\sueuf.cpp" />
+    <ClCompile Include="units\tables.cpp" />
+    <ClCompile Include="units\threads.cpp" />
+    <ClCompile Include="units\time.cpp" />
+    <ClCompile Include="units\unique.instance.cpp" />
+    <ClCompile Include="units\window.functions.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="units\aes.h" />
+    <ClInclude Include="units\atomic.h" />
+    <ClInclude Include="units\big.numbers.h" />
+    <ClInclude Include="units\cpuid.h" />
+    <ClInclude Include="units\critical.sections.h" />
+    <ClInclude Include="units\crt.h" />
+    <ClInclude Include="units\errors.h" />
+    <ClInclude Include="units\events.h" />
+    <ClInclude Include="units\executable.h" />
+    <ClInclude Include="units\files.h" />
+    <ClInclude Include="units\framework.h" />
+    <ClInclude Include="units\generic.h" />
+    <ClInclude Include="units\heap.h" />
+    <ClInclude Include="units\ini.h" />
+    <ClInclude Include="units\interface.h" />
+    <ClInclude Include="units\memory.h" />
+    <ClInclude Include="units\message.channel.h" />
+    <ClInclude Include="units\packet.queues.h" />
+    <ClInclude Include="units\prime.numbers.h" />
+    <ClInclude Include="units\random.big.numbers.h" />
+    <ClInclude Include="units\random.h" />
+    <ClInclude Include="units\rds.h" />
+    <ClInclude Include="units\registry.h" />
+    <ClInclude Include="units\rsa.h" />
+    <ClInclude Include="units\semaphores.h" />
+    <ClInclude Include="units\sha2m.h" />
+    <ClInclude Include="units\sockets.h" />
+    <ClInclude Include="units\stack.h" />
+    <ClInclude Include="units\strings.h" />
+    <ClInclude Include="units\sueuf.h" />
+    <ClInclude Include="units\tables.h" />
+    <ClInclude Include="units\targetver.h" />
+    <ClInclude Include="units\threads.h" />
+    <ClInclude Include="units\time.h" />
+    <ClInclude Include="units\time.stamp.counter.h" />
+    <ClInclude Include="units\unique.instance.h" />
+    <ClInclude Include="units\window.functions.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="units\aes.amd64\aes.cpp.inc" />
+    <None Include="units\aes.amd64\aes.decrypt.random.delta.asm" />
+    <None Include="units\aes.amd64\aes.decrypt.random.delta.common.asm" />
+    <None Include="units\aes.amd64\aes.decrypt.random.delta.sse2.aes.asm" />
+    <None Include="units\aes.amd64\aes.encrypt.random.delta.asm" />
+    <None Include="units\aes.amd64\aes.encrypt.random.delta.common.asm" />
+    <None Include="units\aes.amd64\aes.encrypt.random.delta.sse2.aes.asm" />
+    <None Include="units\aes.amd64\aes.inverse.mix.columns.asm" />
+    <None Include="units\aes.amd64\aes.inverse.mix.columns.inc" />
+    <None Include="units\aes.amd64\aes.inverse.shift.rows.asm" />
+    <None Include="units\aes.amd64\aes.inverse.shift.rows.inc" />
+    <None Include="units\aes.amd64\aes.inverse.substitute.state.asm" />
+    <None Include="units\aes.amd64\aes.inverse.substitute.state.inc" />
+    <None Include="units\aes.amd64\aes.key.expansion.asm" />
+    <None Include="units\aes.amd64\aes.key.expansion.common.asm" />
+    <None Include="units\aes.amd64\aes.key.expansion.sse2.aes.asm" />
+    <None Include="units\aes.amd64\aes.mix.columns.asm" />
+    <None Include="units\aes.amd64\aes.mix.columns.inc" />
+    <None Include="units\aes.amd64\aes.shift.rows.asm" />
+    <None Include="units\aes.amd64\aes.shift.rows.inc" />
+    <None Include="units\aes.amd64\aes.substitute.state.asm" />
+    <None Include="units\aes.amd64\aes.substitute.state.inc" />
+    <None Include="units\aes.amd64\aes.substitute.uint32.asm" />
+    <None Include="units\aes.amd64\aes.substitute.uint32.inc" />
+    <None Include="units\atomic.amd64\atomic.32.increment.asm" />
+    <None Include="units\atomic.x86\atomic.32.increment.asm" />
+    <None Include="units\big.numbers.amd64\big.number.add.to.offset.asm" />
+    <None Include="units\big.numbers.amd64\big.number.bit.length.asm" />
+    <None Include="units\big.numbers.amd64\big.number.compare.asm" />
+    <None Include="units\big.numbers.amd64\big.number.decrement.asm" />
+    <None Include="units\big.numbers.amd64\big.number.increment.asm" />
+    <None Include="units\big.numbers.amd64\big.number.lowest.zero.bits.length.asm" />
+    <None Include="units\big.numbers.amd64\big.number.multiplicate.simple.asm" />
+    <None Include="units\big.numbers.amd64\big.number.shift.left.asm" />
+    <None Include="units\big.numbers.amd64\big.number.shift.right.asm" />
+    <None Include="units\big.numbers.amd64\big.number.square.asm" />
+    <None Include="units\big.numbers.amd64\big.number.squeeze.length.asm" />
+    <None Include="units\big.numbers.amd64\big.number.squeeze.length.inc" />
+    <None Include="units\big.numbers.amd64\big.number.subtract.asm" />
+    <None Include="units\big.numbers.amd64\big.number.zero.asm" />
+    <None Include="units\big.numbers.amd64\big.number.zero.inc" />
+    <None Include="units\big.numbers.amd64\big.numbers.inc" />
+    <None Include="units\cpuid.amd64\cpuid.inc" />
+    <None Include="units\cpuid.amd64\cpuid.retreive.asm" />
+    <None Include="units\cpuid.x86\cpuid.inc" />
+    <None Include="units\cpuid.x86\cpuid.retreive.asm" />
+    <None Include="units\errors.amd64\error.errno.wrapped.asm" />
+    <None Include="units\errors.amd64\error.wrapped.asm" />
+    <None Include="units\errors.amd64\error.wsa.wrapped.asm" />
+    <None Include="units\errors.amd64\errors.inc" />
+    <None Include="units\random.amd64\random.amd64.asm" />
+    <None Include="units\random.amd64\random.inc" />
+    <None Include="units\random.amd64\random.residue.wrapped.asm" />
+    <None Include="units\random.x86\random.inc" />
+    <None Include="units\random.x86\random.residue.wrapped.asm" />
+    <None Include="units\random.x86\random.x86.asm" />
+    <None Include="units\semaphores.amd64\semaphore.lock.asm" />
+    <None Include="units\semaphores.amd64\semaphore.unlock.asm" />
+    <None Include="units\semaphores.x86\semaphore.lock.asm" />
+    <None Include="units\semaphores.x86\semaphore.unlock.asm" />
+    <None Include="units\sha2m.amd64\sha256rnds2.common.asm" />
+    <None Include="units\sha2m.amd64\sha256schedule.common.asm" />
+    <None Include="units\sha2m.amd64\sha2m.hash.asm" />
+    <None Include="units\sha2m.amd64\sha2m.hash.common.asm" />
+    <None Include="units\sha2m.amd64\sha2m.hash.sse2.sha.asm" />
+    <None Include="units\sockets.amd64\socket.swap.handle.asm" />
+    <None Include="units\strings.amd64\memcpy.wrapped.asm" />
+    <None Include="units\strings.amd64\memory.search.asm" />
+    <None Include="units\strings.amd64\memset.wrapped.asm" />
+    <None Include="units\strings.amd64\strings.inc" />
+    <None Include="units\strings.amd64\swap16.asm" />
+    <None Include="units\strings.amd64\swap32.asm" />
+    <None Include="units\strings.amd64\swap64.asm" />
+    <None Include="units\sueuf.amd64\sueuf.length.in.bytes.asm" />
+    <None Include="units\sueuf.amd64\sueuf.length.in.symbols.asm" />
+    <None Include="units\time.amd64\seconds.since.unix.epoch.asm" />
+    <None Include="units\time.stamp.counter.amd64\time.stamp.counter.asm" />
+    <None Include="units\time.stamp.counter.amd64\time.stamp.counter.inc" />
+    <None Include="units\time.stamp.counter.x86\time.stamp.counter.asm" />
+    <None Include="units\time.stamp.counter.x86\time.stamp.counter.inc" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
@@ -154,9 +309,6 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
-  <ItemGroup>
-    <ClInclude Include="framework.h" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
