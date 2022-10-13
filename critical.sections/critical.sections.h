@@ -2,7 +2,7 @@
 
 // То же, что и mutexes
 
-#include "..\..\common\generic.h"
+#include "..\common\generic.h"
 
 /*	Wrapping of Windows critical sections.
 	Critical sections can be used only by the threads of single process.

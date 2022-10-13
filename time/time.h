@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "..\..\common\generic.h"
+#include "..\common\generic.h"
 
 typedef struct {
 	/* Generally 0-59, can be 60-61 for leap seconds */

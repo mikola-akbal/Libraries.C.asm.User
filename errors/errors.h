@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "..\..\common\generic.h"
+#include "..\common\generic.h"
 
 proc errors_initialize();
 proc errors_release();

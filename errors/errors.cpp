@@ -8,7 +8,7 @@
 #define WIN32_LEAN_AND_MEAN
 
 namespace Windows {
-	#include "..\..\common\targetver.h"
+	#include "..\common\targetver.h"
 	#include <windows.h>
 	#include <commdlg.h>
 	#include <winsock2.h>
@@ -16,7 +16,7 @@ namespace Windows {
 	#include <stdlib.h>
 }
 
-#include "..\..\common\generic.h"
+#include "..\common\generic.h"
 #include "..\time\time.h"
 #include "..\strings\strings.h"
 #include "..\files\files.h"

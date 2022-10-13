@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "..\..\common\generic.h"
+#include "..\common\generic.h"
 
 enum symbol_encoding {
 	/* SUEUF - Simple Unique Extensible Unicode Format */
