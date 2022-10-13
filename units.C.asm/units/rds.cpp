@@ -12,7 +12,7 @@
 #include "time.h"
 #include "random.h"
 #include "atomic.h"
-#include "semaphores.h"
+#include "byte.locker.h"
 #include "rds.h"
 
 /* Maximal length of transporting UDP packet */
@@ -414,14 +414,14 @@ incoming_one(rds_engine * rds, incoming_packet * packet){
 	incoming_packet ** first = &rds->ready.ones.first;
 	incoming_packet ** last = &rds->ready.ones.last;
 
-	semaphore_lock(semaphore);
+	byte_lock(semaphore);
 
 	if(*last) (*last)->next = packet;
 	else *first = packet;
 
 	*last = packet;
 
-	semaphore_unlock(semaphore);
+	byte_unlock(semaphore);
 
 	if(!send_proof(rds, address, port, id)){
 		error("RDS.incoming_one() - error in socket_send_to()");

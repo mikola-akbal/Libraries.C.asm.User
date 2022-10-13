@@ -4,27 +4,16 @@ _DATA ENDS
 _TEXT SEGMENT
 
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
-; proc semaphore_lock(byte * semaphore);
+; proc byte_unlock(byte * byte);
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
-	PUBLIC semaphore_lock
-	semaphore_lock PROC
+	PUBLIC byte_unlock
+	byte_unlock PROC
 
-		; al = marker of locked semaphore
-		mov al, 1
-
-	exchange_cycle:
-
-		; Atomic exchange : semaphore <=> al (signal LOCK# is generated automatically for this instruction)
-		xchg byte ptr [rcx], al
-		; If semaphore is still occupied by another thread - repeat
-		test al, al
-		jnz exchange_cycle
-
-		; Ready - semaphore is locked by this thread
-
+		; *byte = 0
+		mov byte ptr [rcx], 0
 		ret
 
-	semaphore_lock ENDP
+	byte_unlock ENDP
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 _TEXT ENDS

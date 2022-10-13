@@ -1,11 +1,11 @@
 ﻿#include "memory.h"
-#include "semaphores.h"
+#include "byte.locker.h"
 #include "threads.h"
 #include "packet.queues.h"
 
 proc
 packet_queue_initialize(packet_queue * queue){
-	semaphore_initialize(&queue->semaphore);
+	byte_locker_initialize(&queue->semaphore);
 	queue->first = null;
 	queue->last = null;
 	queue->exit = false;
@@ -16,13 +16,13 @@ proc
 packet_queue_clear(packet_queue * queue){
 	packet * current;
 
-	semaphore_lock(&queue->semaphore);
+	byte_lock(&queue->semaphore);
 
 	current = queue->first;
 	queue->first = null;
 	queue->last = null;
 
-	semaphore_unlock(&queue->semaphore);
+	byte_unlock(&queue->semaphore);
 
 	while(current){
 		packet * next = current->next;
@@ -40,14 +40,14 @@ proc
 packet_queue_append(packet_queue * queue, packet * append){
 	append->next = null;
 
-	semaphore_lock(&queue->semaphore);
+	byte_lock(&queue->semaphore);
 
 	if(queue->last) queue->last->next = append;
 	else queue->first = append;
 
 	queue->last = append;
 
-	semaphore_unlock(&queue->semaphore);
+	byte_unlock(&queue->semaphore);
 }
 
 proc
@@ -58,14 +58,14 @@ packet_queue_retreive(packet_queue * queue, packet ** incoming){
 	while(true){
 		if(queue->exit) return;
 
-		semaphore_lock(&queue->semaphore);
+		byte_lock(&queue->semaphore);
 
 		if(queue->first){
 			*incoming = queue->first;
 			queue->first = queue->first->next;
 		}
 
-		semaphore_unlock(&queue->semaphore);
+		byte_unlock(&queue->semaphore);
 
 		if(*incoming) return;
 

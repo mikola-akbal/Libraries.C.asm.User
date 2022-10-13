@@ -1,19 +1,23 @@
+.model flat
+
 _DATA SEGMENT
 _DATA ENDS
 
 _TEXT SEGMENT
 
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
-; proc semaphore_unlock(byte * semaphore);
+; proc byte_unlock(byte * byte);
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
-	PUBLIC semaphore_unlock
-	semaphore_unlock PROC
+	PUBLIC _byte_unlock
+	_byte_unlock PROC
 
-		; *semaphore = 0
-		mov byte ptr [rcx], 0
+		; ecx = address of byte
+		mov ecx, dword ptr [esp + 4]
+		; *byte = 0
+		mov byte ptr [ecx], 0
 		ret
 
-	semaphore_unlock ENDP
+	_byte_unlock ENDP
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 _TEXT ENDS

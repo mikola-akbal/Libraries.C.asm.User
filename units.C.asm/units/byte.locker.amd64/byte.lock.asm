@@ -1,23 +1,30 @@
-.model flat
-
 _DATA SEGMENT
 _DATA ENDS
 
 _TEXT SEGMENT
 
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
-; proc semaphore_unlock(byte * semaphore);
+; proc proc byte_lock(byte * byte);
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
-	PUBLIC _semaphore_unlock
-	_semaphore_unlock PROC
+	PUBLIC byte_lock
+	byte_lock PROC
 
-		; ecx = semaphore
-		mov ecx, dword ptr [esp + 4]
-		; *semaphore = 0
-		mov byte ptr [ecx], 0
+		; al = marker of locked semaphore
+		mov al, 1
+
+	exchange_cycle:
+
+		; Atomic exchange : byte <=> al (signal LOCK# is generated automatically for this instruction)
+		xchg byte ptr [rcx], al
+		; If byte is still occupied by another thread - repeat
+		test al, al
+		jnz exchange_cycle
+
+		; Ready - byte is locked by this thread
+
 		ret
 
-	_semaphore_unlock ENDP
+	byte_lock ENDP
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 _TEXT ENDS
