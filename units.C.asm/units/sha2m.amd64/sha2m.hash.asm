@@ -1,4 +1,4 @@
-INCLUDE units\cpuid\amd64\cpuid.inc
+INCLUDE units\cpuid.amd64\cpuid.inc
 
 ; extern "C" proc sha2m_hash_sse2_sha(const byte * message, const uint length, byte * hash);
 EXTERN sha2m_hash_sse2_sha: PROC

@@ -1,4 +1,4 @@
-﻿#include "..\..\common\generic.h"
+﻿#include "generic.h"
 
 proc
 semaphore_initialize(byte * semaphore){

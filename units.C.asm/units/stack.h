@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "..\..\common\generic.h"
+#include "generic.h"
 
 /*	Experience of using malloc() and free():
 
@@ -10,7 +10,7 @@
 	rsa_generate(2048) used near the 2.8 millions of calls to malloc(), near the 20 thousands of simultaneously
 	allocated blocks, and near the 41% of processing time that was spent for these calls.
 
-	At second, it has to be mutex guarding common heap, and - on a server, in multithreading - it will give
+	At second, it has to be critical_section guarding common heap, and - on a server, in multithreading - it will give
 	additional waitings that will decrease performance even more.
 
 	That's why, we have to minimize these calls:

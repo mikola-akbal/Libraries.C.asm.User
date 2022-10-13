@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "..\..\common\generic.h"
+#include "generic.h"
 
 /*	Semaphore here means simple byte in memory with possible values 0 and 1.
 	It is locked by atomic instruction "(LOCK)XCHG byte ptr [semaphore], al(=1)".

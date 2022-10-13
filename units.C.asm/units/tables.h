@@ -1,7 +1,7 @@
 ﻿#pragma once
 
-#include "..\..\common\generic.h"
-#include "..\mutexes\mutexes.h"
+#include "generic.h"
+#include "critical.sections.h"
 
 /*	Tables in memory.
 
@@ -27,8 +27,8 @@ typedef struct page_structure_ {
 } page_structure;
 
 typedef struct {
-	/* Mutex guarding piece */
-	mutex_body mutex;
+	/* critical_section guarding piece */
+	critical_section_body critical_section;
 	/* Access to first and last page */
 	page_structure * first;
 	page_structure * last;

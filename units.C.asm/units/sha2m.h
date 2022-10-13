@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "..\..\common\generic.h"
+#include "generic.h"
 
 /*	SHA2M - Secure Hash Algorithm 2 Modified (or M)
 

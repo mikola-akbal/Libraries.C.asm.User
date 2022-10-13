@@ -1,8 +1,8 @@
-﻿#include "..\errors\errors.h"
+﻿#include "errors.h"
 #include "threads.h"
 
 namespace Windows {
-	#include "..\..\common\targetver.h"
+	#include "targetver.h"
 	#include <windows.h>
 }
 

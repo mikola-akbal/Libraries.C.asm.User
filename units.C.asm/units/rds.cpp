@@ -1,18 +1,18 @@
 ﻿#define _CRT_SECURE_NO_WARNINGS
 #include <string.h>
 
-#include "..\..\common\generic.h"
-#include "..\errors\errors.h"
-#include "..\memory\memory.h"
-#include "..\sockets\sockets.h"
-#include "..\strings\strings.h"
-#include "..\threads\threads.h"
-#include "..\mutexes\mutexes.h"
-#include "..\events\events.h"
-#include "..\time\time.h"
-#include "..\random\random.h"
-#include "..\atomic\atomic.h"
-#include "..\semaphores\semaphores.h"
+#include "generic.h"
+#include "errors.h"
+#include "memory.h"
+#include "sockets.h"
+#include "strings.h"
+#include "threads.h"
+#include "critical.sections.h"
+#include "events.h"
+#include "time.h"
+#include "random.h"
+#include "atomic.h"
+#include "semaphores.h"
 #include "rds.h"
 
 /* Maximal length of transporting UDP packet */
@@ -39,8 +39,8 @@ typedef struct sending_packet_ {
 	Packets and removed from this list in two cases: 1) timeout; 2) receiving of confirmation.
 */
 typedef struct sending_task_ {
-	/* Mutex guarding sending task */
-	mutex_body mutex;
+	/* critical_section guarding sending task */
+	critical_section_body critical_section;
 	/* Pointer to first packet in a chain */
 	sending_packet * first;
 	/* Sleeping event */
@@ -86,8 +86,8 @@ typedef struct segmented_datagram_ {
 	Accumulates incomplete segmented datagrams.
 */
 typedef struct datagram_accumulator_ {
-	/* Mutex, guarding accumulator */
-	mutex_body mutex;
+	/* critical_section, guarding accumulator */
+	critical_section_body critical_section;
 	/* Pointer to first segmented datagram in a chain */
 	segmented_datagram * first;
 } datagram_accumulator;
@@ -265,7 +265,7 @@ typedef struct {
 */
 #define alive (0x04)
 
-/* Task's mutex must be locked */
+/* Task's critical_section must be locked */
 static
 proc
 sending_packet_exclude_and_release(sending_task * task, sending_packet * packet){
@@ -277,7 +277,7 @@ sending_packet_exclude_and_release(sending_task * task, sending_packet * packet)
 	memory_free(packet);
 }
 
-/* Task's mutex must be locked */
+/* Task's critical_section must be locked */
 static
 proc
 sending_packet_include(sending_task * task, sending_packet * packet){
@@ -318,7 +318,7 @@ sending(rds_engine * rds){
 	sending_task * task = &rds->sending.tasks[task_index];
 
 	while(true){
-		mutex_lock(&task->mutex);
+		critical_section_lock(&task->critical_section);
 
 		uint64 current_time;
 		if(milliseconds_since_unix_epoch(&current_time)){
@@ -350,7 +350,7 @@ sending(rds_engine * rds){
 		}
 		else { error("RDS.sending() - error in milliseconds_since_unix_epoch() - 1"); }
 
-		mutex_unlock(&task->mutex);
+		critical_section_unlock(&task->critical_section);
 
 		if(!event_wait(task->event, 200)) { error("RDS.sending() - error in event_wait()"); }
 		if(task->exit) return 0;
@@ -362,7 +362,7 @@ proc
 incoming_proof(rds_engine * rds, const uint32 address, const uint16 port, const uint32 id){
 	sending_task * task = sending_task_for_id(rds, id);
 
-	mutex_lock(&task->mutex);
+	critical_section_lock(&task->critical_section);
 
 	sending_packet * current_packet = task->first;
 
@@ -383,7 +383,7 @@ incoming_proof(rds_engine * rds, const uint32 address, const uint16 port, const 
 		current_packet = current_packet->next;
 	}
 
-	mutex_unlock(&task->mutex);
+	critical_section_unlock(&task->critical_section);
 }
 
 static
@@ -433,7 +433,7 @@ proc
 incoming_segment_proof(rds_engine * rds, const uint32 address, const uint16 port, const uint32 id, const uint8 index){
 	sending_task * task = sending_task_for_id(rds, id);
 
-	mutex_lock(&task->mutex);
+	critical_section_lock(&task->critical_section);
 
 	sending_packet * current_packet = task->first;
 
@@ -456,7 +456,7 @@ incoming_segment_proof(rds_engine * rds, const uint32 address, const uint16 port
 		current_packet = current_packet->next;
 	}
 
-	mutex_unlock(&task->mutex);
+	critical_section_unlock(&task->critical_section);
 }
 
 /*	Datagram accumulator index depends certaintly from datagram's "id".
@@ -493,7 +493,7 @@ incoming_segment(rds_engine * rds, incoming_packet * packet){
 	uint32 address = packet->address;
 	uint16 port = packet->port;
 	datagram_accumulator * accumulator = datagram_accumulator_for_address_port_id(rds, address, port, id);
-	mutex_lock(&accumulator->mutex);
+	critical_section_lock(&accumulator->critical_section);
 
 	do {
 		uint8 count = packet->buffer[7];
@@ -564,7 +564,7 @@ incoming_segment(rds_engine * rds, incoming_packet * packet){
 
 	} while(null);
 
-	mutex_unlock(&accumulator->mutex);
+	critical_section_unlock(&accumulator->critical_section);
 }
 
 static
@@ -631,7 +631,7 @@ receiving(rds_engine * rds){
 inlay
 bool
 sending_task_initialize(sending_task * task){
-	mutex_initialize(&task->mutex);
+	critical_section_initialize(&task->critical_section);
 
 	task->first = null;
 
@@ -649,7 +649,7 @@ sending_task_initialize(sending_task * task){
 inlay
 proc
 datagram_accumulator_initialize(datagram_accumulator * accumulator){
-	mutex_initialize(&accumulator->mutex);
+	critical_section_initialize(&accumulator->critical_section);
 	accumulator->first = null;
 }
 
@@ -798,7 +798,7 @@ rds_send_one(rds_engine * rds, const uint32 address, const uint16 port, const by
 
 		sending_task * task = sending_task_for_id(rds, id);
 
-		mutex_lock(&task->mutex);
+		critical_section_lock(&task->critical_section);
 
 		sending_packet_include(task, packet);
 
@@ -815,7 +815,7 @@ rds_send_one(rds_engine * rds, const uint32 address, const uint16 port, const by
 			packet->last_send = 0;
 		}
 
-		mutex_unlock(&task->mutex);
+		critical_section_unlock(&task->critical_section);
 
 		result = true;
 	} while(null);
@@ -877,7 +877,7 @@ rds_send_segments(rds_engine * rds, const uint32 address, const uint16 port, con
 
 		sending_task * task = sending_task_for_id(rds, id);
 
-		mutex_lock(&task->mutex);
+		critical_section_lock(&task->critical_section);
 
 		for(uint8 index = 0; index < count; index++){
 			sending_packet_include(task, packets[index]);
@@ -896,7 +896,7 @@ rds_send_segments(rds_engine * rds, const uint32 address, const uint16 port, con
 			}
 		}
 
-		mutex_unlock(&task->mutex);
+		critical_section_unlock(&task->critical_section);
 
 		result = true;
 	} while(null);

@@ -1,10 +1,10 @@
 ﻿#include <string.h>
 #include <stdlib.h>
 
-#include "..\errors\errors.h"
-#include "..\files\files.h"
-#include "..\memory\memory.h"
-#include "..\stack\stack.h"
+#include "errors.h"
+#include "files.h"
+#include "memory.h"
+#include "stack.h"
 #include "big.numbers.h"
 
 

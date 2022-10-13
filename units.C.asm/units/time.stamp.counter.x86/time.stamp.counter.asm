@@ -1,6 +1,6 @@
 .model flat
 
-INCLUDE units\cpuid\x86\cpuid.inc
+INCLUDE units\cpuid.x86\cpuid.inc
 
 _DATA SEGMENT
 _DATA ENDS

@@ -1,9 +1,9 @@
-﻿#include "..\..\common\generic.h"
-#include "..\big.numbers\big.numbers.h"
-#include "..\random.big.numbers\random.big.numbers.h"
-#include "..\random\random.h"
-#include "..\errors\errors.h"
-#include "..\memory\memory.h"
+﻿#include "generic.h"
+#include "big.numbers.h"
+#include "random.big.numbers.h"
+#include "random.h"
+#include "errors.h"
+#include "memory.h"
 #include "prime.numbers.h"
 
 

@@ -1,4 +1,4 @@
-﻿#include "..\..\common\generic.h"
+﻿#include "generic.h"
 
 extern "C" bool cpuid_supported = false;
 extern "C" bool cpuid_aes = false;

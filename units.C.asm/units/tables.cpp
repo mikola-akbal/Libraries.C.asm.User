@@ -1,25 +1,25 @@
 ﻿#include <string.h>
 
-#include "..\errors\errors.h"
-#include "..\memory\memory.h"
+#include "errors.h"
+#include "memory.h"
 #include "tables.h"
 
 static
 proc
 piece_lock(piece_structure * piece){
-	mutex_lock(&piece->mutex);
+	critical_section_lock(&piece->critical_section);
 }
 
 static
 proc
 piece_unlock(piece_structure * piece){
-	mutex_unlock(&piece->mutex);
+	critical_section_unlock(&piece->critical_section);
 }
 
 static
 proc
 piece_initialize(piece_structure * piece){
-	mutex_initialize(&piece->mutex);
+	critical_section_initialize(&piece->critical_section);
 	piece->first = null;
 	piece->last = null;
 }
@@ -35,7 +35,7 @@ piece_release(piece_structure * piece){
 
 	piece_unlock(piece);
 
-	mutex_release(&piece->mutex);
+	critical_section_release(&piece->critical_section);
 
 	while(current){
 		page_structure * next = current->next;

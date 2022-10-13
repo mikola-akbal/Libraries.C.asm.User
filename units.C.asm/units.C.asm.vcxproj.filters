@@ -271,193 +271,225 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <MASM Include="units\aes.amd64\aes.decrypt.random.delta.asm">
+      <Filter>units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="units\aes.amd64\aes.decrypt.random.delta.common.asm">
+      <Filter>units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="units\aes.amd64\aes.decrypt.random.delta.sse2.aes.asm">
+      <Filter>units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="units\aes.amd64\aes.encrypt.random.delta.asm">
+      <Filter>units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="units\aes.amd64\aes.encrypt.random.delta.common.asm">
+      <Filter>units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="units\aes.amd64\aes.encrypt.random.delta.sse2.aes.asm">
+      <Filter>units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="units\aes.amd64\aes.inverse.mix.columns.asm">
+      <Filter>units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="units\aes.amd64\aes.inverse.shift.rows.asm">
+      <Filter>units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="units\aes.amd64\aes.inverse.substitute.state.asm">
+      <Filter>units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="units\aes.amd64\aes.key.expansion.asm">
+      <Filter>units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="units\aes.amd64\aes.key.expansion.common.asm">
+      <Filter>units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="units\aes.amd64\aes.key.expansion.sse2.aes.asm">
+      <Filter>units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="units\aes.amd64\aes.mix.columns.asm">
+      <Filter>units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="units\aes.amd64\aes.shift.rows.asm">
+      <Filter>units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="units\aes.amd64\aes.substitute.state.asm">
+      <Filter>units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="units\aes.amd64\aes.substitute.uint32.asm">
+      <Filter>units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="units\atomic.amd64\atomic.32.increment.asm">
+      <Filter>units\atomic.amd64</Filter>
+    </MASM>
+    <MASM Include="units\atomic.x86\atomic.32.increment.asm">
+      <Filter>units\atomic.x86</Filter>
+    </MASM>
+    <MASM Include="units\errors.amd64\error.errno.wrapped.asm">
+      <Filter>units\errors.amd64</Filter>
+    </MASM>
+    <MASM Include="units\errors.amd64\error.wrapped.asm">
+      <Filter>units\errors.amd64</Filter>
+    </MASM>
+    <MASM Include="units\errors.amd64\error.wsa.wrapped.asm">
+      <Filter>units\errors.amd64</Filter>
+    </MASM>
+    <MASM Include="units\cpuid.amd64\cpuid.retreive.asm">
+      <Filter>units\cpuid.amd64</Filter>
+    </MASM>
+    <MASM Include="units\cpuid.x86\cpuid.retreive.asm">
+      <Filter>units\cpuid.x86</Filter>
+    </MASM>
+    <MASM Include="units\big.numbers.amd64\big.number.add.to.offset.asm">
+      <Filter>units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="units\big.numbers.amd64\big.number.bit.length.asm">
+      <Filter>units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="units\big.numbers.amd64\big.number.compare.asm">
+      <Filter>units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="units\big.numbers.amd64\big.number.decrement.asm">
+      <Filter>units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="units\big.numbers.amd64\big.number.increment.asm">
+      <Filter>units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="units\big.numbers.amd64\big.number.lowest.zero.bits.length.asm">
+      <Filter>units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="units\big.numbers.amd64\big.number.multiplicate.simple.asm">
+      <Filter>units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="units\big.numbers.amd64\big.number.shift.left.asm">
+      <Filter>units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="units\big.numbers.amd64\big.number.shift.right.asm">
+      <Filter>units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="units\big.numbers.amd64\big.number.square.asm">
+      <Filter>units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="units\big.numbers.amd64\big.number.squeeze.length.asm">
+      <Filter>units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="units\big.numbers.amd64\big.number.subtract.asm">
+      <Filter>units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="units\big.numbers.amd64\big.number.zero.asm">
+      <Filter>units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="units\semaphores.amd64\semaphore.lock.asm">
+      <Filter>units\semaphores.amd64</Filter>
+    </MASM>
+    <MASM Include="units\semaphores.amd64\semaphore.unlock.asm">
+      <Filter>units\semaphores.amd64</Filter>
+    </MASM>
+    <MASM Include="units\semaphores.x86\semaphore.lock.asm">
+      <Filter>units\semaphores.x86</Filter>
+    </MASM>
+    <MASM Include="units\semaphores.x86\semaphore.unlock.asm">
+      <Filter>units\semaphores.x86</Filter>
+    </MASM>
+    <MASM Include="units\sha2m.amd64\sha2m.hash.asm">
+      <Filter>units\sha2m.amd64</Filter>
+    </MASM>
+    <MASM Include="units\sha2m.amd64\sha2m.hash.common.asm">
+      <Filter>units\sha2m.amd64</Filter>
+    </MASM>
+    <MASM Include="units\sha2m.amd64\sha256rnds2.common.asm">
+      <Filter>units\sha2m.amd64</Filter>
+    </MASM>
+    <MASM Include="units\sha2m.amd64\sha2m.hash.sse2.sha.asm">
+      <Filter>units\sha2m.amd64</Filter>
+    </MASM>
+    <MASM Include="units\sha2m.amd64\sha256schedule.common.asm">
+      <Filter>units\sha2m.amd64</Filter>
+    </MASM>
+    <MASM Include="units\random.x86\random.x86.asm">
+      <Filter>units\random.x86</Filter>
+    </MASM>
+    <MASM Include="units\random.x86\random.residue.wrapped.asm">
+      <Filter>units\random.x86</Filter>
+    </MASM>
+    <MASM Include="units\random.amd64\random.amd64.asm">
+      <Filter>units\random.amd64</Filter>
+    </MASM>
+    <MASM Include="units\random.amd64\random.residue.wrapped.asm">
+      <Filter>units\random.amd64</Filter>
+    </MASM>
+    <MASM Include="units\sueuf.amd64\sueuf.length.in.bytes.asm">
+      <Filter>units\sueuf.amd64</Filter>
+    </MASM>
+    <MASM Include="units\sueuf.amd64\sueuf.length.in.symbols.asm">
+      <Filter>units\sueuf.amd64</Filter>
+    </MASM>
+    <MASM Include="units\sockets.amd64\socket.swap.handle.asm">
+      <Filter>units\sockets.amd64</Filter>
+    </MASM>
+    <MASM Include="units\time.stamp.counter.x86\time.stamp.counter.asm">
+      <Filter>units\time.stamp.counter.x86</Filter>
+    </MASM>
+    <MASM Include="units\time.stamp.counter.amd64\time.stamp.counter.asm">
+      <Filter>units\time.stamp.counter.amd64</Filter>
+    </MASM>
+    <MASM Include="units\time.amd64\seconds.since.unix.epoch.asm">
+      <Filter>units\time.amd64</Filter>
+    </MASM>
+    <MASM Include="units\strings.amd64\memcpy.wrapped.asm">
+      <Filter>units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="units\strings.amd64\memory.search.asm">
+      <Filter>units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="units\strings.amd64\memset.wrapped.asm">
+      <Filter>units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="units\strings.amd64\swap16.asm">
+      <Filter>units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="units\strings.amd64\swap32.asm">
+      <Filter>units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="units\strings.amd64\swap64.asm">
+      <Filter>units\strings.amd64</Filter>
+    </MASM>
+  </ItemGroup>
+  <ItemGroup>
     <None Include="units\aes.amd64\aes.cpp.inc">
-      <Filter>units\aes.amd64</Filter>
-    </None>
-    <None Include="units\aes.amd64\aes.decrypt.random.delta.asm">
-      <Filter>units\aes.amd64</Filter>
-    </None>
-    <None Include="units\aes.amd64\aes.decrypt.random.delta.common.asm">
-      <Filter>units\aes.amd64</Filter>
-    </None>
-    <None Include="units\aes.amd64\aes.decrypt.random.delta.sse2.aes.asm">
-      <Filter>units\aes.amd64</Filter>
-    </None>
-    <None Include="units\aes.amd64\aes.encrypt.random.delta.asm">
-      <Filter>units\aes.amd64</Filter>
-    </None>
-    <None Include="units\aes.amd64\aes.encrypt.random.delta.common.asm">
-      <Filter>units\aes.amd64</Filter>
-    </None>
-    <None Include="units\aes.amd64\aes.encrypt.random.delta.sse2.aes.asm">
-      <Filter>units\aes.amd64</Filter>
-    </None>
-    <None Include="units\aes.amd64\aes.inverse.mix.columns.asm">
       <Filter>units\aes.amd64</Filter>
     </None>
     <None Include="units\aes.amd64\aes.inverse.mix.columns.inc">
       <Filter>units\aes.amd64</Filter>
     </None>
-    <None Include="units\aes.amd64\aes.inverse.shift.rows.asm">
-      <Filter>units\aes.amd64</Filter>
-    </None>
     <None Include="units\aes.amd64\aes.inverse.shift.rows.inc">
-      <Filter>units\aes.amd64</Filter>
-    </None>
-    <None Include="units\aes.amd64\aes.inverse.substitute.state.asm">
       <Filter>units\aes.amd64</Filter>
     </None>
     <None Include="units\aes.amd64\aes.inverse.substitute.state.inc">
       <Filter>units\aes.amd64</Filter>
     </None>
-    <None Include="units\aes.amd64\aes.key.expansion.asm">
-      <Filter>units\aes.amd64</Filter>
-    </None>
-    <None Include="units\aes.amd64\aes.key.expansion.common.asm">
-      <Filter>units\aes.amd64</Filter>
-    </None>
-    <None Include="units\aes.amd64\aes.key.expansion.sse2.aes.asm">
-      <Filter>units\aes.amd64</Filter>
-    </None>
-    <None Include="units\aes.amd64\aes.mix.columns.asm">
-      <Filter>units\aes.amd64</Filter>
-    </None>
     <None Include="units\aes.amd64\aes.mix.columns.inc">
-      <Filter>units\aes.amd64</Filter>
-    </None>
-    <None Include="units\aes.amd64\aes.shift.rows.asm">
       <Filter>units\aes.amd64</Filter>
     </None>
     <None Include="units\aes.amd64\aes.shift.rows.inc">
       <Filter>units\aes.amd64</Filter>
     </None>
-    <None Include="units\aes.amd64\aes.substitute.state.asm">
-      <Filter>units\aes.amd64</Filter>
-    </None>
     <None Include="units\aes.amd64\aes.substitute.state.inc">
-      <Filter>units\aes.amd64</Filter>
-    </None>
-    <None Include="units\aes.amd64\aes.substitute.uint32.asm">
       <Filter>units\aes.amd64</Filter>
     </None>
     <None Include="units\aes.amd64\aes.substitute.uint32.inc">
       <Filter>units\aes.amd64</Filter>
     </None>
-    <None Include="units\atomic.amd64\atomic.32.increment.asm">
-      <Filter>units\atomic.amd64</Filter>
-    </None>
-    <None Include="units\atomic.x86\atomic.32.increment.asm">
-      <Filter>units\atomic.x86</Filter>
-    </None>
-    <None Include="units\errors.amd64\error.errno.wrapped.asm">
-      <Filter>units\errors.amd64</Filter>
-    </None>
-    <None Include="units\errors.amd64\error.wrapped.asm">
-      <Filter>units\errors.amd64</Filter>
-    </None>
-    <None Include="units\errors.amd64\error.wsa.wrapped.asm">
-      <Filter>units\errors.amd64</Filter>
-    </None>
     <None Include="units\errors.amd64\errors.inc">
       <Filter>units\errors.amd64</Filter>
     </None>
-    <None Include="units\strings.amd64\memcpy.wrapped.asm">
-      <Filter>units\strings.amd64</Filter>
-    </None>
-    <None Include="units\strings.amd64\memory.search.asm">
-      <Filter>units\strings.amd64</Filter>
-    </None>
-    <None Include="units\strings.amd64\memset.wrapped.asm">
-      <Filter>units\strings.amd64</Filter>
-    </None>
-    <None Include="units\strings.amd64\strings.inc">
-      <Filter>units\strings.amd64</Filter>
-    </None>
-    <None Include="units\strings.amd64\swap16.asm">
-      <Filter>units\strings.amd64</Filter>
-    </None>
-    <None Include="units\strings.amd64\swap32.asm">
-      <Filter>units\strings.amd64</Filter>
-    </None>
-    <None Include="units\strings.amd64\swap64.asm">
-      <Filter>units\strings.amd64</Filter>
-    </None>
-    <None Include="units\time.amd64\seconds.since.unix.epoch.asm">
-      <Filter>units\time.amd64</Filter>
-    </None>
-    <None Include="units\time.stamp.counter.amd64\time.stamp.counter.asm">
-      <Filter>units\time.stamp.counter.amd64</Filter>
-    </None>
-    <None Include="units\time.stamp.counter.amd64\time.stamp.counter.inc">
-      <Filter>units\time.stamp.counter.amd64</Filter>
-    </None>
-    <None Include="units\time.stamp.counter.x86\time.stamp.counter.asm">
-      <Filter>units\time.stamp.counter.x86</Filter>
-    </None>
-    <None Include="units\time.stamp.counter.x86\time.stamp.counter.inc">
-      <Filter>units\time.stamp.counter.x86</Filter>
-    </None>
-    <None Include="units\sockets.amd64\socket.swap.handle.asm">
-      <Filter>units\sockets.amd64</Filter>
-    </None>
     <None Include="units\cpuid.amd64\cpuid.inc">
-      <Filter>units\cpuid.amd64</Filter>
-    </None>
-    <None Include="units\cpuid.amd64\cpuid.retreive.asm">
       <Filter>units\cpuid.amd64</Filter>
     </None>
     <None Include="units\cpuid.x86\cpuid.inc">
       <Filter>units\cpuid.x86</Filter>
     </None>
-    <None Include="units\cpuid.x86\cpuid.retreive.asm">
-      <Filter>units\cpuid.x86</Filter>
-    </None>
-    <None Include="units\sueuf.amd64\sueuf.length.in.bytes.asm">
-      <Filter>units\sueuf.amd64</Filter>
-    </None>
-    <None Include="units\sueuf.amd64\sueuf.length.in.symbols.asm">
-      <Filter>units\sueuf.amd64</Filter>
-    </None>
-    <None Include="units\big.numbers.amd64\big.number.add.to.offset.asm">
-      <Filter>units\big.numbers.amd64</Filter>
-    </None>
-    <None Include="units\big.numbers.amd64\big.number.bit.length.asm">
-      <Filter>units\big.numbers.amd64</Filter>
-    </None>
-    <None Include="units\big.numbers.amd64\big.number.compare.asm">
-      <Filter>units\big.numbers.amd64</Filter>
-    </None>
-    <None Include="units\big.numbers.amd64\big.number.decrement.asm">
-      <Filter>units\big.numbers.amd64</Filter>
-    </None>
-    <None Include="units\big.numbers.amd64\big.number.increment.asm">
-      <Filter>units\big.numbers.amd64</Filter>
-    </None>
-    <None Include="units\big.numbers.amd64\big.number.lowest.zero.bits.length.asm">
-      <Filter>units\big.numbers.amd64</Filter>
-    </None>
-    <None Include="units\big.numbers.amd64\big.number.multiplicate.simple.asm">
-      <Filter>units\big.numbers.amd64</Filter>
-    </None>
-    <None Include="units\big.numbers.amd64\big.number.shift.left.asm">
-      <Filter>units\big.numbers.amd64</Filter>
-    </None>
-    <None Include="units\big.numbers.amd64\big.number.shift.right.asm">
-      <Filter>units\big.numbers.amd64</Filter>
-    </None>
-    <None Include="units\big.numbers.amd64\big.number.square.asm">
-      <Filter>units\big.numbers.amd64</Filter>
-    </None>
-    <None Include="units\big.numbers.amd64\big.number.squeeze.length.asm">
-      <Filter>units\big.numbers.amd64</Filter>
-    </None>
     <None Include="units\big.numbers.amd64\big.number.squeeze.length.inc">
-      <Filter>units\big.numbers.amd64</Filter>
-    </None>
-    <None Include="units\big.numbers.amd64\big.number.subtract.asm">
-      <Filter>units\big.numbers.amd64</Filter>
-    </None>
-    <None Include="units\big.numbers.amd64\big.number.zero.asm">
       <Filter>units\big.numbers.amd64</Filter>
     </None>
     <None Include="units\big.numbers.amd64\big.number.zero.inc">
@@ -466,50 +498,20 @@
     <None Include="units\big.numbers.amd64\big.numbers.inc">
       <Filter>units\big.numbers.amd64</Filter>
     </None>
-    <None Include="units\random.amd64\random.amd64.asm">
-      <Filter>units\random.amd64</Filter>
+    <None Include="units\random.x86\random.inc">
+      <Filter>units\random.x86</Filter>
     </None>
     <None Include="units\random.amd64\random.inc">
       <Filter>units\random.amd64</Filter>
     </None>
-    <None Include="units\random.amd64\random.residue.wrapped.asm">
-      <Filter>units\random.amd64</Filter>
+    <None Include="units\time.stamp.counter.x86\time.stamp.counter.inc">
+      <Filter>units\time.stamp.counter.x86</Filter>
     </None>
-    <None Include="units\random.x86\random.inc">
-      <Filter>units\random.x86</Filter>
+    <None Include="units\time.stamp.counter.amd64\time.stamp.counter.inc">
+      <Filter>units\time.stamp.counter.amd64</Filter>
     </None>
-    <None Include="units\random.x86\random.residue.wrapped.asm">
-      <Filter>units\random.x86</Filter>
-    </None>
-    <None Include="units\random.x86\random.x86.asm">
-      <Filter>units\random.x86</Filter>
-    </None>
-    <None Include="units\sha2m.amd64\sha2m.hash.asm">
-      <Filter>units\sha2m.amd64</Filter>
-    </None>
-    <None Include="units\sha2m.amd64\sha2m.hash.common.asm">
-      <Filter>units\sha2m.amd64</Filter>
-    </None>
-    <None Include="units\sha2m.amd64\sha2m.hash.sse2.sha.asm">
-      <Filter>units\sha2m.amd64</Filter>
-    </None>
-    <None Include="units\sha2m.amd64\sha256rnds2.common.asm">
-      <Filter>units\sha2m.amd64</Filter>
-    </None>
-    <None Include="units\sha2m.amd64\sha256schedule.common.asm">
-      <Filter>units\sha2m.amd64</Filter>
-    </None>
-    <None Include="units\semaphores.x86\semaphore.lock.asm">
-      <Filter>units\semaphores.x86</Filter>
-    </None>
-    <None Include="units\semaphores.x86\semaphore.unlock.asm">
-      <Filter>units\semaphores.x86</Filter>
-    </None>
-    <None Include="units\semaphores.amd64\semaphore.lock.asm">
-      <Filter>units\semaphores.amd64</Filter>
-    </None>
-    <None Include="units\semaphores.amd64\semaphore.unlock.asm">
-      <Filter>units\semaphores.amd64</Filter>
+    <None Include="units\strings.amd64\strings.inc">
+      <Filter>units\strings.amd64</Filter>
     </None>
   </ItemGroup>
 </Project>

@@ -1,7 +1,7 @@
-﻿#include "..\..\common\generic.h"
-#include "..\files\files.h"
-#include "..\memory\memory.h"
-#include "..\errors\errors.h"
+﻿#include "generic.h"
+#include "files.h"
+#include "memory.h"
+#include "errors.h"
 #include "interface.h"
 
 static byte * interface = null;

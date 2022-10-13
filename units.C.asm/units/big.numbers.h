@@ -1,7 +1,7 @@
 ﻿#pragma once
 
-#include "..\..\common\generic.h"
-#include "..\stack\stack.h"
+#include "generic.h"
+#include "stack.h"
 
 /*	Structure, containing unsigned big number has three members:
 

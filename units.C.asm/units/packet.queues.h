@@ -1,7 +1,8 @@
 ﻿#pragma once
 
-#include "..\..\common\generic.h"
-#include "..\..\common\m.protocol.h"
+#include "generic.h"
+
+const int maximal_packet_length = 508;
 
 typedef struct packet_ {
 	struct packet_ * next;

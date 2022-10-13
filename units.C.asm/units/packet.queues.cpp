@@ -1,6 +1,6 @@
-﻿#include "..\memory\memory.h"
-#include "..\semaphores\semaphores.h"
-#include "..\threads\threads.h"
+﻿#include "memory.h"
+#include "semaphores.h"
+#include "threads.h"
 #include "packet.queues.h"
 
 proc

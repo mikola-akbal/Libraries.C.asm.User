@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "..\..\common\generic.h"
+#include "generic.h"
 
 /*	Sources of random value in order of preference:
 

@@ -2,12 +2,12 @@
 #include <string.h>
 #include <stdlib.h>
 
-#include "..\..\common\generic.h"
-#include "..\files\files.h"
-#include "..\memory\memory.h"
-#include "..\errors\errors.h"
-#include "..\sockets\sockets.h"
-#include "..\sueuf\sueuf.h"
+#include "generic.h"
+#include "files.h"
+#include "memory.h"
+#include "errors.h"
+#include "sockets.h"
+#include "sueuf.h"
 
 bool
 ini_read(const wchar_t * path, const sueuf * section, const sueuf * key, sueuf * value, const uint value_buffer_length){

@@ -3,8 +3,8 @@
 #include <string.h>
 #include <wchar.h>
 
-#include "..\errors\errors.h"
-#include "..\strings\strings.h"
+#include "errors.h"
+#include "strings.h"
 #include "sueuf.h"
 
 /* Microsoft Visual Studio x86-64 */

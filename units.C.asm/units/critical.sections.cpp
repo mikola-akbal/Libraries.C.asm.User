@@ -1,10 +1,8 @@
-﻿// То же, что и mutexes
-
-#include "..\..\common\generic.h"
+﻿#include "generic.h"
 #include "critical.sections.h"
 
 namespace Windows {
-	#include "..\..\common\targetver.h"
+	#include "targetver.h"
 	#include <windows.h>
 }
 

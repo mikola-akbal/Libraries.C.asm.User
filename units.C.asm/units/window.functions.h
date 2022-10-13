@@ -1,7 +1,7 @@
 ﻿#pragma once
 
-#include "..\..\common\framework.h"
-#include "..\..\common\generic.h"
+#include "framework.h"
+#include "generic.h"
 
 #define padding (8)
 

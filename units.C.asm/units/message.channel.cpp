@@ -1,5 +1,5 @@
-﻿#include "..\sockets\sockets.h"
-#include "..\errors\errors.h"
+﻿#include "sockets.h"
+#include "errors.h"
 
 namespace Канал_Сообщений
 {

@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "..\..\common\generic.h"
+#include "generic.h"
 
 /*	Reads Time Stamp Counter (assembler instruction RDTSC).
 

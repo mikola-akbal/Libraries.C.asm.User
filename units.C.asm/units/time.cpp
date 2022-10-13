@@ -1,8 +1,8 @@
 ﻿#define _CRT_SECURE_NO_WARNINGS
 #include <time.h>
 
-#include "..\..\common\generic.h"
-#include "..\errors\errors.h"
+#include "generic.h"
+#include "errors.h"
 #include "time.h"
 
 /* ucrt/corecrt.h: typedef __int64 __time64_t; */

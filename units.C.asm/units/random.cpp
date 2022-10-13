@@ -1,6 +1,6 @@
-﻿#include "..\..\common\generic.h"
-#include "..\errors\errors.h"
-#include "..\time.stamp.counter\time.stamp.counter.h"
+﻿#include "generic.h"
+#include "errors.h"
+#include "time.stamp.counter.h"
 
 namespace Windows {
 	/* rand_s depends on the RtlGenRandom API, which is only available in Windows XP and later. */

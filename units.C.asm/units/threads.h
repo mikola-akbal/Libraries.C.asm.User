@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "..\common\generic.h"
+#include "generic.h"
 
 typedef uint32 (*thread_function)(generic * argument);
 

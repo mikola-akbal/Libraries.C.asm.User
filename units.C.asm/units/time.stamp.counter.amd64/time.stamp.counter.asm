@@ -1,4 +1,4 @@
-INCLUDE units\cpuid\amd64\cpuid.inc
+INCLUDE units\cpuid.amd64\cpuid.inc
 
 _DATA SEGMENT
 _DATA ENDS

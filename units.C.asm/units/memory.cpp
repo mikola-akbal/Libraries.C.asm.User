@@ -1,8 +1,8 @@
 ﻿#include <string.h>
 #include <stdlib.h>
 
-#include "..\..\common\generic.h"
-#include "..\errors\errors.h"
+#include "generic.h"
+#include "errors.h"
 
 byte *
 memory_allocate_levelling(const uint length, const uint levelling){

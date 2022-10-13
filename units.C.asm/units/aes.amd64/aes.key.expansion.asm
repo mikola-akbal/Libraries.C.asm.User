@@ -1,4 +1,4 @@
-INCLUDE units\cpuid\amd64\cpuid.inc
+INCLUDE units\cpuid.amd64\cpuid.inc
 
 ; proc aes_key_expansion_sse2_aes(const byte * key, byte * expansion, byte * inverse_expansion);
 EXTERN aes_key_expansion_sse2_aes: PROC

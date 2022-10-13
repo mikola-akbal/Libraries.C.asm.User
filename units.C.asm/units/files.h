@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "..\common\generic.h"
+#include "generic.h"
 
 /* WinNT.h: typedef PVOID HANDLE; */
 typedef generic * file_handle;

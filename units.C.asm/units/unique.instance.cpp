@@ -1,17 +1,17 @@
-﻿#include "..\errors\errors.h"
-#include "..\executable\executable.h"
-#include "..\memory\memory.h"
+﻿#include "errors.h"
+#include "executable.h"
+#include "memory.h"
 #include "unique.instance.h"
 
 namespace Windows {
-	#include "..\common\targetver.h"
+	#include "targetver.h"
 	#include <windows.h>
 }
 
 
 
 
-static HANDLE Описатель_Файла = null;
+static Windows::HANDLE Описатель_Файла = null;
 
 
 
@@ -24,7 +24,7 @@ unique_instance_acquire(const wchar_t * Unique_Instance_Guid)
 	// FILE_ATTRIBUTE_HIDDEN
 	// FILE_FLAG_DELETE_ON_CLOSE
 
-	HANDLE CreateFileW(
+	/*HANDLE CreateFileW(
 		[in]           LPCWSTR               lpFileName,
 		[in]           DWORD                 dwDesiredAccess,
 		[in]           DWORD                 dwShareMode,
@@ -32,5 +32,7 @@ unique_instance_acquire(const wchar_t * Unique_Instance_Guid)
 		[in]           DWORD                 dwCreationDisposition,
 		[in]           DWORD                 dwFlagsAndAttributes,
 		[in, optional] HANDLE                hTemplateFile
-	);
+	);*/
+
+	return true;
 }

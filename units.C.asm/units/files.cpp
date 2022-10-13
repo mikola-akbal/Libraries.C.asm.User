@@ -1,10 +1,10 @@
 ﻿#define _CRT_SECURE_NO_WARNINGS
 #include <string.h>
 
-#include "..\..\common\generic.h"
-#include "..\errors\errors.h"
-#include "..\memory\memory.h"
-#include "..\strings\strings.h"
+#include "generic.h"
+#include "errors.h"
+#include "memory.h"
+#include "strings.h"
 #include "files.h"
 
 /*	Windows: "_stat" functions in STATIC CRT have problems on Windows XP. Visual Studio Team sais: "This is not a bug".
@@ -13,7 +13,7 @@
 */
 
 namespace Windows {
-	#include "..\..\common\targetver.h"
+	#include "targetver.h"
 	#include <windows.h>
 }
 

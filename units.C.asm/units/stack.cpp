@@ -1,7 +1,7 @@
 ﻿#include <string.h>
 
-#include "..\errors\errors.h"
-#include "..\memory\memory.h"
+#include "errors.h"
+#include "memory.h"
 #include "stack.h"
 
 stack_structure *

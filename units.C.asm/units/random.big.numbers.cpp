@@ -1,9 +1,9 @@
 ﻿#include <string.h>
 
-#include "..\..\common\generic.h"
-#include "..\big.numbers\big.numbers.h"
-#include "..\random\random.h"
-#include "..\errors\errors.h"
+#include "generic.h"
+#include "big.numbers.h"
+#include "random.h"
+#include "errors.h"
 
 bool
 random_big_number_generate(unsigned_big_number * number, const uint64 number_length_in_bits, const byte * truly, const uint64 truly_length_in_bytes){

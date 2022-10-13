@@ -4,9 +4,9 @@
 #include <stdlib.h>
 #include <errno.h>
 
-#include "..\..\common\generic.h"
-#include "..\errors\errors.h"
-#include "..\strings\strings.h"
+#include "generic.h"
+#include "errors.h"
+#include "strings.h"
 #include "sockets.h"
 
 #pragma comment(lib, "Ws2_32.lib")

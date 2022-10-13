@@ -1,6 +1,6 @@
 .model flat
 
-INCLUDE units\cpuid\x86\cpuid.inc
+INCLUDE units\cpuid.x86\cpuid.inc
 
 ; uint64 random_residue_wrapped();
 EXTERN _random_residue_wrapped: PROC

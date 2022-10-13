@@ -1,7 +1,7 @@
-﻿#include "..\..\common\framework.h"
+﻿#include "framework.h"
 
-#include "..\..\common\generic.h"
-#include "..\errors\errors.h"
+#include "generic.h"
+#include "errors.h"
 #include "registry.h"
 
 static HKEY TranslateToHKEY(RootRegistryKey RootRegistryKey) {

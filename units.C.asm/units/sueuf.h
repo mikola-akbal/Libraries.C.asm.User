@@ -4,7 +4,7 @@
 
 #include <stddef.h>
 
-#include "..\..\common\generic.h"
+#include "generic.h"
 
 /*	SUEUF - Simple Unique Extensible Unicode Format:
 

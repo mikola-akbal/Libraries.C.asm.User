@@ -1,8 +1,8 @@
 INCLUDE big.numbers.inc
 INCLUDE big.number.zero.inc
 INCLUDE big.number.squeeze.length.inc
-INCLUDE units\errors\amd64\errors.inc
-INCLUDE units\strings\amd64\strings.inc
+INCLUDE units\errors.amd64\errors.inc
+INCLUDE units\strings.amd64\strings.inc
 
 _DATA SEGMENT
 _DATA ENDS

@@ -1,4 +1,4 @@
-INCLUDE units\cpuid\amd64\cpuid.inc
+INCLUDE units\cpuid.amd64\cpuid.inc
 
 ; extern "C" proc aes_encrypt_random_delta_sse2_aes(byte * initial, byte * message, const uint count, const byte * expansion);
 EXTERN aes_encrypt_random_delta_sse2_aes: PROC

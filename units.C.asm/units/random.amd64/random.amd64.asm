@@ -1,4 +1,4 @@
-INCLUDE units\cpuid\amd64\cpuid.inc
+INCLUDE units\cpuid.amd64\cpuid.inc
 
 ; uint64 random_residue_wrapped();
 EXTERN random_residue_wrapped: PROC

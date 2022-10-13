@@ -1,7 +1,7 @@
 ﻿#include <stdlib.h>
 
-#include "..\..\common\generic.h"
-#include "..\errors\errors.h"
+#include "generic.h"
+#include "errors.h"
 
 static
 proc

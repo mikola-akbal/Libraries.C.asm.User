@@ -3,14 +3,14 @@
 #include <stdlib.h>
 
 namespace Windows {
-	#include "..\..\common\targetver.h"
+	#include "targetver.h"
 	#include <windows.h>
 }
 
-#include "..\..\common\generic.h"
-#include "..\errors\errors.h"
-#include "..\memory\memory.h"
-#include "..\strings\strings.h"
+#include "generic.h"
+#include "errors.h"
+#include "memory.h"
+#include "strings.h"
 #include "executable.h"
 
 executable_structure *

@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "..\..\common\generic.h"
+#include "generic.h"
 
 /*	RDS - Reliable Datagram Sockets. RDP - Reliable Datagram Protocol.
 

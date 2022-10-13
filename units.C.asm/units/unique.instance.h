@@ -1,4 +1,4 @@
-﻿#include "..\..\common\generic.h"
+﻿#include "generic.h"
 
 //TODO: утерянный код
 

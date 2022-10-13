@@ -1,7 +1,7 @@
 ﻿#pragma once
 
-#include "..\common\generic.h"
-#include "..\sueuf\sueuf.h"
+#include "generic.h"
+#include "sueuf.h"
 
 /*	Simple realization of ini-files:
 

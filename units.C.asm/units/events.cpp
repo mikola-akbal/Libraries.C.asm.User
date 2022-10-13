@@ -1,9 +1,9 @@
-﻿#include "..\errors\errors.h"
-#include "..\memory\memory.h"
+﻿#include "errors.h"
+#include "memory.h"
 #include "events.h"
 
 namespace Windows {
-	#include "..\..\common\targetver.h"
+	#include "targetver.h"
 	#include <windows.h>
 }
 
