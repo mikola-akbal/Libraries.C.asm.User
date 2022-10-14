@@ -105,7 +105,7 @@
     <ClCompile Include="units\window.functions.cpp">
       <Filter>units</Filter>
     </ClCompile>
-    <ClCompile Include="units\unique.instance.cpp">
+    <ClCompile Include="units\Единственный_Экземпляр.cpp">
       <Filter>units</Filter>
     </ClCompile>
     <ClCompile Include="units\sueuf.cpp">
@@ -218,7 +218,7 @@
     <ClInclude Include="units\window.functions.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="units\unique.instance.h">
+    <ClInclude Include="units\Единственный_Экземпляр.h">
       <Filter>units</Filter>
     </ClInclude>
     <ClInclude Include="units\sueuf.h">
@@ -267,6 +267,9 @@
       <Filter>units</Filter>
     </ClInclude>
     <ClInclude Include="units\tables.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\Исключение.h">
       <Filter>units</Filter>
     </ClInclude>
   </ItemGroup>
