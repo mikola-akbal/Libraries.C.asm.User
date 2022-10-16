@@ -4,7 +4,7 @@
 #include "errors.h"
 #include "registry.h"
 
-static HKEY TranslateToHKEY(RootRegistryKey RootRegistryKey) {
+static HKEY Translate_To_HKEY(RootRegistryKey RootRegistryKey) {
 	switch (RootRegistryKey) {
 		case ClassesRoot: { return HKEY_CLASSES_ROOT; }
 		case CurrentConfig: { return HKEY_CURRENT_CONFIG; }
@@ -18,7 +18,7 @@ static HKEY TranslateToHKEY(RootRegistryKey RootRegistryKey) {
 
 bool registry_read_uint32(RootRegistryKey RootRegistryKey, const wchar_t * SubKey, const wchar_t * ValueName, uint32 * Value)
 {
-	HKEY RootKey = TranslateToHKEY(RootRegistryKey);
+	HKEY RootKey = Translate_To_HKEY(RootRegistryKey);
 
 	bool FunctionResult = true;
 
@@ -92,7 +92,7 @@ bool registry_read_uint32(RootRegistryKey RootRegistryKey, const wchar_t * SubKe
 
 bool registry_write_uint32(RootRegistryKey RootRegistryKey, const wchar_t * SubKey, const wchar_t * ValueName, const uint32 Value)
 {
-	HKEY RootKey = TranslateToHKEY(RootRegistryKey);
+	HKEY RootKey = Translate_To_HKEY(RootRegistryKey);
 
 	bool FunctionResult = true;
 

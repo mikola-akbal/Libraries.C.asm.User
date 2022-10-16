@@ -41,6 +41,7 @@
     <ClCompile Include="units\registry.cpp" />
     <ClCompile Include="units\rsa.cpp" />
     <ClCompile Include="units\byte.locker.cpp" />
+    <ClCompile Include="units\sha256.cpp" />
     <ClCompile Include="units\sha2m.cpp" />
     <ClCompile Include="units\sockets.cpp" />
     <ClCompile Include="units\stack.cpp" />
@@ -78,6 +79,7 @@
     <ClInclude Include="units\registry.h" />
     <ClInclude Include="units\rsa.h" />
     <ClInclude Include="units\byte.locker.h" />
+    <ClInclude Include="units\sha256.h" />
     <ClInclude Include="units\sha2m.h" />
     <ClInclude Include="units\sockets.h" />
     <ClInclude Include="units\stack.h" />

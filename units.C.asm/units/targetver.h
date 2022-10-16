@@ -7,7 +7,9 @@
 
 #include <WinSDKVer.h>
 
-#undef _WIN32_WINNT
-#define _WIN32_WINNT _WIN32_WINNT_WINXP
+// Теперь - Windows 10
 
-#include <SDKDDKVer.h>
+//#undef _WIN32_WINNT
+//#define _WIN32_WINNT _WIN32_WINNT_WINXP
+//
+//#include <SDKDDKVer.h>
