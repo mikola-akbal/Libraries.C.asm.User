@@ -8,9 +8,10 @@
 namespace Windows {
 	#include "targetver.h"
 	#include <windows.h>
-	//#include <ntstatus.h>
 	#include <bcrypt.h>
 }
+
+#pragma comment(lib, "Bcrypt.lib")
 
 
 
