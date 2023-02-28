@@ -50,7 +50,7 @@
     <ClCompile Include="units\tables.cpp" />
     <ClCompile Include="units\threads.cpp" />
     <ClCompile Include="units\time.cpp" />
-    <ClCompile Include="units\Единственный_Экземпляр.cpp" />
+    <ClCompile Include="units\unique.instance.cpp" />
     <ClCompile Include="units\window.functions.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -62,6 +62,7 @@
     <ClInclude Include="units\crt.h" />
     <ClInclude Include="units\errors.h" />
     <ClInclude Include="units\events.h" />
+    <ClInclude Include="units\exception.h" />
     <ClInclude Include="units\executable.h" />
     <ClInclude Include="units\files.h" />
     <ClInclude Include="units\framework.h" />
@@ -90,9 +91,8 @@
     <ClInclude Include="units\threads.h" />
     <ClInclude Include="units\time.h" />
     <ClInclude Include="units\time.stamp.counter.h" />
-    <ClInclude Include="units\Единственный_Экземпляр.h" />
+    <ClInclude Include="units\unique.instance.h" />
     <ClInclude Include="units\window.functions.h" />
-    <ClInclude Include="units\Исключение.h" />
   </ItemGroup>
   <ItemGroup>
     <MASM Include="units\byte.locker.amd64\byte.lock.asm">

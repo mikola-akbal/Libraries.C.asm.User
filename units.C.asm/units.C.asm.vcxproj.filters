@@ -105,9 +105,6 @@
     <ClCompile Include="units\window.functions.cpp">
       <Filter>units</Filter>
     </ClCompile>
-    <ClCompile Include="units\Единственный_Экземпляр.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
     <ClCompile Include="units\sueuf.cpp">
       <Filter>units</Filter>
     </ClCompile>
@@ -157,6 +154,9 @@
       <Filter>units</Filter>
     </ClCompile>
     <ClCompile Include="units\sha256.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\unique.instance.cpp">
       <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>
@@ -221,9 +221,6 @@
     <ClInclude Include="units\window.functions.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="units\Единственный_Экземпляр.h">
-      <Filter>units</Filter>
-    </ClInclude>
     <ClInclude Include="units\sueuf.h">
       <Filter>units</Filter>
     </ClInclude>
@@ -272,10 +269,13 @@
     <ClInclude Include="units\tables.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="units\Исключение.h">
+    <ClInclude Include="units\sha256.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="units\sha256.h">
+    <ClInclude Include="units\exception.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\unique.instance.h">
       <Filter>units</Filter>
     </ClInclude>
   </ItemGroup>
