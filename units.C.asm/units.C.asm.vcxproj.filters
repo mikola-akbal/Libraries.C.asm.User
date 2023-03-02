@@ -159,6 +159,9 @@
     <ClCompile Include="units\unique.instance.cpp">
       <Filter>units</Filter>
     </ClCompile>
+    <ClCompile Include="units\mutex.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="units\aes.h">
@@ -276,6 +279,9 @@
       <Filter>units</Filter>
     </ClInclude>
     <ClInclude Include="units\unique.instance.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\mutex.h">
       <Filter>units</Filter>
     </ClInclude>
   </ItemGroup>

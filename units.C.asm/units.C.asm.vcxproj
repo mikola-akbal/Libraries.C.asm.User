@@ -33,6 +33,7 @@
     <ClCompile Include="units\interface.cpp" />
     <ClCompile Include="units\memory.cpp" />
     <ClCompile Include="units\message.channel.cpp" />
+    <ClCompile Include="units\mutex.cpp" />
     <ClCompile Include="units\packet.queues.cpp" />
     <ClCompile Include="units\prime.numbers.cpp" />
     <ClCompile Include="units\random.big.numbers.cpp" />
@@ -72,6 +73,7 @@
     <ClInclude Include="units\interface.h" />
     <ClInclude Include="units\memory.h" />
     <ClInclude Include="units\message.channel.h" />
+    <ClInclude Include="units\mutex.h" />
     <ClInclude Include="units\packet.queues.h" />
     <ClInclude Include="units\prime.numbers.h" />
     <ClInclude Include="units\random.big.numbers.h" />
