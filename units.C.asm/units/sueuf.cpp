@@ -7,6 +7,9 @@
 #include "strings.h"
 #include "sueuf.h"
 
+
+
+
 /* Microsoft Visual Studio x86-64 */
 #if defined(_M_AMD64)
 	/* Realization in assembler module */
@@ -35,6 +38,9 @@ sueuf_length_in_symbols(const sueuf * string){
 }
 
 #endif
+
+
+
 
 bool
 convert_sueuf_to_utf_16_le(const sueuf * input, wchar_t * output, const uint output_buffer_length){
@@ -127,12 +133,21 @@ convert_sueuf_to_utf_16_le(const sueuf * input, wchar_t * output, const uint out
 	return result;
 }
 
+
+
+
 bool
-convert_utf_16_le_to_sueuf(const wchar_t * input, sueuf * output, const uint output_buffer_length){
-	if(output_buffer_length == 0){
-		if(!execution_of_error) { error("convert_utf_16_le_to_sueuf() - output_buffer_length == 0"); }
+convert_utf_16_le_to_sueuf(const wchar_t * input, sueuf * output, const uint output_buffer_length)
+{
+	if (output_buffer_length == 0)
+	{
+		error("convert_utf_16_le_to_sueuf() - output_buffer_length == 0");
+
 		return false;
 	}
+
+
+
 
 	bool result = true;
 
@@ -153,22 +168,25 @@ convert_utf_16_le_to_sueuf(const wchar_t * input, sueuf * output, const uint out
 		else {
 			uint16 high = current;
 
-			if(!(high >= 0xD800 && high <= 0xDBFF)){
-				if(!execution_of_error) { error_hexadecimal("convert_utf_16_le_to_sueuf() - wrong high symbol of surrogate pair. high = ", high); }
+			if (!(high >= 0xD800 && high <= 0xDBFF))
+			{
+				error_hexadecimal("convert_utf_16_le_to_sueuf() - wrong high symbol of surrogate pair. high = ", high);
 				result = false;
 				continue;
 			}
 
-			if(index + 1 >= input_length){
-				if(!execution_of_error) { error("convert_utf_16_le_to_sueuf() - last surrogate symbol is corrupted"); }
+			if (index + 1 >= input_length)
+			{
+				error("convert_utf_16_le_to_sueuf() - last surrogate symbol is corrupted");
 				result = false;
 				break;
 			}
 
 			uint16 low = input[index + 1];
 
-			if(!(low >= 0xDC00 && low <= 0xDFFF)){
-				if(!execution_of_error) { error_hexadecimal("convert_utf_16_le_to_sueuf() - wrong low symbol of surrogate pair. low = ", low); }
+			if (!(low >= 0xDC00 && low <= 0xDFFF))
+			{
+				error_hexadecimal("convert_utf_16_le_to_sueuf() - wrong low symbol of surrogate pair. low = ", low);
 				result = false;
 				continue;
 			}
@@ -189,8 +207,9 @@ convert_utf_16_le_to_sueuf(const wchar_t * input, sueuf * output, const uint out
 		else if(middle_seven) count = 2;
 		else count = 1;
 
-		if(output_length + count + 1 > output_buffer_length){
-			if(!execution_of_error) { error("convert_utf_16_le_to_sueuf() - there is no more space in output buffer"); }
+		if (output_length + count + 1 > output_buffer_length)
+		{
+			error("convert_utf_16_le_to_sueuf() - there is no more space in output buffer");
 			result = false;
 			break;
 		}
@@ -206,6 +225,9 @@ convert_utf_16_le_to_sueuf(const wchar_t * input, sueuf * output, const uint out
 	return result;
 }
 
+
+
+
 proc
 normalize_char_to_sueuf(char * string){
 	uint index = 0;
@@ -216,6 +238,9 @@ normalize_char_to_sueuf(char * string){
 		index++;
 	}
 }
+
+
+
 
 bool
 sueuf_append(sueuf * destination, const uint destination_buffer_length, const sueuf * append){
@@ -245,6 +270,9 @@ sueuf_append(sueuf * destination, const uint destination_buffer_length, const su
 
 	return result;
 }
+
+
+
 
 sueuf *
 sueuf_search(const sueuf * string, const sueuf * search){
