@@ -31,6 +31,7 @@
     <ClCompile Include="units\heap.cpp" />
     <ClCompile Include="units\ini.cpp" />
     <ClCompile Include="units\interface.cpp" />
+    <ClCompile Include="units\interlocked.cpp" />
     <ClCompile Include="units\memory.cpp" />
     <ClCompile Include="units\message.channel.cpp" />
     <ClCompile Include="units\mutex.cpp" />
@@ -71,6 +72,7 @@
     <ClInclude Include="units\heap.h" />
     <ClInclude Include="units\ini.h" />
     <ClInclude Include="units\interface.h" />
+    <ClInclude Include="units\interlocked.h" />
     <ClInclude Include="units\memory.h" />
     <ClInclude Include="units\message.channel.h" />
     <ClInclude Include="units\mutex.h" />
