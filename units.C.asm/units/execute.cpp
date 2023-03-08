@@ -1,9 +1,9 @@
-﻿#include "..\..\common\targetver.h"
-#include "..\..\common\framework.h"
+﻿#include "targetver.h"
+#include "framework.h"
 
-#include "..\..\common\generic.h"
-#include "..\errors\errors.h"
-#include "..\strings\strings.h"
+#include "generic.h"
+#include "errors.h"
+#include "strings.h"
 
 bool
 execute(const wchar_t * executable, const wchar_t * command_line){
