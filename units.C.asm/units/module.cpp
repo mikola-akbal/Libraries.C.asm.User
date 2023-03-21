@@ -182,7 +182,7 @@ module_get(bool executing_of_error)
 			Длина_Буфера_Пути	// [in] DWORD nSize
 		);
 
-		if(Количество == 0)
+		if (Количество == 0)
 		{
 			if (executing_of_error == false)
 			{
@@ -330,7 +330,12 @@ module_get(bool executing_of_error)
 	{
 		if (Экземпляр != null)
 		{
-			memory_free(Экземпляр, executing_of_error);
+			memory_free
+			(
+				Экземпляр,				// generic * address
+				false,					// const bool erase
+				executing_of_error		// bool executing_of_error
+			);
 		}
 
 		return null;
