@@ -283,7 +283,12 @@ executable_get(bool executing_of_error)
 	{
 		if (Экземпляр != null)
 		{
-			memory_free(Экземпляр, executing_of_error);
+			memory_free
+			(
+				Экземпляр,				// generic * address
+				false,					// const bool erase
+				executing_of_error		// bool executing_of_error
+			);
 		}
 
 		return null;

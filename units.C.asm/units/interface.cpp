@@ -4,10 +4,17 @@
 #include "errors.h"
 #include "interface.h"
 
+
+
+
 static byte * interface = null;
 
+
+
+
 bool
-interface_read(const wchar_t * path){
+interface_read(const wchar_t * path)
+{
 	bool result = false;
 
 	file_handle file = null;
@@ -88,8 +95,12 @@ interface_read(const wchar_t * path){
 	return result;
 }
 
+
+
+
 const wchar_t *
-interface_string(const uint64 index, const wchar_t * default_string){
+interface_string(const uint64 index, const wchar_t * default_string)
+{
 	if(!interface) return default_string;
 
 	uint64 count = *(uint64 *)interface;
@@ -101,8 +112,12 @@ interface_string(const uint64 index, const wchar_t * default_string){
 	return (const wchar_t *)(interface + offset[index]);
 }
 
+
+
+
 proc
-interface_release(){
+interface_release()
+{
 	memory_free(interface);
 	interface = null;
 }

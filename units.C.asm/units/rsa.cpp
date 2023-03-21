@@ -44,7 +44,12 @@ rsa_keys_free(rsa_keys_set * keys){
 	big_number_free(keys->first_prime_reciprocal);
 	big_number_free(keys->second_prime_reciprocal);
 
-	memory_free(keys);
+	memory_free
+	(
+		keys,	// generic * address
+		true	// const bool erase
+				// bool executing_of_error
+	);
 }
 
 bool
@@ -225,7 +230,12 @@ rsa_keys_read(const wchar_t * folder){
 
 	if(!result) rsa_keys_free(keys);
 
-	memory_free(buffer);
+	memory_free
+	(
+		buffer,		// generic * address
+		true		// const bool erase
+					// bool executing_of_error
+	);
 
 	return result;
 }
@@ -306,9 +316,21 @@ rsa_keys_write(const rsa_keys_set * keys, const wchar_t * folder){
 		}
 
 		result = true;
+
 	} while(null);
 
-	memory_free(buffer);
+
+
+
+	memory_free
+	(
+		buffer,		// generic * address
+		true		// const bool erase
+					// bool executing_of_error
+	);
+
+
+
 
 	return result;
 }

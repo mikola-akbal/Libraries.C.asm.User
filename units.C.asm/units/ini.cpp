@@ -9,8 +9,12 @@
 #include "sockets.h"
 #include "sueuf.h"
 
+
+
+
 bool
-ini_read(const wchar_t * path, const sueuf * section, const sueuf * key, sueuf * value, const uint value_buffer_length){
+ini_read(const wchar_t * path, const sueuf * section, const sueuf * key, sueuf * value, const uint value_buffer_length)
+{
 	if(value_buffer_length == 0) { error("ini_read(sueuf *) - incorrect parameter: (value_buffer_length == 0)"); return false; }
 
 	bool result = false;
@@ -95,8 +99,12 @@ ini_read(const wchar_t * path, const sueuf * section, const sueuf * key, sueuf *
 	return result;
 }
 
+
+
+
 bool
-ini_read(const wchar_t * path, const sueuf * section, const sueuf * key, wchar_t * value, const uint value_buffer_length){
+ini_read(const wchar_t * path, const sueuf * section, const sueuf * key, wchar_t * value, const uint value_buffer_length)
+{
 	bool result = false;
 
 	sueuf * buffer = null;
@@ -137,8 +145,12 @@ ini_read(const wchar_t * path, const sueuf * section, const sueuf * key, wchar_t
 	return result;
 }
 
+
+
+
 bool
-ini_write(const wchar_t * path, const sueuf * section, const sueuf * key, const sueuf * value){
+ini_write(const wchar_t * path, const sueuf * section, const sueuf * key, const sueuf * value)
+{
 	bool result = false;
 
 	file_handle file = null;
@@ -285,8 +297,12 @@ ini_write(const wchar_t * path, const sueuf * section, const sueuf * key, const 
 	return result;
 }
 
+
+
+
 bool
-ini_write(const wchar_t * path, const sueuf * section, const sueuf * key, const wchar_t * value){
+ini_write(const wchar_t * path, const sueuf * section, const sueuf * key, const wchar_t * value)
+{
 	bool result = false;
 
 	sueuf * buffer = null;
@@ -319,8 +335,12 @@ ini_write(const wchar_t * path, const sueuf * section, const sueuf * key, const 
 	return result;
 }
 
+
+
+
 bool
-ini_read_uint32(const wchar_t * path, const sueuf * section, const sueuf * key, uint32 * value){
+ini_read_uint32(const wchar_t * path, const sueuf * section, const sueuf * key, uint32 * value)
+{
 	bool exist;
 	if(!does_file_exist(path, &exist)){
 		error("ini_read_uint32() - error in does_file_exist()");
@@ -343,8 +363,12 @@ ini_read_uint32(const wchar_t * path, const sueuf * section, const sueuf * key, 
 	return true;
 }
 
+
+
+
 bool
-ini_write_uint32(const wchar_t * path, const sueuf * section, const sueuf * key, const uint32 value){
+ini_write_uint32(const wchar_t * path, const sueuf * section, const sueuf * key, const uint32 value)
+{
 	const uint32 buffer_length = 40;
 	char buffer[buffer_length];
 
@@ -361,8 +385,12 @@ ini_write_uint32(const wchar_t * path, const sueuf * section, const sueuf * key,
 	return true;
 }
 
+
+
+
 bool
-ini_read_ipv4(const wchar_t * path, const sueuf * section, const sueuf * key, uint32 * address){
+ini_read_ipv4(const wchar_t * path, const sueuf * section, const sueuf * key, uint32 * address)
+{
 	bool exist;
 	if(!does_file_exist(path, &exist)){
 		error("ini_read_ipv4() - error in does_file_exist()");

@@ -26,12 +26,24 @@ stack_create(const uint64 length){
 	return result;
 }
 
+
+
+
 proc
-stack_free(stack_structure * stack){
+stack_free(stack_structure * stack)
+{
 	if(stack == null) return;
 
-	memory_free(stack);
+	memory_free
+	(
+		stack,		// generic * address
+		true		// const bool erase
+					// bool executing_of_error
+	);
 }
+
+
+
 
 byte *
 stack_allocate(stack_structure * stack, const uint64 length){

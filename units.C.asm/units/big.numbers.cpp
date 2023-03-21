@@ -135,6 +135,9 @@ big_numbers_performance_initialize(){
 	big_numbers_performance_bit_value = 0;
 }
 
+
+
+
 proc
 big_numbers_performance_print(const uint64 total){
 	error("");
@@ -219,7 +222,8 @@ big_numbers_performance_print(const uint64 total){
 
 
 unsigned_big_number *
-big_number_create_unsigned(const uint64 buffer_length){
+big_number_create_unsigned(const uint64 buffer_length)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -253,8 +257,12 @@ big_number_create_unsigned(const uint64 buffer_length){
 	return result;
 }
 
+
+
+
 signed_big_number *
-big_number_create_signed(const uint64 buffer_length){
+big_number_create_signed(const uint64 buffer_length)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -291,8 +299,12 @@ big_number_create_signed(const uint64 buffer_length){
 	return result;
 }
 
+
+
+
 real_big_number *
-big_number_create_real(const uint64 buffer_length){
+big_number_create_real(const uint64 buffer_length)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -330,21 +342,40 @@ big_number_create_real(const uint64 buffer_length){
 	return result;
 }
 
+
+
+
 proc
-big_number_free(generic * number){
+big_number_free(generic * number)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
 
-	memory_free(number);
+
+
+
+	memory_free
+	(
+		number,		// generic * address
+		true		// const bool erase
+					// bool executing_of_error
+	);
+
+
+
 
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	big_numbers_performance_free += time_stamp_counter() - performance_begin;
 	#endif
 }
 
+
+
+
 unsigned_big_number *
-big_number_create_unsigned(stack_structure * stack, const uint64 buffer_length){
+big_number_create_unsigned(stack_structure * stack, const uint64 buffer_length)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -378,8 +409,12 @@ big_number_create_unsigned(stack_structure * stack, const uint64 buffer_length){
 	return result;
 }
 
+
+
+
 signed_big_number *
-big_number_create_signed(stack_structure * stack, const uint64 buffer_length){
+big_number_create_signed(stack_structure * stack, const uint64 buffer_length)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -416,8 +451,12 @@ big_number_create_signed(stack_structure * stack, const uint64 buffer_length){
 	return result;
 }
 
+
+
+
 real_big_number *
-big_number_create_real(stack_structure * stack, const uint64 buffer_length){
+big_number_create_real(stack_structure * stack, const uint64 buffer_length)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -455,8 +494,12 @@ big_number_create_real(stack_structure * stack, const uint64 buffer_length){
 	return result;
 }
 
+
+
+
 bool
-big_number_read(const wchar_t * path, unsigned_big_number * number){
+big_number_read(const wchar_t * path, unsigned_big_number * number)
+{
 	bool result = false;
 
 	file_handle file = null;
@@ -512,8 +555,12 @@ big_number_read(const wchar_t * path, unsigned_big_number * number){
 	return result;
 }
 
+
+
+
 bool
-big_number_write(const unsigned_big_number * number, const wchar_t * path){
+big_number_write(const unsigned_big_number * number, const wchar_t * path)
+{
 	bool result = false;
 
 	file_handle file = null;
@@ -548,8 +595,12 @@ big_number_write(const unsigned_big_number * number, const wchar_t * path){
 	return result;
 }
 
+
+
+
 bool
-big_number_copy(const unsigned_big_number * from, unsigned_big_number * to){
+big_number_copy(const unsigned_big_number * from, unsigned_big_number * to)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -570,8 +621,12 @@ big_number_copy(const unsigned_big_number * from, unsigned_big_number * to){
 	return true;
 }
 
+
+
+
 bool
-big_number_copy(const signed_big_number * from, signed_big_number * to){
+big_number_copy(const signed_big_number * from, signed_big_number * to)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -586,8 +641,12 @@ big_number_copy(const signed_big_number * from, signed_big_number * to){
 	return true;
 }
 
+
+
+
 bool
-big_number_copy(const real_big_number * from, real_big_number * to){
+big_number_copy(const real_big_number * from, real_big_number * to)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -603,8 +662,12 @@ big_number_copy(const real_big_number * from, real_big_number * to){
 	return true;
 }
 
+
+
+
 proc
-big_number_zero(signed_big_number * number){
+big_number_zero(signed_big_number * number)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -619,8 +682,12 @@ big_number_zero(signed_big_number * number){
 	#endif
 }
 
+
+
+
 proc
-big_number_zero(real_big_number * number){
+big_number_zero(real_big_number * number)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -636,8 +703,12 @@ big_number_zero(real_big_number * number){
 	#endif
 }
 
+
+
+
 proc
-big_number_set(unsigned_big_number * number, const uint64 value){
+big_number_set(unsigned_big_number * number, const uint64 value)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -652,8 +723,12 @@ big_number_set(unsigned_big_number * number, const uint64 value){
 	#endif
 }
 
+
+
+
 proc
-big_number_set(signed_big_number * number, const int64 sign, const uint64 value){
+big_number_set(signed_big_number * number, const int64 sign, const uint64 value)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -671,8 +746,12 @@ big_number_set(signed_big_number * number, const int64 sign, const uint64 value)
 	#endif
 }
 
+
+
+
 proc
-big_number_set(real_big_number * number, const int64 sign, const uint64 mantissa, const int64 exponent){
+big_number_set(real_big_number * number, const int64 sign, const uint64 mantissa, const int64 exponent)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -691,26 +770,42 @@ big_number_set(real_big_number * number, const int64 sign, const uint64 mantissa
 	#endif
 }
 
+
+
+
 bool
-big_number_is_zero(const unsigned_big_number * number){
+big_number_is_zero(const unsigned_big_number * number)
+{
 	if(number->length == 0) return true;
 	return false;
 }
 
+
+
+
 bool
-big_number_is_zero(const signed_big_number * number){
+big_number_is_zero(const signed_big_number * number)
+{
 	if(number->sign == 0) return true;
 	return false;
 }
 
+
+
+
 bool
-big_number_is_zero(const real_big_number * number){
+big_number_is_zero(const real_big_number * number)
+{
 	if(number->sign == 0) return true;
 	return false;
 }
 
+
+
+
 bool
-big_number_is_one(const unsigned_big_number * number){
+big_number_is_one(const unsigned_big_number * number)
+{
 	if(number->length == 1) if(number->buffer[0] == 1) return true;
 	return false;
 }
@@ -729,7 +824,8 @@ big_number_is_one(const unsigned_big_number * number){
 
 extern "C"
 proc
-big_number_zero(unsigned_big_number * number){
+big_number_zero(unsigned_big_number * number)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -744,9 +840,13 @@ big_number_zero(unsigned_big_number * number){
 	#endif
 }
 
+
+
+
 extern "C"
 proc
-big_number_squeeze_length(unsigned_big_number * number){
+big_number_squeeze_length(unsigned_big_number * number)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -761,9 +861,13 @@ big_number_squeeze_length(unsigned_big_number * number){
 	#endif
 }
 
+
+
+
 extern "C"
 uint64
-big_number_bit_length(const unsigned_big_number * number){
+big_number_bit_length(const unsigned_big_number * number)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -783,9 +887,13 @@ big_number_bit_length(const unsigned_big_number * number){
 	return result;
 }
 
+
+
+
 extern "C"
 uint64
-big_number_lowest_zero_bits_length(const unsigned_big_number * number){
+big_number_lowest_zero_bits_length(const unsigned_big_number * number)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -808,9 +916,13 @@ big_number_lowest_zero_bits_length(const unsigned_big_number * number){
 	return result;
 }
 
+
+
+
 extern "C"
 bool
-big_number_increment(unsigned_big_number * number){
+big_number_increment(unsigned_big_number * number)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -830,9 +942,13 @@ big_number_increment(unsigned_big_number * number){
 	return true;
 }
 
+
+
+
 extern "C"
 bool
-big_number_decrement(unsigned_big_number * number){
+big_number_decrement(unsigned_big_number * number)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -854,9 +970,13 @@ big_number_decrement(unsigned_big_number * number){
 	return true;
 }
 
+
+
+
 extern "C"
 bool
-big_number_add_to_offset(unsigned_big_number * number, const uint64 offset, const unsigned_big_number * add){
+big_number_add_to_offset(unsigned_big_number * number, const uint64 offset, const unsigned_big_number * add)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -907,9 +1027,13 @@ big_number_add_to_offset(unsigned_big_number * number, const uint64 offset, cons
 	return true;
 }
 
+
+
+
 extern "C"
 bool
-big_number_subtract(unsigned_big_number * number, const unsigned_big_number * subtract){
+big_number_subtract(unsigned_big_number * number, const unsigned_big_number * subtract)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -949,9 +1073,13 @@ big_number_subtract(unsigned_big_number * number, const unsigned_big_number * su
 	return true;
 }
 
+
+
+
 extern "C"
 bool
-big_number_multiplicate_simple(const unsigned_big_number * first, const unsigned_big_number * second, unsigned_big_number * result){
+big_number_multiplicate_simple(const unsigned_big_number * first, const unsigned_big_number * second, unsigned_big_number * result)
+{
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
@@ -2286,8 +2414,19 @@ big_number_print_binary(const unsigned_big_number * number){
 
 	error(buffer);
 
-	memory_free(buffer);
+
+
+
+	memory_free
+	(
+		buffer,		// generic * address
+		true		// const bool erase
+					// bool executing_of_error
+	);
 }
+
+
+
 
 proc
 big_number_print_binary(const signed_big_number * number){
@@ -2300,6 +2439,9 @@ big_number_print_binary(const signed_big_number * number){
 	big_number_print_binary(number->value);
 }
 
+
+
+
 proc
 big_number_print_binary(const real_big_number * number){
 	if(!number){
@@ -2311,6 +2453,9 @@ big_number_print_binary(const real_big_number * number){
 	big_number_print_exponent(number);
 	big_number_print_binary(number->mantissa);
 }
+
+
+
 
 proc
 big_number_print_hexadecimal(const unsigned_big_number * number){
@@ -2351,8 +2496,19 @@ big_number_print_hexadecimal(const unsigned_big_number * number){
 
 	error(buffer);
 
-	memory_free(buffer);
+
+
+
+	memory_free
+	(
+		buffer,		// generic * address
+		true		// const bool erase
+					// bool executing_of_error
+	);
 }
+
+
+
 
 proc
 big_number_print_hexadecimal(const signed_big_number * number){
@@ -2364,6 +2520,9 @@ big_number_print_hexadecimal(const signed_big_number * number){
 	big_number_print_sign(number);
 	big_number_print_hexadecimal(number->value);
 }
+
+
+
 
 proc
 big_number_print_hexadecimal(const real_big_number * number){
