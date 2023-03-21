@@ -18,11 +18,16 @@ namespace Windows
 
 
 // Длины буферов в символах
-#define path_buffer_length (4 * 1024)
-#define folder_buffer_length path_buffer_length
-#define name_buffer_length (512)
-#define extension_buffer_length name_buffer_length
-#define name_without_extension_buffer_length name_buffer_length
+
+#define Длина_Буфера_Пути (4 * 1024)
+
+#define Длина_Буфера_Папки Длина_Буфера_Пути
+
+#define Длина_Буфера_Имени (512)
+
+#define Длина_Буфера_Расширения Длина_Буфера_Имени
+
+#define Длина_Буфера_Имени_Без_Расширения Длина_Буфера_Имени
 
 
 
@@ -54,23 +59,23 @@ executable_get(bool executing_of_error)
 
 	do
 	{
-		const uint64 common_length = sizeof(executable)
-								   + path_buffer_length * sizeof(wchar_t)
-								   + folder_buffer_length * sizeof(wchar_t)
-								   + name_buffer_length * sizeof(wchar_t)
-								   + extension_buffer_length * sizeof(wchar_t)
-								   + name_without_extension_buffer_length * sizeof(wchar_t);
+		const uint64 Общая_Длина = sizeof(executable)
+								 + Длина_Буфера_Пути * sizeof(wchar_t)
+								 + Длина_Буфера_Папки * sizeof(wchar_t)
+								 + Длина_Буфера_Имени * sizeof(wchar_t)
+								 + Длина_Буфера_Расширения * sizeof(wchar_t)
+								 + Длина_Буфера_Имени_Без_Расширения * sizeof(wchar_t);
 
 
 
 
-		byte * Общий_Блок_Памяти = memory_allocate(common_length, executing_of_error);
+		byte * Общий_Блок_Памяти = memory_allocate(Общая_Длина, executing_of_error);
 
 		if (Общий_Блок_Памяти == null)
 		{
 			if (executing_of_error == false)
 			{
-				error_uint64("executable_get() - error in memory_allocate(). common_length = ", common_length);
+				error_uint64("executable_get() - error in memory_allocate(). Общая_Длина = ", Общая_Длина);
 			}
 
 			break;
@@ -93,35 +98,35 @@ executable_get(bool executing_of_error)
 
 		Экземпляр->path = (wchar_t *)(Общий_Блок_Памяти + Смещение);
 
-		Смещение += path_buffer_length * sizeof(wchar_t);
+		Смещение += Длина_Буфера_Пути * sizeof(wchar_t);
 
 
 
 
 		Экземпляр->folder = (wchar_t *)(Общий_Блок_Памяти + Смещение);
 
-		Смещение += folder_buffer_length * sizeof(wchar_t);
+		Смещение += Длина_Буфера_Папки * sizeof(wchar_t);
 
 
 
 
 		Экземпляр->name = (wchar_t *)(Общий_Блок_Памяти + Смещение);
 
-		Смещение += name_buffer_length * sizeof(wchar_t);
+		Смещение += Длина_Буфера_Имени * sizeof(wchar_t);
 
 
 
 
 		Экземпляр->extension = (wchar_t *)(Общий_Блок_Памяти + Смещение);
 
-		Смещение += extension_buffer_length * sizeof(wchar_t);
+		Смещение += Длина_Буфера_Расширения * sizeof(wchar_t);
 
 
 
 
 		Экземпляр->name_without_extension = (wchar_t *)(Общий_Блок_Памяти + Смещение);
 
-		Смещение += name_without_extension_buffer_length * sizeof(wchar_t);
+		Смещение += Длина_Буфера_Имени_Без_Расширения * sizeof(wchar_t);
 
 
 
@@ -139,7 +144,12 @@ executable_get(bool executing_of_error)
 
 
 
-		uint32 Количество = Windows::GetModuleFileNameW(null, Экземпляр->path, path_buffer_length);
+		uint32 Количество = Windows::GetModuleFileNameW
+		(
+			null,				// [in, optional] HMODULE hModule
+			Экземпляр->path,	// [out] LPWSTR lpFilename
+			Длина_Буфера_Пути	// [in] DWORD nSize
+		);
 
 		if(Количество == 0)
 		{
@@ -158,9 +168,9 @@ executable_get(bool executing_of_error)
 
 		// На всякий случай, финализируем строку нулём
 
-		if (Количество >= path_buffer_length)
+		if (Количество >= Длина_Буфера_Пути)
 		{
-			Количество = path_buffer_length - 1;
+			Количество = Длина_Буфера_Пути - 1;
 		}
 
 		Экземпляр->path[Количество] = 0;
@@ -168,9 +178,9 @@ executable_get(bool executing_of_error)
 
 
 
-		// Copy path to folder
+		// Копируем путь в папку
 
-		if (!wchar_t_append(Экземпляр->folder, folder_buffer_length, Экземпляр->path, executing_of_error))
+		if (!wchar_t_append(Экземпляр->folder, Длина_Буфера_Папки, Экземпляр->path, executing_of_error))
 		{
 			if (executing_of_error == false)
 			{
@@ -208,7 +218,7 @@ executable_get(bool executing_of_error)
 
 		// Copy name of executable
 
-		if (!wchar_t_append(Экземпляр->name, name_buffer_length, Экземпляр->folder + Индекс + 1, executing_of_error))
+		if (!wchar_t_append(Экземпляр->name, Длина_Буфера_Имени, Экземпляр->folder + Индекс + 1, executing_of_error))
 		{
 			if (executing_of_error == false)
 			{
@@ -225,7 +235,7 @@ executable_get(bool executing_of_error)
 
 		Экземпляр->folder[Индекс + 1] = 0;
 
-		if (!wchar_t_append(Экземпляр->name_without_extension, name_without_extension_buffer_length, Экземпляр->name, executing_of_error))
+		if (!wchar_t_append(Экземпляр->name_without_extension, Длина_Буфера_Имени_Без_Расширения, Экземпляр->name, executing_of_error))
 		{
 			if (executing_of_error == false)
 			{
@@ -239,12 +249,12 @@ executable_get(bool executing_of_error)
 
 
 		// Ищем последнюю точку в имени файла
-		wchar_t * LastDotPointer = wcsrchr(Экземпляр->name_without_extension, L'.');
+		wchar_t * Указатель_На_Последнюю_Точку = wcsrchr(Экземпляр->name_without_extension, L'.');
 
 		// Если точка в имени файла присутствует
-		if (LastDotPointer != null)
+		if (Указатель_На_Последнюю_Точку != null)
 		{
-			if (!wchar_t_append(Экземпляр->extension, extension_buffer_length, LastDotPointer, executing_of_error))
+			if (!wchar_t_append(Экземпляр->extension, Длина_Буфера_Расширения, Указатель_На_Последнюю_Точку, executing_of_error))
 			{
 				if (executing_of_error == false)
 				{
@@ -254,7 +264,7 @@ executable_get(bool executing_of_error)
 				break;
 			}
 
-			*LastDotPointer = 0;
+			*Указатель_На_Последнюю_Точку = 0;
 		}
 
 
