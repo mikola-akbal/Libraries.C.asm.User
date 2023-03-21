@@ -165,6 +165,9 @@
     <ClCompile Include="units\interlocked.cpp">
       <Filter>units</Filter>
     </ClCompile>
+    <ClCompile Include="units\module.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="units\aes.h">
@@ -288,6 +291,9 @@
       <Filter>units</Filter>
     </ClInclude>
     <ClInclude Include="units\interlocked.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\module.h">
       <Filter>units</Filter>
     </ClInclude>
   </ItemGroup>
