@@ -17,21 +17,6 @@ namespace Windows
 
 
 
-// Длины буферов в символах
-
-#define Длина_Буфера_Пути (4 * 1024)
-
-#define Длина_Буфера_Папки Длина_Буфера_Пути
-
-#define Длина_Буфера_Имени (512)
-
-#define Длина_Буфера_Расширения Длина_Буфера_Имени
-
-#define Длина_Буфера_Имени_Без_Расширения Длина_Буфера_Имени
-
-
-
-
 static
 module *
 Общий_Экземпляр = null;
@@ -42,6 +27,211 @@ module *
 static
 bool
 Статическая_Переменная_Этого_Модуля;
+
+
+
+
+/// <summary>
+/// Находит длину пути
+/// </summary>
+static
+bool
+Найти_Длину_Пути(uint32 * Длина_В_Символах, bool executing_of_error)
+{
+	if (Длина_В_Символах == null)
+	{
+		if (executing_of_error == false)
+		{
+			error(L"module::Найти_Длину_Пути() - Длина_В_Символах == null");
+		}
+
+		return false;
+	}
+
+
+
+
+	Windows::HMODULE Описатель_Модуля = null;
+
+	wchar_t * Буфер_MAX_PATH = null;
+
+	wchar_t * Буфер_32767 = null;
+
+	bool Результат = false;
+
+
+
+
+	do
+	{
+		Windows::BOOL Результат_BOOL = Windows::GetModuleHandleExW
+		(
+			GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,						// [in] DWORD dwFlags. The lpModuleName parameter is an address in the module.
+			(Windows::LPCWSTR)&Статическая_Переменная_Этого_Модуля,		// [in, optional] LPCWSTR lpModuleName
+			&Описатель_Модуля											// [out] HMODULE * phModule
+		);
+
+		if (!Результат_BOOL)
+		{
+			if (executing_of_error == false)
+			{
+				error_last();
+
+				error(L"module::Найти_Длину_Пути() - error in Windows::GetModuleHandleExW()");
+			}
+
+			break;
+		}
+
+
+
+
+		// Сначала с буфером MAX_PATH
+
+		uint32 Длина_Буфера_В_Символах = MAX_PATH;
+
+		Буфер_MAX_PATH = (wchar_t *)memory_allocate(Длина_Буфера_В_Символах * sizeof(wchar_t), executing_of_error);
+
+		if (Буфер_MAX_PATH == null)
+		{
+			if (executing_of_error == false)
+			{
+				error_uint64(L"module::Найти_Длину_Пути() - ошибка в memory_allocate(). Длина_Буфера_В_Символах = ", Длина_Буфера_В_Символах);
+			}
+
+			break;
+		}
+
+
+
+
+		uint32 Длина_Пути_В_Символах = Windows::GetModuleFileNameW
+		(
+			Описатель_Модуля,			// [in, optional] HMODULE hModule
+			Буфер_MAX_PATH,				// [out] LPWSTR lpFilename
+			Длина_Буфера_В_Символах		// [in] DWORD nSize
+		);
+
+		if (Длина_Пути_В_Символах == 0)
+		{
+			if (executing_of_error == false)
+			{
+				error_last();
+
+				error(L"module::Найти_Длину_Пути() - ошибка в Windows::GetModuleFileNameW() - 1");
+			}
+
+			break;
+		}
+
+
+
+
+		if (Длина_Пути_В_Символах <= Длина_Буфера_В_Символах - 1)
+		{
+			*Длина_В_Символах = Длина_Пути_В_Символах;
+
+			Результат = true;
+
+			break;
+		}
+
+
+
+
+		// Теперь с буфером 32767
+
+		Длина_Буфера_В_Символах = 32767 + 1;
+
+		Буфер_32767 = (wchar_t *)memory_allocate(Длина_Буфера_В_Символах * sizeof(wchar_t), executing_of_error);
+
+		if (Буфер_32767 == null)
+		{
+			if (executing_of_error == false)
+			{
+				error_uint64(L"module::Найти_Длину_Пути() - ошибка в memory_allocate(). Длина_Буфера_В_Символах = ", Длина_Буфера_В_Символах);
+			}
+
+			break;
+		}
+
+
+
+
+		Длина_Пути_В_Символах = Windows::GetModuleFileNameW
+		(
+			Описатель_Модуля,			// [in, optional] HMODULE hModule
+			Буфер_32767,				// [out] LPWSTR lpFilename
+			Длина_Буфера_В_Символах		// [in] DWORD nSize
+		);
+
+		if (Длина_Пути_В_Символах == 0)
+		{
+			if (executing_of_error == false)
+			{
+				error_last();
+
+				error(L"module::Найти_Длину_Пути() - ошибка в Windows::GetModuleFileNameW() - 2");
+			}
+
+			break;
+		}
+
+
+
+
+		if (Длина_Пути_В_Символах <= Длина_Буфера_В_Символах - 1)
+		{
+			*Длина_В_Символах = Длина_Пути_В_Символах;
+
+			Результат = true;
+
+			break;
+		}
+
+	} while(false);
+
+
+
+
+	if (Описатель_Модуля != null)
+	{
+		if (!Windows::FreeLibrary(Описатель_Модуля))
+		{
+			if (executing_of_error == false)
+			{
+				error_last();
+
+				error(L"module::Найти_Длину_Пути() - error in Windows::FreeLibrary()");
+			}
+		}
+	}
+
+	if (Буфер_MAX_PATH != null)
+	{
+		memory_free
+		(
+			Буфер_MAX_PATH,			// generic * address
+			false,					// const bool erase
+			executing_of_error		// bool executing_of_error
+		);
+	}
+
+	if (Буфер_32767 != null)
+	{
+		memory_free
+		(
+			Буфер_32767,			// generic * address
+			false,					// const bool erase
+			executing_of_error		// bool executing_of_error
+		);
+	}
+
+
+
+
+	return Результат;
+}
 
 
 
@@ -68,12 +258,32 @@ module_get(bool executing_of_error)
 
 	do
 	{
+		uint32 Длина_Пути_В_Символах;
+
+		if (Найти_Длину_Пути(&Длина_Пути_В_Символах, executing_of_error) == false)
+		{
+			if (executing_of_error == false)
+			{
+				error(L"module_get() - ошибка в Найти_Длину_Пути()");
+			}
+
+			break;
+		}
+
+
+
+
+		uint32 Длина_Буфера_В_Символах = Длина_Пути_В_Символах + 1;
+
+
+
+
 		const uint64 Общая_Длина = sizeof(module)
-								 + Длина_Буфера_Пути * sizeof(wchar_t)
-								 + Длина_Буфера_Папки * sizeof(wchar_t)
-								 + Длина_Буфера_Имени * sizeof(wchar_t)
-								 + Длина_Буфера_Расширения * sizeof(wchar_t)
-								 + Длина_Буфера_Имени_Без_Расширения * sizeof(wchar_t);
+								 + Длина_Буфера_В_Символах * sizeof(wchar_t)	// path
+								 + Длина_Буфера_В_Символах * sizeof(wchar_t)	// folder
+								 + Длина_Буфера_В_Символах * sizeof(wchar_t)	// name
+								 + Длина_Буфера_В_Символах * sizeof(wchar_t)	// extension
+								 + Длина_Буфера_В_Символах * sizeof(wchar_t);	// name_without_extension
 
 
 
@@ -84,7 +294,7 @@ module_get(bool executing_of_error)
 		{
 			if (executing_of_error == false)
 			{
-				error_uint64("module_get() - error in memory_allocate(). Общая_Длина = ", Общая_Длина);
+				error_uint64(L"module_get() - error in memory_allocate(). Общая_Длина = ", Общая_Длина);
 			}
 
 			break;
@@ -107,35 +317,35 @@ module_get(bool executing_of_error)
 
 		Экземпляр->path = (wchar_t *)(Общий_Блок_Памяти + Смещение);
 
-		Смещение += Длина_Буфера_Пути * sizeof(wchar_t);
+		Смещение += Длина_Буфера_В_Символах * sizeof(wchar_t);
 
 
 
 
 		Экземпляр->folder = (wchar_t *)(Общий_Блок_Памяти + Смещение);
 
-		Смещение += Длина_Буфера_Папки * sizeof(wchar_t);
+		Смещение += Длина_Буфера_В_Символах * sizeof(wchar_t);
 
 
 
 
 		Экземпляр->name = (wchar_t *)(Общий_Блок_Памяти + Смещение);
 
-		Смещение += Длина_Буфера_Имени * sizeof(wchar_t);
+		Смещение += Длина_Буфера_В_Символах * sizeof(wchar_t);
 
 
 
 
 		Экземпляр->extension = (wchar_t *)(Общий_Блок_Памяти + Смещение);
 
-		Смещение += Длина_Буфера_Расширения * sizeof(wchar_t);
+		Смещение += Длина_Буфера_В_Символах * sizeof(wchar_t);
 
 
 
 
 		Экземпляр->name_without_extension = (wchar_t *)(Общий_Блок_Памяти + Смещение);
 
-		Смещение += Длина_Буфера_Имени_Без_Расширения * sizeof(wchar_t);
+		Смещение += Длина_Буфера_В_Символах * sizeof(wchar_t);
 
 
 
@@ -166,7 +376,7 @@ module_get(bool executing_of_error)
 			{
 				error_last();
 
-				error("module_get() - error in Windows::GetModuleHandleExW()");
+				error(L"module_get() - error in Windows::GetModuleHandleExW()");
 			}
 
 			break;
@@ -175,20 +385,32 @@ module_get(bool executing_of_error)
 
 
 
-		uint32 Количество = Windows::GetModuleFileNameW
+		Длина_Пути_В_Символах = Windows::GetModuleFileNameW
 		(
-			Описатель_Модуля,	// [in, optional] HMODULE hModule
-			Экземпляр->path,	// [out] LPWSTR lpFilename
-			Длина_Буфера_Пути	// [in] DWORD nSize
+			Описатель_Модуля,			// [in, optional] HMODULE hModule
+			Экземпляр->path,			// [out] LPWSTR lpFilename
+			Длина_Буфера_В_Символах		// [in] DWORD nSize
 		);
 
-		if (Количество == 0)
+		if (Длина_Пути_В_Символах == 0)
 		{
 			if (executing_of_error == false)
 			{
 				error_last();
 
-				error("module_get() - error in Windows::GetModuleFileNameW()");
+				error(L"module_get() - ошибка в Windows::GetModuleFileNameW()");
+			}
+
+			break;
+		}
+
+		if (Длина_Пути_В_Символах >= Длина_Буфера_В_Символах)
+		{
+			if (executing_of_error == false)
+			{
+				error_last();
+
+				error(L"module_get() - Длина_Пути_В_Символах >= Длина_Буфера_В_Символах - так быть не должно");
 			}
 
 			break;
@@ -198,24 +420,18 @@ module_get(bool executing_of_error)
 
 
 		// На всякий случай, финализируем строку нулём
-
-		if (Количество >= Длина_Буфера_Пути)
-		{
-			Количество = Длина_Буфера_Пути - 1;
-		}
-
-		Экземпляр->path[Количество] = 0;
+		Экземпляр->path[Длина_Пути_В_Символах] = 0;
 
 
 
 
 		// Копируем путь в папку
 
-		if (!wchar_t_append(Экземпляр->folder, Длина_Буфера_Папки, Экземпляр->path, executing_of_error))
+		if (!wchar_t_append(Экземпляр->folder, Длина_Буфера_В_Символах, Экземпляр->path, executing_of_error))
 		{
 			if (executing_of_error == false)
 			{
-				error("module_get() - error in wchar_t_append() - 1");
+				error(L"module_get() - error in wchar_t_append() - 1");
 			}
 
 			break;
@@ -224,7 +440,7 @@ module_get(bool executing_of_error)
 
 
 
-		int32 Индекс = (int32)Количество;
+		int32 Индекс = (int32)Длина_Пути_В_Символах;
 
 		while (--Индекс >= 0)
 		{
@@ -249,11 +465,11 @@ module_get(bool executing_of_error)
 
 		// Copy name of module
 
-		if (!wchar_t_append(Экземпляр->name, Длина_Буфера_Имени, Экземпляр->folder + Индекс + 1, executing_of_error))
+		if (!wchar_t_append(Экземпляр->name, Длина_Буфера_В_Символах, Экземпляр->folder + Индекс + 1, executing_of_error))
 		{
 			if (executing_of_error == false)
 			{
-				error("module_get() - error in wchar_t_append() - 2");
+				error(L"module_get() - error in wchar_t_append() - 2");
 			}
 
 			break;
@@ -262,15 +478,17 @@ module_get(bool executing_of_error)
 
 
 
-		// End folder after slash
-
+		// Завершаем папку после слэша
 		Экземпляр->folder[Индекс + 1] = 0;
 
-		if (!wchar_t_append(Экземпляр->name_without_extension, Длина_Буфера_Имени_Без_Расширения, Экземпляр->name, executing_of_error))
+
+
+
+		if (!wchar_t_append(Экземпляр->name_without_extension, Длина_Буфера_В_Символах, Экземпляр->name, executing_of_error))
 		{
 			if (executing_of_error == false)
 			{
-				error("module_get() - error in wchar_t_append() - 3");
+				error(L"module_get() - error in wchar_t_append() - 3");
 			}
 
 			break;
@@ -285,11 +503,11 @@ module_get(bool executing_of_error)
 		// Если точка в имени файла присутствует
 		if (Указатель_На_Последнюю_Точку != null)
 		{
-			if (!wchar_t_append(Экземпляр->extension, Длина_Буфера_Расширения, Указатель_На_Последнюю_Точку, executing_of_error))
+			if (!wchar_t_append(Экземпляр->extension, Длина_Буфера_В_Символах, Указатель_На_Последнюю_Точку, executing_of_error))
 			{
 				if (executing_of_error == false)
 				{
-					error("module_get() - error in wchar_t_append() - 4");
+					error(L"module_get() - error in wchar_t_append() - 4");
 				}
 
 				break;
@@ -318,7 +536,7 @@ module_get(bool executing_of_error)
 			{
 				error_last();
 
-				error("module_get() - error in Windows::FreeLibrary()");
+				error(L"module_get() - error in Windows::FreeLibrary()");
 			}
 		}
 	}
