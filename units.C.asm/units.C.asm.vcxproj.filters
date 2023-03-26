@@ -55,9 +55,6 @@
     <Filter Include="units\byte.locker.amd64">
       <UniqueIdentifier>{6f808bd2-d6bb-48e6-8b1c-a54397934639}</UniqueIdentifier>
     </Filter>
-    <Filter Include="units\byte.locker.x86">
-      <UniqueIdentifier>{a3ab331e-6b9c-4fe0-8e00-6ce0360de410}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="units\aes.cpp">
@@ -474,12 +471,6 @@
     </MASM>
     <MASM Include="units\byte.locker.amd64\byte.unlock.asm">
       <Filter>units\byte.locker.amd64</Filter>
-    </MASM>
-    <MASM Include="units\byte.locker.x86\byte.lock.asm">
-      <Filter>units\byte.locker.x86</Filter>
-    </MASM>
-    <MASM Include="units\byte.locker.x86\byte.unlock.asm">
-      <Filter>units\byte.locker.x86</Filter>
     </MASM>
   </ItemGroup>
   <ItemGroup>
