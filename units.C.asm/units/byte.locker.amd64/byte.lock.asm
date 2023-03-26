@@ -9,18 +9,19 @@ _TEXT SEGMENT
 	PUBLIC byte_lock
 	byte_lock PROC
 
-		; al = marker of locked semaphore
+		; al = маркер занятого локера
 		mov al, 1
 
 	exchange_cycle:
 
-		; Atomic exchange : byte <=> al (signal LOCK# is generated automatically for this instruction)
+		; Атомарный обмен : byte <=> al (сигнал LOCK# генерируется для этой инструкции автоматически)
 		xchg byte ptr [rcx], al
-		; If byte is still occupied by another thread - repeat
+
+		; Если локер всё ещё занят другим потоком - повторить
 		test al, al
 		jnz exchange_cycle
 
-		; Ready - byte is locked by this thread
+		; Готово - локер занят этим потоком
 
 		ret
 

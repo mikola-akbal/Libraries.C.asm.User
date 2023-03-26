@@ -2,15 +2,53 @@
 
 #include "generic.h"
 
-/*	Byte locker here means simple byte in memory with possible values 0 and 1.
-	It is locked by atomic instruction "(LOCK)XCHG byte ptr [semaphore], al(=1)".
-	"byte_lock" repeats this instruction infinitely until receives value of byte == 0.
 
-	It is good for fast atomic operations - when locking cycle is cheaper then putting thread
-	into the waiting state.
+
+
+/*	Байтовый локер - это байт в памяти с возможными значениями 0 и 1.
+	Этот байт занимается атомарной инструкцией "XCHG byte ptr [locker], 1".
+	Сигнал LOCK# генерируется для этой инструкции автоматически.
+
+	Процедура "byte_lock" повторяет эту инструкцию бесконечно до тех пор,
+	пока не получает предыдущее значение локера, равное 0.
+	Означающее, что локер был свободен, и оказался занят в результате этого обмена.
+
+	Хорошо подходит для быстрых атомарных операций - когда цикл занятия дешевле,
+	чем помещение потока в спящее состояние.
 */
 
+
+
+
+/// <summary>
+/// Маркер свободного байтового локера
+/// </summary>
+/// 
+/// <remarks>
+/// Может использоваться для инициализации вместо вызова метода byte_locker_initialize()
+/// </remarks>
+#define byte_locker_marker_free (0)
+
+
+
+
+/// <summary>
+/// Инициализирует байтовый локер
+/// </summary>
 proc byte_locker_initialize(byte * byte);
 
+
+
+
+/// <summary>
+/// Занимает байтовый локер
+/// </summary>
 extern "C" proc byte_lock(byte * byte);
+
+
+
+
+/// <summary>
+/// Освобождает байтовый локер
+/// </summary>
 extern "C" proc byte_unlock(byte * byte);

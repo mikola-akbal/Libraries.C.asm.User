@@ -11,6 +11,7 @@ _TEXT SEGMENT
 
 		; *byte = 0
 		mov byte ptr [rcx], 0
+
 		ret
 
 	byte_unlock ENDP

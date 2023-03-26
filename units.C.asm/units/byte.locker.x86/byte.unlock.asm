@@ -11,10 +11,12 @@ _TEXT SEGMENT
 	PUBLIC _byte_unlock
 	_byte_unlock PROC
 
-		; ecx = address of byte
+		; ecx = адрес локера
 		mov ecx, dword ptr [esp + 4]
+
 		; *byte = 0
 		mov byte ptr [ecx], 0
+
 		ret
 
 	_byte_unlock ENDP

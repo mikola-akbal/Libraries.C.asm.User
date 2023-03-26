@@ -11,20 +11,22 @@ _TEXT SEGMENT
 	PUBLIC _byte_lock
 	_byte_lock PROC
 
-		; al = marker of locked byte
+		; al = маркер занятого локера
 		mov al, 1
-		; ecx = address of byte
+
+		; ecx = адрес локера
 		mov ecx, dword ptr [esp + 4]
 
 	exchange_cycle:
 
-		; Atomic exchange : byte <=> al (signal LOCK# is generated automatically for this instruction)
+		; Атомарный обмен : byte <=> al (сигнал LOCK# генерируется для этой инструкции автоматически)
 		xchg byte ptr [ecx], al
-		; If byte is still occupied by another thread - repeat
+
+		; Если локер всё ещё занят другим потоком - повторить
 		test al, al
 		jnz exchange_cycle
 
-		; Ready - byte is locked by this thread
+		; Готово - локер занят этим потоком
 
 		ret
 
