@@ -22,9 +22,6 @@
     <Filter Include="units\time.stamp.counter.amd64">
       <UniqueIdentifier>{b31d8bf0-bd73-4c4d-8d45-5f366ee53b63}</UniqueIdentifier>
     </Filter>
-    <Filter Include="units\time.stamp.counter.x86">
-      <UniqueIdentifier>{dc54b19b-d412-4b95-8938-6bf7e67ea82b}</UniqueIdentifier>
-    </Filter>
     <Filter Include="units\sockets.amd64">
       <UniqueIdentifier>{e3e265b5-3c1c-4a0a-9d69-b5d0c1a5d5e6}</UniqueIdentifier>
     </Filter>
@@ -157,6 +154,9 @@
       <Filter>units</Filter>
     </ClCompile>
     <ClCompile Include="units\atomic.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\time.stamp.counter.cpp">
       <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>
@@ -421,9 +421,6 @@
     <MASM Include="units\sockets.amd64\socket.swap.handle.asm">
       <Filter>units\sockets.amd64</Filter>
     </MASM>
-    <MASM Include="units\time.stamp.counter.x86\time.stamp.counter.asm">
-      <Filter>units\time.stamp.counter.x86</Filter>
-    </MASM>
     <MASM Include="units\time.stamp.counter.amd64\time.stamp.counter.asm">
       <Filter>units\time.stamp.counter.amd64</Filter>
     </MASM>
@@ -497,9 +494,6 @@
     </None>
     <None Include="units\random.amd64\random.inc">
       <Filter>units\random.amd64</Filter>
-    </None>
-    <None Include="units\time.stamp.counter.x86\time.stamp.counter.inc">
-      <Filter>units\time.stamp.counter.x86</Filter>
     </None>
     <None Include="units\time.stamp.counter.amd64\time.stamp.counter.inc">
       <Filter>units\time.stamp.counter.amd64</Filter>
