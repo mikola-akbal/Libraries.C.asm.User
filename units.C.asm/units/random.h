@@ -2,6 +2,9 @@
 
 #include "generic.h"
 
+
+
+
 /*	Sources of random value in order of preference:
 
 	0)  RDRAND - if processor supports this instruction (appeared in 2012), it is used for generation.
@@ -13,5 +16,18 @@
 
 */
 
+
+
+
 proc random_initialize();
+
+
+
+
+extern "C" uint64 random_residue_wrapped();
+
+extern "C" uint64 random_residue();
+
+
+
 extern "C" uint64 random();

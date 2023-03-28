@@ -40,9 +40,6 @@
     <Filter Include="units\random.amd64">
       <UniqueIdentifier>{14e49810-094a-43b3-8401-60b2cc26a086}</UniqueIdentifier>
     </Filter>
-    <Filter Include="units\random.x86">
-      <UniqueIdentifier>{4e7382e4-3519-4132-8837-c7f02d9bf17a}</UniqueIdentifier>
-    </Filter>
     <Filter Include="units\sha2m.amd64">
       <UniqueIdentifier>{474e5c70-2eee-4fd5-aa64-71299777fc8e}</UniqueIdentifier>
     </Filter>
@@ -409,12 +406,6 @@
     <MASM Include="units\sha2m.amd64\sha256schedule.common.asm">
       <Filter>units\sha2m.amd64</Filter>
     </MASM>
-    <MASM Include="units\random.x86\random.x86.asm">
-      <Filter>units\random.x86</Filter>
-    </MASM>
-    <MASM Include="units\random.x86\random.residue.wrapped.asm">
-      <Filter>units\random.x86</Filter>
-    </MASM>
     <MASM Include="units\random.amd64\random.amd64.asm">
       <Filter>units\random.amd64</Filter>
     </MASM>
@@ -503,9 +494,6 @@
     </None>
     <None Include="units\big.numbers.amd64\big.numbers.inc">
       <Filter>units\big.numbers.amd64</Filter>
-    </None>
-    <None Include="units\random.x86\random.inc">
-      <Filter>units\random.x86</Filter>
     </None>
     <None Include="units\random.amd64\random.inc">
       <Filter>units\random.amd64</Filter>
