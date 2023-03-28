@@ -31,9 +31,6 @@
     <Filter Include="units\cpuid.amd64">
       <UniqueIdentifier>{e8b29d8f-8111-44b4-9370-38ff0696fb9c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="units\cpuid.x86">
-      <UniqueIdentifier>{662054c4-d1f3-41eb-bc0d-4c669c9f108a}</UniqueIdentifier>
-    </Filter>
     <Filter Include="units\sueuf.amd64">
       <UniqueIdentifier>{c6b662f4-cf6c-4c36-8a95-536df7aa6c06}</UniqueIdentifier>
     </Filter>
@@ -358,9 +355,6 @@
     <MASM Include="units\cpuid.amd64\cpuid.retreive.asm">
       <Filter>units\cpuid.amd64</Filter>
     </MASM>
-    <MASM Include="units\cpuid.x86\cpuid.retreive.asm">
-      <Filter>units\cpuid.x86</Filter>
-    </MASM>
     <MASM Include="units\big.numbers.amd64\big.number.add.to.offset.asm">
       <Filter>units\big.numbers.amd64</Filter>
     </MASM>
@@ -500,9 +494,6 @@
     </None>
     <None Include="units\cpuid.amd64\cpuid.inc">
       <Filter>units\cpuid.amd64</Filter>
-    </None>
-    <None Include="units\cpuid.x86\cpuid.inc">
-      <Filter>units\cpuid.x86</Filter>
     </None>
     <None Include="units\big.numbers.amd64\big.number.squeeze.length.inc">
       <Filter>units\big.numbers.amd64</Filter>
