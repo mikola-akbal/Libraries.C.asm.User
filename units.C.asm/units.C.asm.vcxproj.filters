@@ -10,9 +10,6 @@
     <Filter Include="units\atomic.amd64">
       <UniqueIdentifier>{e7b78f3b-e185-4bf2-bb47-754f8cce56d0}</UniqueIdentifier>
     </Filter>
-    <Filter Include="units\atomic.x86">
-      <UniqueIdentifier>{937f7d4c-6ee6-4fdb-810d-012549ecf343}</UniqueIdentifier>
-    </Filter>
     <Filter Include="units\errors.amd64">
       <UniqueIdentifier>{f1f37ef3-1f3d-4891-9e2c-5c8d293e2f07}</UniqueIdentifier>
     </Filter>
@@ -163,6 +160,9 @@
       <Filter>units</Filter>
     </ClCompile>
     <ClCompile Include="units\module.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\atomic.cpp">
       <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>
@@ -345,9 +345,6 @@
     </MASM>
     <MASM Include="units\atomic.amd64\atomic.32.increment.asm">
       <Filter>units\atomic.amd64</Filter>
-    </MASM>
-    <MASM Include="units\atomic.x86\atomic.32.increment.asm">
-      <Filter>units\atomic.x86</Filter>
     </MASM>
     <MASM Include="units\errors.amd64\error.errno.wrapped.asm">
       <Filter>units\errors.amd64</Filter>
