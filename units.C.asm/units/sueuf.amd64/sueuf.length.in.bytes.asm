@@ -1,4 +1,4 @@
-; This code is submitted to public domain by author - acbaile, 2019
+; This code is submitted to public domain by author - Mikola Akbal, 2023
 
 _DATA SEGMENT
 _DATA ENDS
@@ -43,6 +43,7 @@ _TEXT SEGMENT
 
 		; scan for next zero byte
 		repnz scasb
+
 		; if previous byte has 0 in highest bit - it's end of string
 		test byte ptr [rdi - 2], 80h
 		jz end_of_string

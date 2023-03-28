@@ -1,4 +1,4 @@
-; This code is submitted to public domain by author - acbaile, 2019
+; This code is submitted to public domain by author - Mikola Akbal, 2023
 
 ; extern "C" uint sueuf_length_in_bytes(const sueuf * string);
 EXTERN sueuf_length_in_bytes: PROC
@@ -54,6 +54,7 @@ _TEXT SEGMENT
 			; carry_flag = value of [bit 7]
 			; attention - instruction "bt" works only with { word, dword, qword }
 			bt word ptr [string + index - 1], 7
+
 			; non_last += carry_flag
 			adc non_last, 0
 
