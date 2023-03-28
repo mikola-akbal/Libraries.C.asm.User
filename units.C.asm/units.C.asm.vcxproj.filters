@@ -421,7 +421,7 @@
     <MASM Include="units\sockets.amd64\socket.swap.handle.asm">
       <Filter>units\sockets.amd64</Filter>
     </MASM>
-    <MASM Include="units\time.stamp.counter.amd64\time.stamp.counter.asm">
+    <MASM Include="units\time.stamp.counter.amd64\time.stamp.counter.amd64.asm">
       <Filter>units\time.stamp.counter.amd64</Filter>
     </MASM>
     <MASM Include="units\time.amd64\seconds.since.unix.epoch.asm">
