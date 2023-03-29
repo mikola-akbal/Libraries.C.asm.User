@@ -41,6 +41,7 @@
     <ClCompile Include="units\prime.numbers.cpp" />
     <ClCompile Include="units\random.big.numbers.cpp" />
     <ClCompile Include="units\random.cpp" />
+    <ClCompile Include="units\Random_Buffer.cpp" />
     <ClCompile Include="units\rds.cpp" />
     <ClCompile Include="units\registry.cpp" />
     <ClCompile Include="units\rsa.cpp" />
@@ -84,6 +85,7 @@
     <ClInclude Include="units\prime.numbers.h" />
     <ClInclude Include="units\random.big.numbers.h" />
     <ClInclude Include="units\random.h" />
+    <ClInclude Include="units\Random_Buffer.h" />
     <ClInclude Include="units\rds.h" />
     <ClInclude Include="units\registry.h" />
     <ClInclude Include="units\rsa.h" />

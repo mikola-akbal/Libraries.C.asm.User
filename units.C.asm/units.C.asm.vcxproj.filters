@@ -159,6 +159,9 @@
     <ClCompile Include="units\time.stamp.counter.cpp">
       <Filter>units</Filter>
     </ClCompile>
+    <ClCompile Include="units\Random_Buffer.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="units\aes.h">
@@ -285,6 +288,9 @@
       <Filter>units</Filter>
     </ClInclude>
     <ClInclude Include="units\module.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\Random_Buffer.h">
       <Filter>units</Filter>
     </ClInclude>
   </ItemGroup>
