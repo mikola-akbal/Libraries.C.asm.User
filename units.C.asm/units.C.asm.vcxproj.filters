@@ -40,8 +40,8 @@
     <Filter Include="units\byte.locker.amd64">
       <UniqueIdentifier>{6f808bd2-d6bb-48e6-8b1c-a54397934639}</UniqueIdentifier>
     </Filter>
-    <Filter Include="units\sueuf2.amd64">
-      <UniqueIdentifier>{c6b662f4-cf6c-4c36-8a95-536df7aa6c06}</UniqueIdentifier>
+    <Filter Include="units\Sueuf.amd64">
+      <UniqueIdentifier>{c11653ac-3583-47ba-9bda-f919fceeec47}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -88,9 +88,6 @@
       <Filter>units</Filter>
     </ClCompile>
     <ClCompile Include="units\window.functions.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
-    <ClCompile Include="units\sueuf2.cpp">
       <Filter>units</Filter>
     </ClCompile>
     <ClCompile Include="units\heap.cpp">
@@ -162,6 +159,9 @@
     <ClCompile Include="units\Random_Buffer.cpp">
       <Filter>units</Filter>
     </ClCompile>
+    <ClCompile Include="units\Sueuf.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="units\aes.h">
@@ -222,9 +222,6 @@
       <Filter>units</Filter>
     </ClInclude>
     <ClInclude Include="units\window.functions.h">
-      <Filter>units</Filter>
-    </ClInclude>
-    <ClInclude Include="units\sueuf2.h">
       <Filter>units</Filter>
     </ClInclude>
     <ClInclude Include="units\heap.h">
@@ -291,6 +288,9 @@
       <Filter>units</Filter>
     </ClInclude>
     <ClInclude Include="units\Random_Buffer.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\Sueuf.h">
       <Filter>units</Filter>
     </ClInclude>
   </ItemGroup>
@@ -418,12 +418,6 @@
     <MASM Include="units\random.amd64\random.residue.wrapped.asm">
       <Filter>units\random.amd64</Filter>
     </MASM>
-    <MASM Include="units\sueuf.amd64\sueuf2.length.in.bytes.asm">
-      <Filter>units\sueuf2.amd64</Filter>
-    </MASM>
-    <MASM Include="units\sueuf.amd64\sueuf2.length.in.symbols.asm">
-      <Filter>units\sueuf2.amd64</Filter>
-    </MASM>
     <MASM Include="units\sockets.amd64\socket.swap.handle.asm">
       <Filter>units\sockets.amd64</Filter>
     </MASM>
@@ -456,6 +450,12 @@
     </MASM>
     <MASM Include="units\byte.locker.amd64\byte.unlock.asm">
       <Filter>units\byte.locker.amd64</Filter>
+    </MASM>
+    <MASM Include="units\Sueuf.amd64\Sueuf_Length_In_Bytes.asm">
+      <Filter>units\Sueuf.amd64</Filter>
+    </MASM>
+    <MASM Include="units\Sueuf.amd64\Sueuf_Length_In_Symbols.asm">
+      <Filter>units\Sueuf.amd64</Filter>
     </MASM>
   </ItemGroup>
   <ItemGroup>
