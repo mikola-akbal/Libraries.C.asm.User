@@ -17,11 +17,11 @@
 /* Return null-terminated strings */
 
 /* value_buffer_length - in bytes */
-bool ini_read(const wchar_t * path, const sueuf * section, const sueuf * key, sueuf * value, const uint value_buffer_length);
+bool ini_read(const wchar_t * path, const byte * section, const byte * key, byte * value, const uint value_buffer_length);
 /* value_buffer_length - in symbols wchar_t */
-bool ini_read(const wchar_t * path, const sueuf * section, const sueuf * key, wchar_t * value, const uint value_buffer_length);
-bool ini_write(const wchar_t * path, const sueuf * section, const sueuf * key, const sueuf * value);
-bool ini_write(const wchar_t * path, const sueuf * section, const sueuf * key, const wchar_t * value);
-bool ini_read_uint32(const wchar_t * path, const sueuf * section, const sueuf * key, uint32 * value);
-bool ini_write_uint32(const wchar_t * path, const sueuf * section, const sueuf * key, const uint32 value);
-bool ini_read_ipv4(const wchar_t * path, const sueuf * section, const sueuf * key, uint32 * address);
+bool ini_read(const wchar_t * path, const byte * section, const byte * key, wchar_t * value, const uint value_buffer_length);
+bool ini_write(const wchar_t * path, const byte * section, const byte * key, const byte * value);
+bool ini_write(const wchar_t * path, const byte * section, const byte * key, const wchar_t * value);
+bool ini_read_uint32(const wchar_t * path, const byte * section, const byte * key, uint32 * value);
+bool ini_write_uint32(const wchar_t * path, const byte * section, const byte * key, const uint32 value);
+bool ini_read_ipv4(const wchar_t * path, const byte * section, const byte * key, uint32 * address);
