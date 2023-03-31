@@ -51,7 +51,7 @@
     <ClCompile Include="units\sockets.cpp" />
     <ClCompile Include="units\stack.cpp" />
     <ClCompile Include="units\strings.cpp" />
-    <ClCompile Include="units\sueuf.cpp" />
+    <ClCompile Include="units\sueuf2.cpp" />
     <ClCompile Include="units\tables.cpp" />
     <ClCompile Include="units\threads.cpp" />
     <ClCompile Include="units\time.cpp" />
@@ -95,7 +95,7 @@
     <ClInclude Include="units\sockets.h" />
     <ClInclude Include="units\stack.h" />
     <ClInclude Include="units\strings.h" />
-    <ClInclude Include="units\sueuf.h" />
+    <ClInclude Include="units\sueuf2.h" />
     <ClInclude Include="units\tables.h" />
     <ClInclude Include="units\targetver.h" />
     <ClInclude Include="units\threads.h" />
@@ -558,14 +558,14 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <FileType>Document</FileType>
     </MASM>
-    <MASM Include="units\sueuf.amd64\sueuf.length.in.bytes.asm">
+    <MASM Include="units\sueuf.amd64\sueuf2.length.in.bytes.asm">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <FileType>Document</FileType>
     </MASM>
-    <MASM Include="units\sueuf.amd64\sueuf.length.in.symbols.asm">
+    <MASM Include="units\sueuf.amd64\sueuf2.length.in.symbols.asm">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
