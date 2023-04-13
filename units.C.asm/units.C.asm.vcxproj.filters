@@ -138,9 +138,6 @@
     <ClCompile Include="units\mutex.cpp">
       <Filter>units</Filter>
     </ClCompile>
-    <ClCompile Include="units\interlocked.cpp">
-      <Filter>units</Filter>
-    </ClCompile>
     <ClCompile Include="units\module.cpp">
       <Filter>units</Filter>
     </ClCompile>
@@ -154,6 +151,9 @@
       <Filter>units</Filter>
     </ClCompile>
     <ClCompile Include="units\Sueuf.cpp">
+      <Filter>units</Filter>
+    </ClCompile>
+    <ClCompile Include="units\interlocked2.cpp">
       <Filter>units</Filter>
     </ClCompile>
   </ItemGroup>
@@ -275,9 +275,6 @@
     <ClInclude Include="units\mutex.h">
       <Filter>units</Filter>
     </ClInclude>
-    <ClInclude Include="units\interlocked.h">
-      <Filter>units</Filter>
-    </ClInclude>
     <ClInclude Include="units\module.h">
       <Filter>units</Filter>
     </ClInclude>
@@ -285,6 +282,9 @@
       <Filter>units</Filter>
     </ClInclude>
     <ClInclude Include="units\Sueuf.h">
+      <Filter>units</Filter>
+    </ClInclude>
+    <ClInclude Include="units\interlocked2.h">
       <Filter>units</Filter>
     </ClInclude>
   </ItemGroup>
