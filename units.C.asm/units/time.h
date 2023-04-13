@@ -43,7 +43,7 @@ typedef struct
 
 
 /* Gives seconds since Unix Epoch (UTC 00:00:00 01.01.1970) */
-extern "C" bool seconds_since_unix_epoch(uint64 * seconds);
+bool seconds_since_unix_epoch(uint64 * seconds);
 
 
 

@@ -132,6 +132,6 @@ extern "C" byte * memory_search(readonly byte * memory, readonly uint memory_len
 
 
 
-extern "C" uint16 swap16(const uint16 value);
-extern "C" uint32 swap32(const uint32 value);
-extern "C" uint64 swap64(const uint64 value);
+uint16 swap16(const uint16 value);
+uint32 swap32(const uint32 value);
+uint64 swap64(const uint64 value);

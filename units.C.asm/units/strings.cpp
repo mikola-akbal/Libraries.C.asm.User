@@ -485,10 +485,11 @@ memory_search(readonly byte * memory, readonly uint memory_length, readonly byte
 	return null;
 }
 
+#endif
 
 
 
-extern "C"
+
 uint16
 swap16(const uint16 value)
 {
@@ -503,7 +504,6 @@ swap16(const uint16 value)
 
 
 
-extern "C"
 uint32
 swap32(const uint32 value)
 {
@@ -520,7 +520,6 @@ swap32(const uint32 value)
 
 
 
-extern "C"
 uint64
 swap64(const uint64 value)
 {
@@ -537,5 +536,3 @@ swap64(const uint64 value)
 
 	return result;
 }
-
-#endif

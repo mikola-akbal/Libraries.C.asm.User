@@ -16,14 +16,8 @@
     <Filter Include="units\strings.amd64">
       <UniqueIdentifier>{77ae15f3-3ff0-4528-af32-4f9c026254d4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="units\time.amd64">
-      <UniqueIdentifier>{75c047dc-e872-46fc-b5e3-d9c0ca9e0dda}</UniqueIdentifier>
-    </Filter>
     <Filter Include="units\time.stamp.counter.amd64">
       <UniqueIdentifier>{b31d8bf0-bd73-4c4d-8d45-5f366ee53b63}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="units\sockets.amd64">
-      <UniqueIdentifier>{e3e265b5-3c1c-4a0a-9d69-b5d0c1a5d5e6}</UniqueIdentifier>
     </Filter>
     <Filter Include="units\cpuid.amd64">
       <UniqueIdentifier>{e8b29d8f-8111-44b4-9370-38ff0696fb9c}</UniqueIdentifier>
@@ -418,14 +412,8 @@
     <MASM Include="units\random.amd64\random.residue.wrapped.asm">
       <Filter>units\random.amd64</Filter>
     </MASM>
-    <MASM Include="units\sockets.amd64\socket.swap.handle.asm">
-      <Filter>units\sockets.amd64</Filter>
-    </MASM>
     <MASM Include="units\time.stamp.counter.amd64\time.stamp.counter.amd64.asm">
       <Filter>units\time.stamp.counter.amd64</Filter>
-    </MASM>
-    <MASM Include="units\time.amd64\seconds.since.unix.epoch.asm">
-      <Filter>units\time.amd64</Filter>
     </MASM>
     <MASM Include="units\strings.amd64\memcpy.wrapped.asm">
       <Filter>units\strings.amd64</Filter>
@@ -434,15 +422,6 @@
       <Filter>units\strings.amd64</Filter>
     </MASM>
     <MASM Include="units\strings.amd64\memset.wrapped.asm">
-      <Filter>units\strings.amd64</Filter>
-    </MASM>
-    <MASM Include="units\strings.amd64\swap16.asm">
-      <Filter>units\strings.amd64</Filter>
-    </MASM>
-    <MASM Include="units\strings.amd64\swap32.asm">
-      <Filter>units\strings.amd64</Filter>
-    </MASM>
-    <MASM Include="units\strings.amd64\swap64.asm">
       <Filter>units\strings.amd64</Filter>
     </MASM>
     <MASM Include="units\byte.locker.amd64\byte.lock.asm">

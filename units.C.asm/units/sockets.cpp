@@ -38,19 +38,16 @@ namespace Windows {
 	and do the same swap for incoming descriptors before calling Windows function.
 */
 
-/* Microsoft Visual Studio x86-64 */
-#if defined(_M_AMD64)
-	/* Realization in assembler module */
-extern "C" socket_handle socket_swap_handle(const socket_handle socket);
-#else
-extern "C"
+
+
+
 socket_handle
-socket_swap_handle(const socket_handle socket){
-	if(socket == null) return invalid_socket;
-	if(socket == invalid_socket) return null;
+socket_swap_handle(const socket_handle socket)
+{
+	if (socket == null) return invalid_socket;
+	if (socket == invalid_socket) return null;
 	return socket;
 }
-#endif
 
 
 
