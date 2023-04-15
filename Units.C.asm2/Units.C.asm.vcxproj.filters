@@ -1,0 +1,490 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Units">
+      <UniqueIdentifier>{d066ebb7-72e3-402c-bf2a-58db6fba2011}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Units\aes.amd64">
+      <UniqueIdentifier>{7f4eea33-9d7c-4ce2-994b-54fc957a3975}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Units\atomic.amd64">
+      <UniqueIdentifier>{e7b78f3b-e185-4bf2-bb47-754f8cce56d0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Units\errors.amd64">
+      <UniqueIdentifier>{f1f37ef3-1f3d-4891-9e2c-5c8d293e2f07}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Units\strings.amd64">
+      <UniqueIdentifier>{77ae15f3-3ff0-4528-af32-4f9c026254d4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Units\time.stamp.counter.amd64">
+      <UniqueIdentifier>{b31d8bf0-bd73-4c4d-8d45-5f366ee53b63}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Units\cpuid.amd64">
+      <UniqueIdentifier>{e8b29d8f-8111-44b4-9370-38ff0696fb9c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Units\big.numbers.amd64">
+      <UniqueIdentifier>{ac883035-6b5d-450b-9c28-d70ca5f8d4be}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Units\random.amd64">
+      <UniqueIdentifier>{14e49810-094a-43b3-8401-60b2cc26a086}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Units\sha2m.amd64">
+      <UniqueIdentifier>{474e5c70-2eee-4fd5-aa64-71299777fc8e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Units\byte.locker.amd64">
+      <UniqueIdentifier>{6f808bd2-d6bb-48e6-8b1c-a54397934639}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Units\Sueuf.amd64">
+      <UniqueIdentifier>{c11653ac-3583-47ba-9bda-f919fceeec47}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Units\aes.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\errors.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\critical.sections.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\executable.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\files.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\strings.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\time.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\threads.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\memory.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\sockets.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\registry.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\message.channel.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\stack.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\cpuid.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\window.functions.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\heap.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\ini.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\events.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\big.numbers.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\crt.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\interface.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\random.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\prime.numbers.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\random.big.numbers.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\rsa.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\sha2m.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\byte.locker.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\packet.queues.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\rds.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\tables.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\sha256.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\unique.instance.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\mutex.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\module.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\atomic.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\time.stamp.counter.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Random_Buffer.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Sueuf.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Interlocked.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Units\aes.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\framework.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\generic.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\targetver.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\atomic.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\errors.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\critical.sections.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\executable.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\files.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\strings.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\time.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\time.stamp.counter.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\threads.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\memory.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\sockets.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\registry.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\message.channel.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\stack.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\cpuid.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\window.functions.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\heap.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\ini.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\events.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\big.numbers.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\crt.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\interface.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\random.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\prime.numbers.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\random.big.numbers.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\rsa.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\sha2m.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\byte.locker.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\packet.queues.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\rds.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\tables.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\sha256.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\exception.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\unique.instance.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\mutex.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\module.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Random_Buffer.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Sueuf.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Interlocked.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <MASM Include="Units\aes.amd64\aes.decrypt.random.delta.asm">
+      <Filter>Units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\aes.amd64\aes.decrypt.random.delta.common.asm">
+      <Filter>Units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\aes.amd64\aes.decrypt.random.delta.sse2.aes.asm">
+      <Filter>Units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\aes.amd64\aes.encrypt.random.delta.asm">
+      <Filter>Units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\aes.amd64\aes.encrypt.random.delta.common.asm">
+      <Filter>Units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\aes.amd64\aes.encrypt.random.delta.sse2.aes.asm">
+      <Filter>Units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\aes.amd64\aes.inverse.mix.columns.asm">
+      <Filter>Units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\aes.amd64\aes.inverse.shift.rows.asm">
+      <Filter>Units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\aes.amd64\aes.inverse.substitute.state.asm">
+      <Filter>Units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\aes.amd64\aes.key.expansion.asm">
+      <Filter>Units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\aes.amd64\aes.key.expansion.common.asm">
+      <Filter>Units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\aes.amd64\aes.key.expansion.sse2.aes.asm">
+      <Filter>Units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\aes.amd64\aes.mix.columns.asm">
+      <Filter>Units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\aes.amd64\aes.shift.rows.asm">
+      <Filter>Units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\aes.amd64\aes.substitute.state.asm">
+      <Filter>Units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\aes.amd64\aes.substitute.uint32.asm">
+      <Filter>Units\aes.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\atomic.amd64\atomic.32.increment.asm">
+      <Filter>Units\atomic.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\errors.amd64\error.errno.wrapped.asm">
+      <Filter>Units\errors.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\errors.amd64\error.wrapped.asm">
+      <Filter>Units\errors.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\errors.amd64\error.wsa.wrapped.asm">
+      <Filter>Units\errors.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\cpuid.amd64\cpuid.retreive.asm">
+      <Filter>Units\cpuid.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\big.numbers.amd64\big.number.add.to.offset.asm">
+      <Filter>Units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\big.numbers.amd64\big.number.bit.length.asm">
+      <Filter>Units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\big.numbers.amd64\big.number.compare.asm">
+      <Filter>Units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\big.numbers.amd64\big.number.decrement.asm">
+      <Filter>Units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\big.numbers.amd64\big.number.increment.asm">
+      <Filter>Units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\big.numbers.amd64\big.number.lowest.zero.bits.length.asm">
+      <Filter>Units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\big.numbers.amd64\big.number.multiplicate.simple.asm">
+      <Filter>Units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\big.numbers.amd64\big.number.shift.left.asm">
+      <Filter>Units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\big.numbers.amd64\big.number.shift.right.asm">
+      <Filter>Units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\big.numbers.amd64\big.number.square.asm">
+      <Filter>Units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\big.numbers.amd64\big.number.squeeze.length.asm">
+      <Filter>Units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\big.numbers.amd64\big.number.subtract.asm">
+      <Filter>Units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\big.numbers.amd64\big.number.zero.asm">
+      <Filter>Units\big.numbers.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\sha2m.amd64\sha2m.hash.asm">
+      <Filter>Units\sha2m.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\sha2m.amd64\sha2m.hash.common.asm">
+      <Filter>Units\sha2m.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\sha2m.amd64\sha256rnds2.common.asm">
+      <Filter>Units\sha2m.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\sha2m.amd64\sha2m.hash.sse2.sha.asm">
+      <Filter>Units\sha2m.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\sha2m.amd64\sha256schedule.common.asm">
+      <Filter>Units\sha2m.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\random.amd64\random.amd64.asm">
+      <Filter>Units\random.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\random.amd64\random.residue.wrapped.asm">
+      <Filter>Units\random.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\time.stamp.counter.amd64\time.stamp.counter.amd64.asm">
+      <Filter>Units\time.stamp.counter.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\strings.amd64\memcpy.wrapped.asm">
+      <Filter>Units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\strings.amd64\memory.search.asm">
+      <Filter>Units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\strings.amd64\memset.wrapped.asm">
+      <Filter>Units\strings.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\byte.locker.amd64\byte.lock.asm">
+      <Filter>Units\byte.locker.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\byte.locker.amd64\byte.unlock.asm">
+      <Filter>Units\byte.locker.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\Sueuf.amd64\Sueuf_Length_In_Bytes.asm">
+      <Filter>Units\Sueuf.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\Sueuf.amd64\Sueuf_Length_In_Symbols.asm">
+      <Filter>Units\Sueuf.amd64</Filter>
+    </MASM>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Units\aes.amd64\aes.cpp.inc">
+      <Filter>Units\aes.amd64</Filter>
+    </None>
+    <None Include="Units\aes.amd64\aes.inverse.mix.columns.inc">
+      <Filter>Units\aes.amd64</Filter>
+    </None>
+    <None Include="Units\aes.amd64\aes.inverse.shift.rows.inc">
+      <Filter>Units\aes.amd64</Filter>
+    </None>
+    <None Include="Units\aes.amd64\aes.inverse.substitute.state.inc">
+      <Filter>Units\aes.amd64</Filter>
+    </None>
+    <None Include="Units\aes.amd64\aes.mix.columns.inc">
+      <Filter>Units\aes.amd64</Filter>
+    </None>
+    <None Include="Units\aes.amd64\aes.shift.rows.inc">
+      <Filter>Units\aes.amd64</Filter>
+    </None>
+    <None Include="Units\aes.amd64\aes.substitute.state.inc">
+      <Filter>Units\aes.amd64</Filter>
+    </None>
+    <None Include="Units\aes.amd64\aes.substitute.uint32.inc">
+      <Filter>Units\aes.amd64</Filter>
+    </None>
+    <None Include="Units\errors.amd64\errors.inc">
+      <Filter>Units\errors.amd64</Filter>
+    </None>
+    <None Include="Units\cpuid.amd64\cpuid.inc">
+      <Filter>Units\cpuid.amd64</Filter>
+    </None>
+    <None Include="Units\big.numbers.amd64\big.number.squeeze.length.inc">
+      <Filter>Units\big.numbers.amd64</Filter>
+    </None>
+    <None Include="Units\big.numbers.amd64\big.number.zero.inc">
+      <Filter>Units\big.numbers.amd64</Filter>
+    </None>
+    <None Include="Units\big.numbers.amd64\big.numbers.inc">
+      <Filter>Units\big.numbers.amd64</Filter>
+    </None>
+    <None Include="Units\random.amd64\random.inc">
+      <Filter>Units\random.amd64</Filter>
+    </None>
+    <None Include="Units\time.stamp.counter.amd64\time.stamp.counter.inc">
+      <Filter>Units\time.stamp.counter.amd64</Filter>
+    </None>
+    <None Include="Units\strings.amd64\strings.inc">
+      <Filter>Units\strings.amd64</Filter>
+    </None>
+  </ItemGroup>
+</Project>
