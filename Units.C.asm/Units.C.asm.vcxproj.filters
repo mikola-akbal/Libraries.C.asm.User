@@ -164,9 +164,6 @@
     <ClInclude Include="Units\framework.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="Units\generic.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Units\targetver.h">
       <Filter>Units</Filter>
     </ClInclude>
