@@ -1,6 +1,9 @@
-﻿#include <iostream>
+﻿#pragma once
 
-#include "..\units\generic.h"
+
+
+
+#include "Generic.h"
 
 
 

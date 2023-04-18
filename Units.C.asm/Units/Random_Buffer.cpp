@@ -1,8 +1,8 @@
-﻿#include "..\units\generic.h"
+﻿#include "Generic.h"
 
-#include "..\units\memory.h"
-#include "..\units\errors.h"
-#include "..\units\time.h"
+#include "memory.h"
+#include "errors.h"
+#include "time.h"
 
 
 

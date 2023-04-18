@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "generic.h"
+#include "Generic.h"
 
 /// <summary>
 /// Вычисляет хэш SHA2-256 указанного сообщения

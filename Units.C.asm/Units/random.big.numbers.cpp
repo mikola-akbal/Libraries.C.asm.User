@@ -1,6 +1,6 @@
 ﻿#include <string.h>
 
-#include "generic.h"
+#include "Generic.h"
 #include "big.numbers.h"
 #include "random.h"
 #include "errors.h"

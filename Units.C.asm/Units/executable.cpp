@@ -8,7 +8,7 @@ namespace Windows
 	#include <windows.h>
 }
 
-#include "generic.h"
+#include "Generic.h"
 #include "errors.h"
 #include "memory.h"
 #include "strings.h"

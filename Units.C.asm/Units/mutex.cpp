@@ -1,6 +1,6 @@
 ﻿#include "mutex.h"
 
-#include "generic.h"
+#include "Generic.h"
 #include "errors.h"
 
 namespace Windows {

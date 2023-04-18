@@ -2,7 +2,7 @@
 #include <string.h>
 #include <stdlib.h>
 
-#include "generic.h"
+#include "Generic.h"
 #include "files.h"
 #include "memory.h"
 #include "errors.h"

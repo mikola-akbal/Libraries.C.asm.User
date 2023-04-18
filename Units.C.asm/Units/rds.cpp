@@ -1,7 +1,7 @@
 ﻿#define _CRT_SECURE_NO_WARNINGS
 #include <string.h>
 
-#include "generic.h"
+#include "Generic.h"
 #include "errors.h"
 #include "memory.h"
 #include "sockets.h"

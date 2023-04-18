@@ -1,6 +1,6 @@
 ﻿#include <string.h>
 
-#include "generic.h"
+#include "Generic.h"
 #include "sha2m.h"
 
 /* Microsoft Visual Studio x86-64 */

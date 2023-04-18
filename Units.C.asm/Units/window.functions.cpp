@@ -1,6 +1,6 @@
 ﻿#include "framework.h"
 
-#include "generic.h"
+#include "Generic.h"
 #include "errors.h"
 #include "strings.h"
 #include "window.functions.h"

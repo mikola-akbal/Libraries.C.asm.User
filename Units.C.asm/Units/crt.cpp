@@ -1,6 +1,6 @@
 ﻿#include <stdlib.h>
 
-#include "generic.h"
+#include "Generic.h"
 #include "errors.h"
 
 static

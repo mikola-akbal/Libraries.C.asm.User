@@ -1,6 +1,6 @@
 ﻿#include <string.h>
 
-#include "generic.h"
+#include "Generic.h"
 #include "errors.h"
 #include "sha256.h"
 #include "exception.h"

@@ -1,4 +1,4 @@
-﻿#include "generic.h"
+﻿#include "Generic.h"
 #include "critical.sections.h"
 
 namespace Windows {

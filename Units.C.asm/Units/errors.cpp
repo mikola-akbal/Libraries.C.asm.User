@@ -20,7 +20,7 @@ namespace Windows
 
 
 
-#include "generic.h"
+#include "Generic.h"
 #include "time.h"
 #include "strings.h"
 #include "files.h"

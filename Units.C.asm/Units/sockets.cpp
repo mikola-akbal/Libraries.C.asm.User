@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <errno.h>
 
-#include "generic.h"
+#include "Generic.h"
 #include "errors.h"
 #include "strings.h"
 #include "sockets.h"

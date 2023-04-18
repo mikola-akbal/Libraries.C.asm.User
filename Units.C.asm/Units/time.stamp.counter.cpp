@@ -1,4 +1,4 @@
-﻿#include "generic.h"
+﻿#include "Generic.h"
 
 #include "cpuid.h"
 #include "time.stamp.counter.h"

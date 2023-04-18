@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "generic.h"
+#include "Generic.h"
 #include "big.numbers.h"
 
 
