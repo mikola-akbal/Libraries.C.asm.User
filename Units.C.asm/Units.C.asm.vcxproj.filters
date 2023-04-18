@@ -156,6 +156,9 @@
     <ClCompile Include="Units\Исключение.cpp">
       <Filter>Units</Filter>
     </ClCompile>
+    <ClCompile Include="Units\Sha256.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Units\aes.h">
@@ -285,6 +288,9 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Исключение.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Sha256.h">
       <Filter>Units</Filter>
     </ClInclude>
   </ItemGroup>
