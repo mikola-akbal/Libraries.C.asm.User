@@ -5,6 +5,7 @@
 
 #include ".\errors.h"
 #include ".\strings.h"
+#include ".\Строка.h"
 #include ".\Sueuf.h"
 
 
@@ -865,7 +866,7 @@ Sueuf_Search(readonly byte * readonly String, readonly byte * readonly Search)
 
 
 
-		byte * Found_Pointer = memory_search
+		byte * Found_Pointer = Память::Найти
 		(
 			Current_Pointer,					// readonly byte * memory
 			String_Residue_Length_In_Bytes,		// readonly uint memory_length

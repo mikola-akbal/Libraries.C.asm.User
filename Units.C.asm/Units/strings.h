@@ -127,14 +127,6 @@ bool char_append(char * destination, const uint destination_buffer_length, const
 
 
 
-/// <summary>
-/// Searches for memory in memory. Returns pointer if block is found, null otherwise.
-/// </summary>
-extern "C" byte * memory_search(readonly byte * memory, readonly uint memory_length, readonly byte * readonly search, readonly uint search_length);
-
-
-
-
 uint16 swap16(const uint16 value);
 uint32 swap32(const uint32 value);
 uint64 swap64(const uint64 value);

@@ -432,64 +432,6 @@ char_append(char * destination, const uint destination_buffer_length, const char
 
 
 
-#if defined(_M_AMD64)
-
-	/* Realization in separate assembler module */
-
-#else
-
-extern "C"
-byte *
-memory_search(readonly byte * memory, readonly uint memory_length, readonly byte * readonly search, readonly uint search_length)
-{
-	if (memory_length < search_length)
-	{
-		return null;
-	}
-
-
-
-
-	const byte * last = memory + memory_length - search_length;
-
-	uint segments = search_length / sizeof(uint);
-
-	uint residue = search_length % sizeof(uint);
-
-	for (; memory <= last; memory++)
-	{
-		bool nested_continue = false;
-		for(uint index = 0; index < segments; index++)
-		{
-			if(*((uint *)memory + index) != *((uint *)search + index))
-			{
-				nested_continue = true;
-				break;
-			}
-		}
-		if(nested_continue) continue;
-
-		for(uint index = 0; index < residue; index++)
-		{
-			if(*(memory + segments * sizeof(uint) + index) != *(search + segments * sizeof(uint) + index))
-			{
-				nested_continue = true;
-				break;
-			}
-		}
-		if(nested_continue) continue;
-
-		return (byte *)memory;
-	}
-
-	return null;
-}
-
-#endif
-
-
-
-
 uint16
 swap16(const uint16 value)
 {
