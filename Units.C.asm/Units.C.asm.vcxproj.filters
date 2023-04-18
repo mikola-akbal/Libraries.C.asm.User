@@ -183,6 +183,12 @@
     <ClCompile Include="Units\Поток.cpp">
       <Filter>Units</Filter>
     </ClCompile>
+    <ClCompile Include="Units\Журнал.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Мьютекс.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Units\aes.h">
@@ -339,6 +345,12 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Поток.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Журнал.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Мьютекс.h">
       <Filter>Units</Filter>
     </ClInclude>
   </ItemGroup>

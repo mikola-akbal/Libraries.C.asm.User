@@ -43,6 +43,8 @@
     <ClCompile Include="Units\random.cpp" />
     <ClCompile Include="Units\Время.cpp" />
     <ClCompile Include="Units\Единственный_Экземпляр_Процесса.cpp" />
+    <ClCompile Include="Units\Журнал.cpp" />
+    <ClCompile Include="Units\Мьютекс.cpp" />
     <ClCompile Include="Units\Память.cpp" />
     <ClCompile Include="Units\Поток.cpp" />
     <ClCompile Include="Units\Случайный_Буфер.cpp" />
@@ -96,6 +98,8 @@
     <ClInclude Include="Units\random.h" />
     <ClInclude Include="Units\Время.h" />
     <ClInclude Include="Units\Единственный_Экземпляр_Процесса.h" />
+    <ClInclude Include="Units\Журнал.h" />
+    <ClInclude Include="Units\Мьютекс.h" />
     <ClInclude Include="Units\Память.h" />
     <ClInclude Include="Units\Поток.h" />
     <ClInclude Include="Units\Случайный_Буфер.h" />
