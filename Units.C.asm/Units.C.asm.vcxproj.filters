@@ -144,7 +144,7 @@
     <ClCompile Include="Units\time.stamp.counter.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\Random_Buffer.cpp">
+    <ClCompile Include="Units\Случайный_Буфер.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Sueuf.cpp">
@@ -275,7 +275,7 @@
     <ClInclude Include="Units\module.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="Units\Random_Buffer.h">
+    <ClInclude Include="Units\Случайный_Буфер.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Sueuf.h">
