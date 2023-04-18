@@ -189,6 +189,15 @@
     <ClCompile Include="Units\Мьютекс.cpp">
       <Filter>Units</Filter>
     </ClCompile>
+    <ClCompile Include="Units\Окно.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Процесс.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Событие.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Units\aes.h">
@@ -351,6 +360,15 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Мьютекс.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Окно.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Процесс.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Событие.h">
       <Filter>Units</Filter>
     </ClInclude>
   </ItemGroup>
