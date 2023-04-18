@@ -1,6 +1,12 @@
 ﻿#pragma once
 
+
+
+
 #include ".\Generic.h"
+
+
+
 
 /*	SHA2M - Secure Hash Algorithm 2 Modified (or M)
 

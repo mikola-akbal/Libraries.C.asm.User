@@ -23,7 +23,7 @@
 #include ".\errors.h"
 #include ".\executable.h"
 #include ".\strings.h"
-#include ".\sha256.h"
+#include ".\Sha256.h"
 #include ".\unique.instance.h"
 #include ".\exception.h"
 
@@ -109,7 +109,7 @@ bool
 
 	byte Буфер_Хэша[Длина_Буфера_Хэша];
 
-	sha256_hash((byte *)Буфер, Длина_Пути_В_Знаках_wchar_t * sizeof(wchar_t), Буфер_Хэша);
+	Sha256::Вычислить_Хэш((byte *)Буфер, Длина_Пути_В_Знаках_wchar_t * sizeof(wchar_t), Буфер_Хэша);
 
 
 

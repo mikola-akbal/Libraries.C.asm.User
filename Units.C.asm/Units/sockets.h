@@ -1,6 +1,12 @@
 ﻿#pragma once
 
+
+
+
 #include ".\Generic.h"
+
+
+
 
 /*	winsock2.h: typedef UINT_PTR SOCKET;
 

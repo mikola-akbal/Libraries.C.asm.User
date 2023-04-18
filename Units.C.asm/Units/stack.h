@@ -1,6 +1,12 @@
 ﻿#pragma once
 
+
+
+
 #include ".\Generic.h"
+
+
+
 
 /*	Experience of using malloc() and free():
 

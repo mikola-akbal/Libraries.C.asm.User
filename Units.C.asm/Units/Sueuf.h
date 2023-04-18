@@ -1,8 +1,17 @@
-﻿// This code is submitted to public domain by author - Mikola Akbal̆, 2023
+﻿#pragma once
 
-#pragma once
+
+
+
+// This code is submitted to public domain by author - Mikola Akbal̆, 2023
+
+
+
 
 #include <stddef.h>
+
+
+
 
 #include ".\Generic.h"
 

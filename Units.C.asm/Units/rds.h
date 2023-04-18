@@ -1,6 +1,12 @@
 ﻿#pragma once
 
+
+
+
 #include ".\Generic.h"
+
+
+
 
 /*	RDS - Reliable Datagram Sockets. RDP - Reliable Datagram Protocol.
 

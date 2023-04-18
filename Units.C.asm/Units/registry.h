@@ -1,6 +1,12 @@
 ﻿#pragma once
 
+
+
+
 #include ".\Generic.h"
+
+
+
 
 enum RootRegistryKey {
 	ClassesRoot,

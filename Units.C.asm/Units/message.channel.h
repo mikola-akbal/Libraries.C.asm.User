@@ -1,4 +1,12 @@
-﻿#include ".\sockets.h"
+﻿#pragma once
+
+
+
+
+#include ".\sockets.h"
+
+
+
 
 namespace Канал_Сообщений
 {

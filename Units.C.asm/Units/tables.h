@@ -1,7 +1,13 @@
 ﻿#pragma once
 
+
+
+
 #include ".\Generic.h"
 #include ".\critical.sections.h"
+
+
+
 
 /*	Tables in memory.
 

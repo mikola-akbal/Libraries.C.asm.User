@@ -1,7 +1,13 @@
 ﻿#pragma once
 
+
+
+
 #include ".\Generic.h"
 #include ".\stack.h"
+
+
+
 
 /*	Structure, containing unsigned big number has three members:
 
