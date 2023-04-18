@@ -1,8 +1,8 @@
-﻿#include "framework.h"
+﻿#include ".\framework.h"
 
-#include "Generic.h"
-#include "errors.h"
-#include "registry.h"
+#include ".\Generic.h"
+#include ".\errors.h"
+#include ".\registry.h"
 
 static HKEY Translate_To_HKEY(RootRegistryKey RootRegistryKey) {
 	switch (RootRegistryKey) {

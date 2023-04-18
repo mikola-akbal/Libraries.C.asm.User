@@ -1,14 +1,14 @@
 ﻿#include <string.h>
 
-#include "big.numbers.h"
-#include "prime.numbers.h"
-#include "random.big.numbers.h"
-#include "errors.h"
-#include "strings.h"
-#include "files.h"
-#include "memory.h"
-#include "stack.h"
-#include "rsa.h"
+#include ".\big.numbers.h"
+#include ".\prime.numbers.h"
+#include ".\random.big.numbers.h"
+#include ".\errors.h"
+#include ".\strings.h"
+#include ".\files.h"
+#include ".\memory.h"
+#include ".\stack.h"
+#include ".\rsa.h"
 
 
 
@@ -59,12 +59,12 @@ rsa_runtime_additions_calculate(rsa_keys_set * keys){
 	stack_structure * stack = null;
 
 	do {
-		uint64 stack_length = (uint64)(5000.0 + 1448.0 + 1.5 * 225 * (real64)keys->modulus->length);
+		uint64 stack_length = (uint64)(5000.0 + 1448.0 + 1.5 * 225 * (real64)keys->modulus->Length);
 
 		stack = stack_create(stack_length);
 		if(!stack) { error_uint64("rsa_runtime_additions_calculate() - error in stack_create(stack_length). stack_length = ", stack_length); break; }
 
-		keys->modulus_reciprocal = big_number_create_real(keys->modulus->length * 2 + 1);
+		keys->modulus_reciprocal = big_number_create_real(keys->modulus->Length * 2 + 1);
 		if(!keys->modulus_reciprocal) { error("rsa_runtime_additions_calculate() - error in big_number_create_real(keys->modulus_reciprocal)"); break; }
 
 		const_real_big_number real_modulus;
@@ -74,7 +74,7 @@ rsa_runtime_additions_calculate(rsa_keys_set * keys){
 
 		if(!big_number_reciprocal((real_big_number *)&real_modulus, keys->modulus_reciprocal, stack)) { error("rsa_runtime_additions_calculate() - error in big_number_reciprocal(real_modulus, keys->modulus_reciprocal)"); break; }
 
-		keys->first_prime_reciprocal = big_number_create_real(keys->modulus->length * 2 + 1);
+		keys->first_prime_reciprocal = big_number_create_real(keys->modulus->Length * 2 + 1);
 		if(!keys->first_prime_reciprocal) { error("rsa_runtime_additions_calculate() - error in big_number_create_real(keys->first_prime_reciprocal)"); break; }
 
 		const_real_big_number real_first_prime;
@@ -84,7 +84,7 @@ rsa_runtime_additions_calculate(rsa_keys_set * keys){
 
 		if(!big_number_reciprocal((real_big_number *)&real_first_prime, keys->first_prime_reciprocal, stack)) { error("rsa_runtime_additions_calculate() - error in big_number_reciprocal(real_first_prime, keys->first_prime_reciprocal)"); break; }
 
-		keys->second_prime_reciprocal = big_number_create_real(keys->modulus->length * 2 + 1);
+		keys->second_prime_reciprocal = big_number_create_real(keys->modulus->Length * 2 + 1);
 		if(!keys->second_prime_reciprocal) { error("rsa_runtime_additions_calculate() - error in big_number_create_real(keys->second_prime_reciprocal)"); break; }
 
 		const_real_big_number real_second_prime;
@@ -136,14 +136,14 @@ rsa_keys_read_number(wchar_t * buffer, const uint buffer_length, const wchar_t *
 		return false;
 	}
 
-	uint64 length;
-	if(!file_get_length(buffer, &length)){
+	uint64 Length;
+	if(!file_get_length(buffer, &Length)){
 		error("rsa_keys_read_number() - error in file_get_length(buffer, &length)");
 		return false;
 	}
 
-	uint64 big_number_buffer_length = length / sizeof(uint64);
-	if(length % sizeof(uint64)) big_number_buffer_length++;
+	uint64 big_number_buffer_length = Length / sizeof(uint64);
+	if(Length % sizeof(uint64)) big_number_buffer_length++;
 
 	*number = big_number_create_unsigned(big_number_buffer_length);
 	if(!*number){
@@ -439,21 +439,21 @@ rsa_generate_keys(const uint32 length_in_bits, const byte * truly, const uint tr
 		big_number_zero(keys->first_prime);
 		if(!rsa_generate_random_prime(keys->first_prime, first_prime_length, first_prime_truly, first_prime_truly_length, stack)) { error("rsa_generate_keys() - error in rsa_generate_random_prime(keys->first_prime, first_prime_length, first_prime_random, first_prime_random_length, stack) - 1"); break; }
 
-		unsigned_big_number * first_prime_minus_one = big_number_create_unsigned(stack, keys->first_prime->length);
+		unsigned_big_number * first_prime_minus_one = big_number_create_unsigned(stack, keys->first_prime->Length);
 		if(!first_prime_minus_one) { error("rsa_generate_keys() - error in big_number_create_unsigned(first_prime_minus_one, stack)"); break; }
 
 		if(!big_number_copy(keys->first_prime, first_prime_minus_one)) { error("rsa_generate_keys() - error in big_number_copy(keys->first_prime, first_prime_minus_one) - 1"); break; }
 		if(!big_number_decrement(first_prime_minus_one)) { error("rsa_generate_keys() - error in big_number_decrement(first_prime_minus_one) - 1"); break; }
 
-		unsigned_big_number * second_prime_minus_one = big_number_create_unsigned(stack, keys->first_prime->length + 4);
+		unsigned_big_number * second_prime_minus_one = big_number_create_unsigned(stack, keys->first_prime->Length + 4);
 		if(!second_prime_minus_one) { error("rsa_generate_keys() - error in big_number_create_unsigned(second_prime_minus_one, stack)"); break; }
 
 		keys->public_exponent = big_number_create_unsigned(1);
 		if(!keys->public_exponent) { error("rsa_generate_keys() - error in big_number_create_unsigned(keys->public_exponent)"); break; }
 
-		unsigned_big_number * operand = big_number_create_unsigned(stack, keys->first_prime->length * 2 + 32);
+		unsigned_big_number * operand = big_number_create_unsigned(stack, keys->first_prime->Length * 2 + 32);
 		if(!operand) { error("rsa_generate_keys() - error in big_number_create_unsigned(operand, stack)"); break; }
-		unsigned_big_number * greatest_common_divider = big_number_create_unsigned(stack, keys->first_prime->length + 4);
+		unsigned_big_number * greatest_common_divider = big_number_create_unsigned(stack, keys->first_prime->Length + 4);
 		if(!greatest_common_divider) { error("rsa_generate_keys() - error in big_number_create_unsigned(greatest_common_divider, stack)"); break; }
 		unsigned_big_number * lambda = big_number_create_unsigned(stack, operand->buffer_length);
 		if(!lambda) { error("rsa_generate_keys() - error in big_number_create_unsigned(lambda, stack)"); break; }
@@ -499,21 +499,21 @@ rsa_generate_keys(const uint32 length_in_bits, const byte * truly, const uint tr
 			if(!big_number_add(second_bezu, &signed_lambda, stack)) { error("rsa_generate_keys() - error in big_number_add(second_bezu, signed_lambda, stack))"); break; }
 		}
 
-		keys->secret_exponent = big_number_create_unsigned(second_bezu->value->length);
+		keys->secret_exponent = big_number_create_unsigned(second_bezu->value->Length);
 		if(!keys->secret_exponent) { error("rsa_generate_keys() - error in big_number_create_unsigned(keys->secret_exponent)"); break; }
 
 		if(!big_number_copy(second_bezu->value, keys->secret_exponent)) { error("rsa_generate_keys() - error in big_number_copy(second_bezu, keys->secret_exponent)"); break; }
 
-		keys->modulus = big_number_create_unsigned(keys->first_prime->length + keys->second_prime->length);
+		keys->modulus = big_number_create_unsigned(keys->first_prime->Length + keys->second_prime->Length);
 		if(!keys->modulus) { error("rsa_generate_keys() - error in big_number_create_unsigned(keys->modulus)"); break; }
 
 		if(!big_number_multiplicate(keys->first_prime, keys->second_prime, keys->modulus, stack)) { error("rsa_generate_keys() - error in big_number_multiplicate(keys->first_prime, keys->second_prime, keys->modulus, stack)"); break; }
 
 		/* Additions for chinese remainder algorithm */
 
-		keys->first_exponent = big_number_create_unsigned(first_prime_minus_one->length);
+		keys->first_exponent = big_number_create_unsigned(first_prime_minus_one->Length);
 		if(!keys->first_exponent) { error("rsa_generate_keys() - error in big_number_create_unsigned(keys->first_exponent)"); break; }
-		keys->second_exponent = big_number_create_unsigned(second_prime_minus_one->length);
+		keys->second_exponent = big_number_create_unsigned(second_prime_minus_one->Length);
 		if(!keys->second_exponent) { error("rsa_generate_keys() - error in big_number_create_unsigned(keys->second_exponent)"); break; }
 
 		if(!big_number_divide(keys->secret_exponent, first_prime_minus_one, null, keys->first_exponent, stack)) { error("rsa_generate_keys() - error in big_number_divide(keys->secret_exponent, first_prime_minus_one, null, keys->first_exponent, stack)"); break; }
@@ -527,7 +527,7 @@ rsa_generate_keys(const uint32 length_in_bits, const byte * truly, const uint tr
 			if(!big_number_add(second_bezu, &signed_first_prime, stack)) { error("rsa_generate_keys() - error in big_number_add(second_bezu, signed_first_prime, stack)"); break; }
 		}
 
-		keys->second_inverse = big_number_create_unsigned(second_bezu->value->length);
+		keys->second_inverse = big_number_create_unsigned(second_bezu->value->Length);
 		if(!keys->second_inverse) { error("rsa_generate_keys() - error in big_number_create_unsigned(keys->second_inverse)"); break; }
 
 		if(!big_number_copy(second_bezu->value, keys->second_inverse)) { error("rsa_generate_keys() - error in big_number_copy(second_bezu, keys->second_inverse)"); break; }
@@ -575,7 +575,7 @@ rsa_encrypt(const unsigned_big_number * message, const unsigned_big_number * pub
 		return false;
 	}
 
-	if(encrypted->buffer_length < modulus->length){
+	if(encrypted->buffer_length < modulus->Length){
 		error("rsa_encrypt() - buffer of encrypted can be not enough to contain residue of dividing on modulus");
 		return false;
 	}
@@ -600,12 +600,12 @@ rsa_encrypt(const unsigned_big_number * message, const unsigned_big_number * pub
 	real_big_number * modulus_reciprocal = null;
 
 	do {
-		uint64 stack_length = (uint64)(5000.0 + 1448.0 + 1.5 * 280.8 * (real64)modulus->length);
+		uint64 stack_length = (uint64)(5000.0 + 1448.0 + 1.5 * 280.8 * (real64)modulus->Length);
 
 		stack = stack_create(stack_length);
 		if(!stack) { error_uint64("rsa_encrypt(public_exponent) - error in stack_create(stack_length). stack_length = ", stack_length); break; }
 
-		modulus_reciprocal = big_number_create_real(greater(modulus->length, message->length) * 2 + 1);
+		modulus_reciprocal = big_number_create_real(greater(modulus->Length, message->Length) * 2 + 1);
 		if(!modulus_reciprocal) break;
 
 		const_real_big_number real_modulus;
@@ -655,7 +655,7 @@ rsa_decrypt(const unsigned_big_number * encrypted, const rsa_keys_set * keys, un
 		return false;
 	}
 
-	if(decrypted->buffer_length < keys->modulus->length){
+	if(decrypted->buffer_length < keys->modulus->Length){
 		error("rsa_decrypt() - buffer of decrypted can be not enough to contain residue of dividing on modulus");
 		return false;
 	}
@@ -665,20 +665,20 @@ rsa_decrypt(const unsigned_big_number * encrypted, const rsa_keys_set * keys, un
 	stack_structure * stack = null;
 
 	do {
-		uint64 stack_length = (uint64)(5000.0 + 1616.0 + 1.5 * 291.7 * (real64)keys->modulus->length);
+		uint64 stack_length = (uint64)(5000.0 + 1616.0 + 1.5 * 291.7 * (real64)keys->modulus->Length);
 
 		stack = stack_create(stack_length);
 		if(!stack) { error_uint64("rsa_decrypt() - error in stack_create(stack_length). stack_length = ", stack_length); break; }
 
-		unsigned_big_number * first_result = big_number_create_unsigned(stack, keys->first_prime->length + 1);
+		unsigned_big_number * first_result = big_number_create_unsigned(stack, keys->first_prime->Length + 1);
 		if(!first_result) { error("rsa_decrypt() - error in big_number_create_unsigned(first_result, stack)"); break; }
-		unsigned_big_number * second_result = big_number_create_unsigned(stack, keys->second_prime->length);
+		unsigned_big_number * second_result = big_number_create_unsigned(stack, keys->second_prime->Length);
 		if(!second_result) { error("rsa_decrypt() - error in big_number_create_unsigned(second_result, stack)"); break; }
-		unsigned_big_number * first_operand = big_number_create_unsigned(stack, first_result->buffer_length + keys->second_inverse->length);
+		unsigned_big_number * first_operand = big_number_create_unsigned(stack, first_result->buffer_length + keys->second_inverse->Length);
 		if(!first_operand) { error("rsa_decrypt() - error in big_number_create_unsigned(first_operand, stack)"); break; }
-		unsigned_big_number * second_operand = big_number_create_unsigned(stack, keys->first_prime->length);
+		unsigned_big_number * second_operand = big_number_create_unsigned(stack, keys->first_prime->Length);
 		if(!second_operand) { error("rsa_decrypt() - error in big_number_create_unsigned(second_operand, stack)"); break; }
-		unsigned_big_number * third_operand = big_number_create_unsigned(stack, keys->modulus->length + 1);
+		unsigned_big_number * third_operand = big_number_create_unsigned(stack, keys->modulus->Length + 1);
 		if(!third_operand) { error("rsa_decrypt() - error in big_number_create_unsigned(third_operand, stack)"); break; }
 
 		/* Chinese remainder algorithm */

@@ -2,12 +2,12 @@
 #include <string.h>
 #include <stdlib.h>
 
-#include "Generic.h"
-#include "files.h"
-#include "memory.h"
-#include "errors.h"
-#include "sockets.h"
-#include "Sueuf.h"
+#include ".\Generic.h"
+#include ".\files.h"
+#include ".\memory.h"
+#include ".\errors.h"
+#include ".\sockets.h"
+#include ".\Sueuf.h"
 
 
 
@@ -40,23 +40,23 @@ ini_read(const wchar_t * path, const byte * section, const byte * key, byte * va
 
 		uint64 length64;
 		if(!file_get_length(file, &length64)) { error("ini_read(file) - error in file_get_length()"); break; }
-		uint32 length = (uint32)length64;
+		uint32 Length = (uint32)length64;
 
-		ini = (byte *)memory_allocate(length + sizeof(byte) * 2); /* Additional space for null-termination characters */
+		ini = (byte *)memory_allocate(Length + sizeof(byte) * 2); /* Additional space for null-termination characters */
 		if(!ini) { error("ini_read(byte *) - error in memory_allocate()"); break; }
 
 		if(!file_set_position(file, file_begin, 0)) { error("ini_read(file) - error in file_set_position()"); break; }
 
 		uint32 bytes_read;
-		if(!file_read(file, (byte *)ini, length, &bytes_read)) { error("ini_read(file) - error in file_read()"); break; }
+		if(!file_read(file, (byte *)ini, Length, &bytes_read)) { error("ini_read(file) - error in file_read()"); break; }
 
-		if(bytes_read != length) { error("ini_read(byte *) - bytes_read != length"); break; }
+		if(bytes_read != Length) { error("ini_read(byte *) - bytes_read != length"); break; }
 
 		/*	Null-termination characters after file text.
 			Two - for secure text ending: single zero byte can be last byte of multibyte sequence.
 		*/
-		*((byte *)ini + length + 0) = 0;
-		*((byte *)ini + length + 1) = 0;
+		*((byte *)ini + Length + 0) = 0;
+		*((byte *)ini + Length + 1) = 0;
 
 		const uint64 buffer_length = 256;
 		byte buffer[buffer_length];

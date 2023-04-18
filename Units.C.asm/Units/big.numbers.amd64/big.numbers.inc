@@ -1,12 +1,12 @@
 ; typedef struct {
-;     uint64 length;
+;     uint64 Length;
 ;     uint64 buffer_length;
 ;     uint64 * buffer;
 ; } unsigned_big_number;
 
 unsigned_big_number struct
-	; underlined - because masm gives error on "length" sometimes
-	length_ dq ?
+	; underlined - because masm gives error on "Length" sometimes
+	Length_ dq ?
 	buffer_length dq ?
 	buffer dq ?
 unsigned_big_number ends

@@ -44,39 +44,39 @@ _TEXT SEGMENT
 		; r9 = base address of result->buffer
 		mov r9, qword ptr unsigned_big_number.buffer[r14]
 
-		; r10 = number->length
-		mov r10, qword ptr unsigned_big_number.length_[r12]
+		; r10 = number->Length
+		mov r10, qword ptr unsigned_big_number.Length_[r12]
 
-		; rcx = number->length
+		; rcx = number->Length
 		mov rcx, r10
 		; rcx *= 2
 		shl rcx, 1
 
-		; if(number->length * 2 > result->buffer_length) goto out_of_buffer
+		; if(number->Length * 2 > result->buffer_length) goto out_of_buffer
 		cmp rcx, qword ptr unsigned_big_number.buffer_length[r14]
 		ja out_of_buffer
 
-		; rax = number->length
+		; rax = number->Length
 		mov rax, r10
 		; rax *= 8 (count of bytes)
 		shl rax, 3
-		; base address of number += number->length * 8
+		; base address of number += number->Length * 8
 		add r8, rax
 
 		; To reduce number of instructions in second cycle, we use in result second index.
 		; For this purpose we move pointer in result for the same count of bytes now
 		; and we move it forward for 8 bytes in each iteration of first cycle.
 
-		; base address of result += number->length * 8
+		; base address of result += number->Length * 8
 		add r9, rax
 
-		; r10 (first negative incremental index) = (-1) * number->length
+		; r10 (first negative incremental index) = (-1) * number->Length
 		neg r10
-		; if(number->length == 0) goto success
+		; if(number->Length == 0) goto success
 		jz success
 
-		; result->length = number->length * 2; (previous max, with squeeze on finish)
-		mov qword ptr unsigned_big_number.length_[r14], rcx
+		; result->Length = number->Length * 2; (previous max, with squeeze on finish)
+		mov qword ptr unsigned_big_number.Length_[r14], rcx
 
 		;************************* first cycle *************************************
 

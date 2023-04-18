@@ -1,11 +1,11 @@
 ﻿#include <string.h>
 #include <stdlib.h>
 
-#include "errors.h"
-#include "files.h"
-#include "memory.h"
-#include "stack.h"
-#include "big.numbers.h"
+#include ".\errors.h"
+#include ".\files.h"
+#include ".\memory.h"
+#include ".\stack.h"
+#include ".\big.numbers.h"
 
 
 
@@ -16,7 +16,7 @@
 
 #if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 
-#include "..\time.stamp.counter\time.stamp.counter.h"
+#include ".\time.stamp.counter.h"
 
 extern "C" uint64 big_numbers_performance_bit_length = 0;
 extern "C" uint64 big_numbers_performance_lowest_zero_bits_length = 0;
@@ -233,11 +233,11 @@ big_number_create_unsigned(const uint64 buffer_length)
 		return null;
 	}
 
-	uint64 length = sizeof(unsigned_big_number) + buffer_length * sizeof(uint64);
+	uint64 Length = sizeof(unsigned_big_number) + buffer_length * sizeof(uint64);
 
-	byte * common = memory_allocate((uint)length);
+	byte * common = memory_allocate((uint)Length);
 	if(!common){
-		error_uint64("big_number_create_unsigned() - error in memory_allocate(). length = ", length);
+		error_uint64("big_number_create_unsigned() - error in memory_allocate(). Length = ", Length);
 		return null;
 	}
 
@@ -245,7 +245,7 @@ big_number_create_unsigned(const uint64 buffer_length)
 
 	result->buffer = (uint64 *)(common + sizeof(unsigned_big_number));
 	result->buffer_length = buffer_length;
-	result->length = buffer_length;
+	result->Length = buffer_length;
 
 	/* Create it uninitialized */
 	result->buffer[buffer_length - 1] = 0x756E696E; /* "unin" */
@@ -272,11 +272,11 @@ big_number_create_signed(const uint64 buffer_length)
 		return null;
 	}
 
-	uint64 length = sizeof(signed_big_number) + sizeof(unsigned_big_number) + buffer_length * sizeof(uint64);
+	uint64 Length = sizeof(signed_big_number) + sizeof(unsigned_big_number) + buffer_length * sizeof(uint64);
 
-	byte * common = memory_allocate((uint)length);
+	byte * common = memory_allocate((uint)Length);
 	if(!common){
-		error_uint64("big_number_create_signed() - error in memory_allocate(). length = ", length);
+		error_uint64("big_number_create_signed() - error in memory_allocate(). Length = ", Length);
 		return null;
 	}
 
@@ -287,7 +287,7 @@ big_number_create_signed(const uint64 buffer_length)
 
 	result->value->buffer = (uint64 *)(common + sizeof(signed_big_number) + sizeof(unsigned_big_number));
 	result->value->buffer_length = buffer_length;
-	result->value->length = buffer_length;
+	result->value->Length = buffer_length;
 
 	/* Create it uninitialized */
 	result->value->buffer[buffer_length - 1] = 0x756E696E; /* "unin" */
@@ -314,11 +314,11 @@ big_number_create_real(const uint64 buffer_length)
 		return null;
 	}
 
-	uint64 length = sizeof(real_big_number) + sizeof(unsigned_big_number) + buffer_length * sizeof(uint64);
+	uint64 Length = sizeof(real_big_number) + sizeof(unsigned_big_number) + buffer_length * sizeof(uint64);
 
-	byte * common = memory_allocate((uint)length);
+	byte * common = memory_allocate((uint)Length);
 	if(!common){
-		error_uint64("big_number_create_real() - error in memory_allocate(). length = ", length);
+		error_uint64("big_number_create_real() - error in memory_allocate(). Length = ", Length);
 		return null;
 	}
 
@@ -330,7 +330,7 @@ big_number_create_real(const uint64 buffer_length)
 
 	result->mantissa->buffer = (uint64 *)(common + sizeof(real_big_number) + sizeof(unsigned_big_number));
 	result->mantissa->buffer_length = buffer_length;
-	result->mantissa->length = buffer_length;
+	result->mantissa->Length = buffer_length;
 
 	/* Create it uninitialized */
 	result->mantissa->buffer[buffer_length - 1] = 0x756E696E; /* "unin" */
@@ -385,11 +385,11 @@ big_number_create_unsigned(stack_structure * stack, const uint64 buffer_length)
 		return null;
 	}
 
-	uint64 length = sizeof(unsigned_big_number) + buffer_length * sizeof(uint64);
+	uint64 Length = sizeof(unsigned_big_number) + buffer_length * sizeof(uint64);
 
-	byte * common = stack_allocate(stack, length);
+	byte * common = stack_allocate(stack, Length);
 	if(!common){
-		error_uint64("big_number_create_unsigned(stack) - error in stack_allocate(). length = ", length);
+		error_uint64("big_number_create_unsigned(stack) - error in stack_allocate(). Length = ", Length);
 		return null;
 	}
 
@@ -397,7 +397,7 @@ big_number_create_unsigned(stack_structure * stack, const uint64 buffer_length)
 
 	result->buffer = (uint64 *)(common + sizeof(unsigned_big_number));
 	result->buffer_length = buffer_length;
-	result->length = buffer_length;
+	result->Length = buffer_length;
 
 	/* Create it uninitialized */
 	result->buffer[buffer_length - 1] = 0x756E696E; /* "unin" */
@@ -424,11 +424,11 @@ big_number_create_signed(stack_structure * stack, const uint64 buffer_length)
 		return null;
 	}
 
-	uint64 length = sizeof(signed_big_number) + sizeof(unsigned_big_number) + buffer_length * sizeof(uint64);
+	uint64 Length = sizeof(signed_big_number) + sizeof(unsigned_big_number) + buffer_length * sizeof(uint64);
 
-	byte * common = stack_allocate(stack, length);
+	byte * common = stack_allocate(stack, Length);
 	if(!common){
-		error_uint64("big_number_create_signed(stack) - error in stack_allocate(). length = ", length);
+		error_uint64("big_number_create_signed(stack) - error in stack_allocate(). Length = ", Length);
 		return null;
 	}
 
@@ -439,7 +439,7 @@ big_number_create_signed(stack_structure * stack, const uint64 buffer_length)
 
 	result->value->buffer = (uint64 *)(common + sizeof(signed_big_number) + sizeof(unsigned_big_number));
 	result->value->buffer_length = buffer_length;
-	result->value->length = buffer_length;
+	result->value->Length = buffer_length;
 
 	/* Create it uninitialized */
 	result->value->buffer[buffer_length - 1] = 0x756E696E; /* "unin" */
@@ -466,11 +466,11 @@ big_number_create_real(stack_structure * stack, const uint64 buffer_length)
 		return null;
 	}
 
-	uint64 length = sizeof(real_big_number) + sizeof(unsigned_big_number) + buffer_length * sizeof(uint64);
+	uint64 Length = sizeof(real_big_number) + sizeof(unsigned_big_number) + buffer_length * sizeof(uint64);
 
-	byte * common = stack_allocate(stack, length);
+	byte * common = stack_allocate(stack, Length);
 	if(!common){
-		error_uint64("big_number_create_real(stack) - error in stack_allocate(). length = ", length);
+		error_uint64("big_number_create_real(stack) - error in stack_allocate(). Length = ", Length);
 		return null;
 	}
 
@@ -482,7 +482,7 @@ big_number_create_real(stack_structure * stack, const uint64 buffer_length)
 
 	result->mantissa->buffer = (uint64 *)(common + sizeof(real_big_number) + sizeof(unsigned_big_number));
 	result->mantissa->buffer_length = buffer_length;
-	result->mantissa->length = buffer_length;
+	result->mantissa->Length = buffer_length;
 
 	/* Create it uninitialized */
 	result->mantissa->buffer[buffer_length - 1] = 0x756E696E; /* "unin" */
@@ -517,10 +517,10 @@ big_number_read(const wchar_t * path, unsigned_big_number * number)
 			break;
 		}
 
-		uint32 length = (uint32)length64;
+		uint32 Length = (uint32)length64;
 
-		if(length > number->buffer_length * sizeof(uint64)){
-			error_uint64("big_number_read() - file length is bigger then buffer length. length = ", length);
+		if(Length > number->buffer_length * sizeof(uint64)){
+			error_uint64("big_number_read() - file length is bigger then buffer length. Length = ", Length);
 			break;
 		}
 
@@ -532,18 +532,18 @@ big_number_read(const wchar_t * path, unsigned_big_number * number)
 		big_number_zero(number);
 
 		uint32 bytes_read;
-		if(!file_read(file, (byte *)number->buffer, length, &bytes_read)){
+		if(!file_read(file, (byte *)number->buffer, Length, &bytes_read)){
 			error("big_number_read() - error in file_read()");
 			break;
 		}
 
-		if(bytes_read != length){
+		if(bytes_read != Length){
 			error("big_number_read() - bytes_read != length");
 			break;
 		}
 
-		number->length = length / sizeof(uint64);
-		if(length % sizeof(uint64)) number->length++;
+		number->Length = Length / sizeof(uint64);
+		if(Length % sizeof(uint64)) number->Length++;
 
 		big_number_squeeze_length(number);
 
@@ -582,7 +582,7 @@ big_number_write(const unsigned_big_number * number, const wchar_t * path)
 			break;
 		}
 
-		if(!file_write(file, (byte *)number->buffer, (uint32)number->length * sizeof(uint64))){
+		if(!file_write(file, (byte *)number->buffer, (uint32)number->Length * sizeof(uint64))){
 			error("big_number_write() - error in file_write()");
 			break;
 		}
@@ -605,14 +605,14 @@ big_number_copy(const unsigned_big_number * from, unsigned_big_number * to)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
 
-	if(from->length > to->buffer_length){
+	if(from->Length > to->buffer_length){
 		error("big_number_copy() - from->length is greater than to->buffer_length");
 		return false;
 	}
 
-	memcpy(to->buffer, from->buffer, (uint)from->length * sizeof(uint64));
-	if(to->length > from->length) memset(to->buffer + from->length, 0, (uint)(to->length - from->length) * sizeof(uint64));
-	to->length = from->length;
+	memcpy(to->buffer, from->buffer, (uint)from->Length * sizeof(uint64));
+	if(to->Length > from->Length) memset(to->buffer + from->Length, 0, (uint)(to->Length - from->Length) * sizeof(uint64));
+	to->Length = from->Length;
 
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	big_numbers_performance_copy_unsigned += time_stamp_counter() - performance_begin;
@@ -715,7 +715,7 @@ big_number_set(unsigned_big_number * number, const uint64 value)
 
 	big_number_zero(number);
 	number->buffer[0] = value;
-	number->length = 1;
+	number->Length = 1;
 	big_number_squeeze_length(number);
 
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
@@ -776,7 +776,7 @@ big_number_set(real_big_number * number, const int64 sign, const uint64 mantissa
 bool
 big_number_is_zero(const unsigned_big_number * number)
 {
-	if(number->length == 0) return true;
+	if(number->Length == 0) return true;
 	return false;
 }
 
@@ -806,7 +806,7 @@ big_number_is_zero(const real_big_number * number)
 bool
 big_number_is_one(const unsigned_big_number * number)
 {
-	if(number->length == 1) if(number->buffer[0] == 1) return true;
+	if(number->Length == 1) if(number->buffer[0] == 1) return true;
 	return false;
 }
 
@@ -830,9 +830,9 @@ big_number_zero(unsigned_big_number * number)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
 
-	if(number->length){
-		memset(number->buffer, 0, (uint)number->length * sizeof(uint64));
-		number->length = 0;
+	if(number->Length){
+		memset(number->buffer, 0, (uint)number->Length * sizeof(uint64));
+		number->Length = 0;
 	}
 
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
@@ -851,9 +851,9 @@ big_number_squeeze_length(unsigned_big_number * number)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
 
-	while(number->length){
-		if(number->buffer[number->length - 1]) break;
-		number->length--;
+	while(number->Length){
+		if(number->buffer[number->Length - 1]) break;
+		number->Length--;
 	}
 
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
@@ -874,11 +874,11 @@ big_number_bit_length(const unsigned_big_number * number)
 
 	if(big_number_is_zero(number)) return 0;
 
-	uint64 last = number->buffer[number->length - 1];
+	uint64 last = number->buffer[number->Length - 1];
 	uint32 shift_out = 0;
 	while(last) { last >>= 1; shift_out++; }
 
-	uint64 result = (number->length - 1) * sizeof(uint64) * 8 + shift_out;
+	uint64 result = (number->Length - 1) * sizeof(uint64) * 8 + shift_out;
 
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	big_numbers_performance_bit_length += time_stamp_counter() - performance_begin;
@@ -901,7 +901,7 @@ big_number_lowest_zero_bits_length(const unsigned_big_number * number)
 	if(big_number_is_zero(number)) return 0;
 
 	uint64 index;
-	for(index = 0; index < number->length; index++) if(number->buffer[index]) break;
+	for(index = 0; index < number->Length; index++) if(number->buffer[index]) break;
 
 	uint64 non_zero = number->buffer[index];
 	uint32 shift_out = 0;
@@ -933,7 +933,7 @@ big_number_increment(unsigned_big_number * number)
 		if(index == number->buffer_length) { error("big_number_increment() - out of buffer"); return false; }
 	}
 
-	if(index > number->length) number->length = index;
+	if(index > number->Length) number->Length = index;
 
 	#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 	big_numbers_performance_increment += time_stamp_counter() - performance_begin;
@@ -953,7 +953,7 @@ big_number_decrement(unsigned_big_number * number)
 	uint64 performance_begin = time_stamp_counter();
 	#endif
 
-	if(number->length == 0){
+	if(number->Length == 0){
 		error("big_number_decrement() - downflow");
 		return false;
 	}
@@ -983,14 +983,14 @@ big_number_add_to_offset(unsigned_big_number * number, const uint64 offset, cons
 
 	if(big_number_is_zero(add)) return true;
 
-	if(number->buffer_length < offset + add->length){
+	if(number->buffer_length < offset + add->Length){
 		error("big_number_add_to_offset() - number->buffer_length < offset + add->length");
 		return false;
 	}
 
 	uint64 highest_carry_index = 0;
 
-	for(uint64 index = 0; index < add->length; index++){
+	for(uint64 index = 0; index < add->Length; index++){
 		bool carry = false;
 
 		if(number->buffer[offset + index] > ~(uint64)(0) - add->buffer[index]) carry = true;
@@ -1012,11 +1012,11 @@ big_number_add_to_offset(unsigned_big_number * number, const uint64 offset, cons
 	}
 
 	uint64 length_of_changes;
-	if(offset + add->length > highest_carry_index + 1) length_of_changes = offset + add->length;
+	if(offset + add->Length > highest_carry_index + 1) length_of_changes = offset + add->Length;
 	else length_of_changes = highest_carry_index + 1;
 
-	if(length_of_changes > number->length){
-		number->length = length_of_changes;
+	if(length_of_changes > number->Length){
+		number->Length = length_of_changes;
 		big_number_squeeze_length(number);
 	}
 
@@ -1040,12 +1040,12 @@ big_number_subtract(unsigned_big_number * number, const unsigned_big_number * su
 
 	if(big_number_is_zero(subtract)) return true;
 
-	if(number->length < subtract->length){
+	if(number->Length < subtract->Length){
 		error("big_number_subtract() - number->length < subtract->length");
 		return false;
 	}
 
-	for(uint64 index = 0; index < subtract->length; index++){
+	for(uint64 index = 0; index < subtract->Length; index++){
 		bool borrow = false;
 
 		if(number->buffer[index] < subtract->buffer[index]) borrow = true;
@@ -1054,7 +1054,7 @@ big_number_subtract(unsigned_big_number * number, const unsigned_big_number * su
 		if(borrow){
 			uint64 borrow_index = index + 1;
 			while(true){
-				if(borrow_index >= number->length){
+				if(borrow_index >= number->Length){
 					error("big_number_subtract() - downflow");
 					return false;
 				}
@@ -1088,20 +1088,20 @@ big_number_multiplicate_simple(const unsigned_big_number * first, const unsigned
 
 	if(big_number_is_zero(first) || big_number_is_zero(second)) return true;
 
-	uint64 result_length = first->length + second->length;
+	uint64 result_length = first->Length + second->Length;
 
 	if(result_length > result->buffer_length){
 		error("big_number_multiplicate() - result buffer is too small");
 		return false;
 	}
 
-	result->length = result_length;
+	result->Length = result_length;
 
 	/* Multiplication of two polynoms by half_integers */
-	for(uint64 first_index = 0; first_index < first->length * 2; first_index++){
+	for(uint64 first_index = 0; first_index < first->Length * 2; first_index++){
 		uint64 first_segment = *((const uint32 *)first->buffer + first_index);
 
-		for(uint64 second_index = 0; second_index < second->length * 2; second_index++){
+		for(uint64 second_index = 0; second_index < second->Length * 2; second_index++){
 			uint64 second_segment = *((const uint32 *)second->buffer + second_index);
 
 			uint64 multiplication = first_segment * second_segment;
@@ -1143,19 +1143,19 @@ big_number_square(const unsigned_big_number * number, unsigned_big_number * resu
 
 	if(big_number_is_zero(number)) return true;
 
-	uint64 result_length = number->length * 2;
+	uint64 result_length = number->Length * 2;
 
 	if(result_length > result->buffer_length){
 		error("big_number_square() - result buffer is too small");
 		return false;
 	}
 
-	result->length = result_length;
+	result->Length = result_length;
 
-	for(uint64 first_index = 0; first_index < number->length * 2; first_index++){
+	for(uint64 first_index = 0; first_index < number->Length * 2; first_index++){
 		uint64 first_segment = *((const uint32 *)number->buffer + first_index);
 
-		for(uint64 second_index = first_index; second_index < number->length * 2; second_index++){
+		for(uint64 second_index = first_index; second_index < number->Length * 2; second_index++){
 			uint64 second_segment = *((const uint32 *)number->buffer + second_index);
 
 			uint64 multiplication = first_segment * second_segment;
@@ -1209,23 +1209,23 @@ big_number_shift_right(const unsigned_big_number * number, const uint64 shift, u
 	uint64 byte_shift = shift / 8;
 	uint8 bit_shift = (uint8)(shift % 8);
 
-	if(byte_shift >= number->length * sizeof(uint64)) return true;
+	if(byte_shift >= number->Length * sizeof(uint64)) return true;
 
-	uint64 length = number->length * sizeof(uint64) - byte_shift;
+	uint64 Length = number->Length * sizeof(uint64) - byte_shift;
 
-	if(result->buffer_length * sizeof(uint64) < length){
+	if(result->buffer_length * sizeof(uint64) < Length){
 		error("big_number_shift_right() - result buffer is too small");
 		return false;
 	}
 
 	if(bit_shift == 0){
-		memcpy(result->buffer, (byte *)number->buffer + byte_shift, (uint)length);
+		memcpy(result->buffer, (byte *)number->buffer + byte_shift, (uint)Length);
 	}
 	else {
 		const uint64 segment_length = sizeof(uint64) - sizeof(byte);
 
-		uint64 segment_count = length / segment_length;
-		if(length % segment_length) segment_count++;
+		uint64 segment_count = Length / segment_length;
+		if(Length % segment_length) segment_count++;
 
 		/* Last segment - by bytes */
 		segment_count--;
@@ -1242,7 +1242,7 @@ big_number_shift_right(const unsigned_big_number * number, const uint64 shift, u
 		byte mask = 0xFF;
 		mask >>= bit_shift;
 
-		for(uint64 byte_index = 0; byte_index < length - segment_count * segment_length; byte_index++){
+		for(uint64 byte_index = 0; byte_index < Length - segment_count * segment_length; byte_index++){
 			uint64 byte_offset = byte_shift + segment_count * segment_length + byte_index;
 			byte current = *((byte *)number->buffer + byte_offset);
 			uint64 result_offset = segment_count * segment_length + byte_index;
@@ -1258,8 +1258,8 @@ big_number_shift_right(const unsigned_big_number * number, const uint64 shift, u
 		}
 	}
 
-	result->length = length / sizeof(uint64);
-	if(length % sizeof(uint64)) result->length++;
+	result->Length = Length / sizeof(uint64);
+	if(Length % sizeof(uint64)) result->Length++;
 
 	big_number_squeeze_length(result);
 
@@ -1284,22 +1284,22 @@ big_number_shift_left(const unsigned_big_number * number, const uint64 shift, un
 	uint64 byte_shift = shift / 8;
 	uint8 bit_shift = (uint8)(shift % 8);
 
-	uint64 length = number->length * sizeof(uint64);
+	uint64 Length = number->Length * sizeof(uint64);
 
-	if(length + byte_shift + (bit_shift?sizeof(byte):0) > result->buffer_length * sizeof(uint64)){
+	if(Length + byte_shift + (bit_shift?sizeof(byte):0) > result->buffer_length * sizeof(uint64)){
 		error("big_number_shift_left() - result buffer is too small");
 		return false;
 	}
 
 	if(bit_shift == 0){
-		memcpy((byte *)result->buffer + byte_shift, number->buffer, (uint)length);
-		length += byte_shift;
+		memcpy((byte *)result->buffer + byte_shift, number->buffer, (uint)Length);
+		Length += byte_shift;
 	}
 	else {
 		const uint64 segment_length = sizeof(uint64) - sizeof(byte);
 
-		uint64 segment_count = length / segment_length;
-		if(length % segment_length) segment_count++;
+		uint64 segment_count = Length / segment_length;
+		if(Length % segment_length) segment_count++;
 
 		/* Last segment - by bytes */
 		segment_count--;
@@ -1316,7 +1316,7 @@ big_number_shift_left(const unsigned_big_number * number, const uint64 shift, un
 		byte mask = 0xFF;
 		mask >>= complement_shift;
 
-		for(uint64 byte_index = 0; byte_index < length - segment_count * segment_length; byte_index++){
+		for(uint64 byte_index = 0; byte_index < Length - segment_count * segment_length; byte_index++){
 			uint64 byte_offset = segment_count * segment_length + byte_index;
 			byte current = *((byte *)number->buffer + byte_offset);
 			uint64 result_offset = byte_shift + segment_count * segment_length + byte_index;
@@ -1329,11 +1329,11 @@ big_number_shift_left(const unsigned_big_number * number, const uint64 shift, un
 			*((byte *)result->buffer + result_offset + 1) = next;
 		}
 
-		length += byte_shift + 1;
+		Length += byte_shift + 1;
 	}
 
-	result->length = length / sizeof(uint64);
-	if(length % sizeof(uint64)) result->length++;
+	result->Length = Length / sizeof(uint64);
+	if(Length % sizeof(uint64)) result->Length++;
 
 	big_number_squeeze_length(result);
 
@@ -1354,11 +1354,11 @@ big_number_compare(const unsigned_big_number * first, const unsigned_big_number 
 	int64 result;
 
 	do{
-		if(first->length > second->length) { result = (+1); break; }
-		if(first->length < second->length) { result = (-1); break; }
+		if(first->Length > second->Length) { result = (+1); break; }
+		if(first->Length < second->Length) { result = (-1); break; }
 
 		bool nested_break = false;
-		for(int index = (int)first->length - 1; index >= 0; index--){
+		for(int index = (int)first->Length - 1; index >= 0; index--){
 			if(first->buffer[index] > second->buffer[index]) { result = (+1); nested_break = true; break; }
 			if(first->buffer[index] < second->buffer[index]) { result = (-1); nested_break = true; break; }
 		}
@@ -1389,9 +1389,9 @@ big_number_bit_value(const unsigned_big_number * number, const uint64 index, boo
 	uint64 performance_begin = time_stamp_counter();
 	#endif
 
-	if(index >= number->length * sizeof(uint64) * 8){
+	if(index >= number->Length * sizeof(uint64) * 8){
 		error_uint64("big_number_bit_value() - bit index is too big. index = ", index);
-		error_uint64("big_number_bit_value() - number->length = ", number->length);
+		error_uint64("big_number_bit_value() - number->length = ", number->Length);
 		return false;
 	}
 
@@ -1468,7 +1468,7 @@ big_number_add(signed_big_number * number, const signed_big_number * add, stack_
 
 		/* |number| < |add| */
 
-		unsigned_big_number * temporary = big_number_create_unsigned(stack, add->value->length);
+		unsigned_big_number * temporary = big_number_create_unsigned(stack, add->value->Length);
 		if(!temporary) { error("big_number_add(signed) - error in big_number_create_unsigned(stack)"); break; }
 
 		if(!big_number_copy(add->value, temporary)) { error("big_number_add(signed) - error in big_number_copy() - 2"); break; }
@@ -1536,7 +1536,7 @@ big_number_add(real_big_number * number, const real_big_number * add, stack_stru
 			difference = add->exponent - number->exponent;
 		}
 
-		unsigned_big_number * shifted = big_number_create_unsigned(stack, greater_exponent->mantissa->length + (difference / (sizeof(uint64) * 8)) + 1);
+		unsigned_big_number * shifted = big_number_create_unsigned(stack, greater_exponent->mantissa->Length + (difference / (sizeof(uint64) * 8)) + 1);
 		if(!shifted) { error("big_number_add(real) - error in big_number_create_unsigned(stack)"); break; }
 
 		if(!big_number_shift_left(greater_exponent->mantissa, difference, shifted)) { error("big_number_add(real) - error in big_number_shift_left()"); break; }
@@ -1651,7 +1651,7 @@ big_number_reciprocal(const real_big_number * number, real_big_number * reciproc
 		if(!two) { error("big_number_reciprocal() - error in big_number_create_real(two, stack)"); break; }
 		real_big_number * guess = big_number_create_real(stack, reciprocal->mantissa->buffer_length);
 		if(!guess) { error("big_number_reciprocal() - error in big_number_create_real(guess, stack)"); break; }
-		real_big_number * operand = big_number_create_real(stack, number->mantissa->length + guess->mantissa->buffer_length);
+		real_big_number * operand = big_number_create_real(stack, number->mantissa->Length + guess->mantissa->buffer_length);
 		if(!operand) { error("big_number_reciprocal() - error in big_number_create_real(operand, stack)"); break; }
 		real_big_number * new_guess = big_number_create_real(stack, operand->mantissa->buffer_length + guess->mantissa->buffer_length);
 		if(!new_guess) { error("big_number_reciprocal() - error in big_number_create_real(new_guess, stack)"); break; }
@@ -1805,7 +1805,7 @@ big_number_multiplicate(const unsigned_big_number * first, const unsigned_big_nu
 			threshold = 15;
 		#endif
 
-		if(first->length * second->length < threshold * threshold){
+		if(first->Length * second->Length < threshold * threshold){
 			function_result = big_number_multiplicate_simple(first, second, result);
 			break;
 		}
@@ -1829,14 +1829,14 @@ big_number_multiplicate(const unsigned_big_number * first, const unsigned_big_nu
 			break;
 		}
 
-		uint64 result_length = first->length + second->length;
+		uint64 result_length = first->Length + second->Length;
 
 		if(result_length > result->buffer_length){
 			error("big_number_multiplicate(unsigned) - result buffer is too small");
 			break;
 		}
 
-		uint64 greater_length = greater(first->length, second->length);
+		uint64 greater_length = greater(first->Length, second->Length);
 
 		/* base for splitting numbers on two parts */
 		uint64 base = greater_length / 2;
@@ -1845,45 +1845,45 @@ big_number_multiplicate(const unsigned_big_number * first, const unsigned_big_nu
 		/* Split first and second on two parts */
 		unsigned_big_number first_0;
 		first_0.buffer_length = less(base, first->buffer_length);
-		first_0.length = first_0.buffer_length;
+		first_0.Length = first_0.buffer_length;
 		first_0.buffer = first->buffer;
 		big_number_squeeze_length(&first_0);
 
 		unsigned_big_number first_1;
 		if(first->buffer_length > base){
 			first_1.buffer_length = less(base, first->buffer_length - base);
-			first_1.length = first_1.buffer_length;
+			first_1.Length = first_1.buffer_length;
 			first_1.buffer = first->buffer + base;
 		}
 		else {
 			uint64 buffer = 0;
 			first_1.buffer_length = 1;
-			first_1.length = 1;
+			first_1.Length = 1;
 			first_1.buffer = &buffer;
 		}
 		big_number_squeeze_length(&first_1);
 
 		unsigned_big_number second_0;
 		second_0.buffer_length = less(base, second->buffer_length);
-		second_0.length = second_0.buffer_length;
+		second_0.Length = second_0.buffer_length;
 		second_0.buffer = second->buffer;
 		big_number_squeeze_length(&second_0);
 
 		unsigned_big_number second_1;
 		if(second->buffer_length > base){
 			second_1.buffer_length = less(base, second->buffer_length - base);
-			second_1.length = second_1.buffer_length;
+			second_1.Length = second_1.buffer_length;
 			second_1.buffer = second->buffer + base;
 		}
 		else {
 			uint64 buffer = 0;
 			second_1.buffer_length = 1;
-			second_1.length = 1;
+			second_1.Length = 1;
 			second_1.buffer = &buffer;
 		}
 		big_number_squeeze_length(&second_1);
 
-		unsigned_big_number * first_0_second_0 = big_number_create_unsigned(stack, first_0.length + second_0.length + 1);
+		unsigned_big_number * first_0_second_0 = big_number_create_unsigned(stack, first_0.Length + second_0.Length + 1);
 		if(!first_0_second_0) { error("big_number_multiplicate(unsigned) - error in big_number_create_unsigned(stack) - 1"); break; }
 
 		#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
@@ -1896,7 +1896,7 @@ big_number_multiplicate(const unsigned_big_number * first, const unsigned_big_nu
 		performance_begin = time_stamp_counter();
 		#endif
 
-		unsigned_big_number * first_1_second_1 = big_number_create_unsigned(stack, first_1.length + second_1.length + 1);
+		unsigned_big_number * first_1_second_1 = big_number_create_unsigned(stack, first_1.Length + second_1.Length + 1);
 		if(!first_1_second_1) { error("big_number_multiplicate(unsigned) - error in big_number_create_unsigned(stack) - 2"); break; }
 
 		#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
@@ -1909,19 +1909,19 @@ big_number_multiplicate(const unsigned_big_number * first, const unsigned_big_nu
 		performance_begin = time_stamp_counter();
 		#endif
 
-		unsigned_big_number * summa_first = big_number_create_unsigned(stack, greater(first_0.length, first_1.length) + 1);
+		unsigned_big_number * summa_first = big_number_create_unsigned(stack, greater(first_0.Length, first_1.Length) + 1);
 		if(!summa_first) { error("big_number_multiplicate(unsigned) - error in big_number_create_unsigned(stack) - 3"); break; }
 
 		if(!big_number_copy(&first_0, summa_first)) { error("big_number_multiplicate(unsigned) - error in big_number_copy(&first_0, summa_first)"); break; }
 		if(!big_number_add(summa_first, &first_1)) { error("big_number_multiplicate(unsigned) - error in big_number_add(summa_first, &first_1)"); break; }
 
-		unsigned_big_number * summa_second = big_number_create_unsigned(stack, greater(second_0.length, second_1.length) + 1);
+		unsigned_big_number * summa_second = big_number_create_unsigned(stack, greater(second_0.Length, second_1.Length) + 1);
 		if(!summa_second) { error("big_number_multiplicate(unsigned) - error in big_number_create_unsigned(stack) - 4"); break; }
 
 		if(!big_number_copy(&second_0, summa_second)) { error("big_number_multiplicate(unsigned) - error in big_number_copy(&second_0, summa_second)"); break; }
 		if(!big_number_add(summa_second, &second_1)) { error("big_number_multiplicate(unsigned) - error in big_number_add(summa_second, &second_1)"); break; }
 
-		unsigned_big_number * operand = big_number_create_unsigned(stack, summa_first->length + summa_second->length + 1);
+		unsigned_big_number * operand = big_number_create_unsigned(stack, summa_first->Length + summa_second->Length + 1);
 		if(!operand) { error("big_number_multiplicate(unsigned) - error in big_number_create_unsigned(stack) - 5"); break; }
 
 		#if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
@@ -2035,11 +2035,11 @@ big_number_power_by_modulus(const unsigned_big_number * number, const unsigned_b
 			break;
 		}
 
-		unsigned_big_number * previous_multiplier = big_number_create_unsigned(stack, greater(modulus->length, number->length));
+		unsigned_big_number * previous_multiplier = big_number_create_unsigned(stack, greater(modulus->Length, number->Length));
 		if(!previous_multiplier) { error("big_number_power_by_modulus(reciprocal) - error in big_number_create_unsigned(previous_multiplier, stack)"); break; }
 		unsigned_big_number * multiplier = big_number_create_unsigned(stack, previous_multiplier->buffer_length * 2);
 		if(!multiplier) { error("big_number_power_by_modulus(reciprocal) - error in big_number_create_unsigned(multiplier, stack)"); break; }
-		unsigned_big_number * operand = big_number_create_unsigned(stack, greater(modulus->length, number->length) + modulus->length);
+		unsigned_big_number * operand = big_number_create_unsigned(stack, greater(modulus->Length, number->Length) + modulus->Length);
 		if(!operand) { error("big_number_power_by_modulus(reciprocal) - error in big_number_create_unsigned(operand, stack)"); break; }
 
 		const uint64 uint64_bit_length = sizeof(uint64) * 8;
@@ -2050,7 +2050,7 @@ big_number_power_by_modulus(const unsigned_big_number * number, const unsigned_b
 		if(!big_number_copy(number, multiplier)) { error("big_number_power_by_modulus(reciprocal) - error in big_number_copy(number, multiplier)"); break; }
 
 		bool nested_break = false;
-		for(uint64 index = 0; index < degree->length; index++){
+		for(uint64 index = 0; index < degree->Length; index++){
 			uint64 mask = 1;
 			for(uint64 m = 0; m < uint64_bit_length; m++){
 				uint64 bit_index = index * uint64_bit_length + m;
@@ -2097,7 +2097,7 @@ big_number_power_by_modulus(const unsigned_big_number * number, const unsigned_b
 	uint64 reserve = stack_reserve(stack);
 
 	do {
-		real_big_number * modulus_reciprocal = big_number_create_real(stack, greater(modulus->length, number->length) * 2 + 1);
+		real_big_number * modulus_reciprocal = big_number_create_real(stack, greater(modulus->Length, number->Length) * 2 + 1);
 		if(!modulus_reciprocal) { error("big_number_power_by_modulus() - error in big_number_create_real(modulus_reciprocal, stack)"); break; }
 
 		const_real_big_number real_modulus;
@@ -2132,7 +2132,7 @@ big_number_divide(const unsigned_big_number * dividend, const unsigned_big_numbe
 	uint64 reserve = stack_reserve(stack);
 
 	do {
-		real_big_number * operand = big_number_create_real(stack, dividend->length + divider_reciprocal->mantissa->length);
+		real_big_number * operand = big_number_create_real(stack, dividend->Length + divider_reciprocal->mantissa->Length);
 		if(!operand) { error("big_number_divide(reciprocal) - error in big_number_create_real(operand, stack)"); break; }
 		unsigned_big_number * floor = big_number_create_unsigned(stack, operand->mantissa->buffer_length);
 		if(!floor) { error("big_number_divide(reciprocal) - error in big_number_create_unsigned(floor, stack)"); break; }
@@ -2182,7 +2182,7 @@ big_number_divide(const unsigned_big_number * dividend, const unsigned_big_numbe
 	uint64 reserve = stack_reserve(stack);
 
 	do {
-		real_big_number * divider_reciprocal = big_number_create_real(stack, dividend->length + 1);
+		real_big_number * divider_reciprocal = big_number_create_real(stack, dividend->Length + 1);
 		if(!divider_reciprocal) { error("big_number_divide() - error in big_number_create_real(divider_reciprocal, stack)"); break; }
 
 		const_real_big_number real_divider;
@@ -2217,9 +2217,9 @@ big_number_extended_euclid(const unsigned_big_number * first, const unsigned_big
 	uint64 reserve = stack_reserve(stack);
 
 	do {
-		unsigned_big_number * dividend = big_number_create_unsigned(stack, first->length);
+		unsigned_big_number * dividend = big_number_create_unsigned(stack, first->Length);
 		if(!dividend) { error("big_number_extended_euclid() - error in big_number_create_unsigned(dividend, stack)"); break; }
-		unsigned_big_number * divider = big_number_create_unsigned(stack, second->length);
+		unsigned_big_number * divider = big_number_create_unsigned(stack, second->Length);
 		if(!divider) { error("big_number_extended_euclid() - error in big_number_create_unsigned(divider, stack)"); break; }
 		unsigned_big_number * residue = big_number_create_unsigned(stack, divider->buffer_length);
 		if(!residue) { error("big_number_extended_euclid() - error in big_number_create_unsigned(residue, stack)"); break; }
@@ -2386,17 +2386,17 @@ big_number_print_binary(const unsigned_big_number * number){
 		return;
 	}
 
-	if(number->length == 0){
+	if(number->Length == 0){
 		error("0");
 		return;
 	}
 
-	uint64 buffer_length = (uint64)number->length * sizeof(uint64) * 8 + 1;
+	uint64 buffer_length = (uint64)number->Length * sizeof(uint64) * 8 + 1;
 	char * buffer = (char *)memory_allocate((uint)buffer_length);
 	if(!buffer) return;
 
 	uint64 buffer_index = 0;
-	for(int64 i = number->length - 1; i >= 0; i--){
+	for(int64 i = number->Length - 1; i >= 0; i--){
 		uint64 current_segment = number->buffer[i];
 		for(int m = sizeof(uint64) - 1; m >= 0; m--){
 			byte current_byte = *((byte *)&current_segment + m);
@@ -2464,19 +2464,19 @@ big_number_print_hexadecimal(const unsigned_big_number * number){
 		return;
 	}
 
-	if(number->length == 0){
+	if(number->Length == 0){
 		error("0");
 		return;
 	}
 
-	error_uint64("number->length = ", number->length);
+	error_uint64("number->length = ", number->Length);
 
-	uint64 buffer_length = (uint64)number->length * sizeof(uint64) * 2 + 1;
+	uint64 buffer_length = (uint64)number->Length * sizeof(uint64) * 2 + 1;
 	char * buffer = (char *)memory_allocate((uint)buffer_length);
 	if(!buffer) return;
 
 	uint64 buffer_index = 0;
-	for(int64 i = number->length - 1; i >= 0; i--){
+	for(int64 i = number->Length - 1; i >= 0; i--){
 		uint64 current_segment = number->buffer[i];
 		for(int m = sizeof(uint64) - 1; m >= 0; m--){
 			byte current_byte = *((byte *)&current_segment + m);

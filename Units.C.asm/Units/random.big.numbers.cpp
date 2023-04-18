@@ -1,9 +1,9 @@
 ﻿#include <string.h>
 
-#include "Generic.h"
-#include "big.numbers.h"
-#include "random.h"
-#include "errors.h"
+#include ".\Generic.h"
+#include ".\big.numbers.h"
+#include ".\random.h"
+#include ".\errors.h"
 
 bool
 random_big_number_generate(unsigned_big_number * number, const uint64 number_length_in_bits, const byte * truly, const uint64 truly_length_in_bytes){
@@ -62,8 +62,8 @@ random_big_number_generate(unsigned_big_number * number, const uint64 number_len
 	one <<= bits_in_last_byte - 1;
 	*((byte *)number->buffer + number_length_in_bytes - 1) |= one;
 
-	number->length = number_length_in_bytes / sizeof(uint64);
-	if(number_length_in_bytes % sizeof(uint64)) number->length++;
+	number->Length = number_length_in_bytes / sizeof(uint64);
+	if(number_length_in_bytes % sizeof(uint64)) number->Length++;
 
 	return true;
 }

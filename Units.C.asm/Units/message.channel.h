@@ -1,4 +1,4 @@
-﻿#include "sockets.h"
+﻿#include ".\sockets.h"
 
 namespace Канал_Сообщений
 {

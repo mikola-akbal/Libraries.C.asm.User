@@ -9,7 +9,7 @@
 
 namespace Windows
 {
-	#include "targetver.h"
+	#include ".\targetver.h"
 	#include <windows.h>
 	#include <commdlg.h>
 	#include <winsock2.h>
@@ -20,14 +20,14 @@ namespace Windows
 
 
 
-#include "Generic.h"
-#include "time.h"
-#include "strings.h"
-#include "files.h"
-#include "mutex.h"
-#include "executable.h"
-#include "threads.h"
-#include "errors.h"
+#include ".\Generic.h"
+#include ".\time.h"
+#include ".\strings.h"
+#include ".\files.h"
+#include ".\mutex.h"
+#include ".\executable.h"
+#include ".\threads.h"
+#include ".\errors.h"
 
 
 
@@ -643,11 +643,11 @@ error_real64(const char * string, const real64 value){
 
 
 proc
-error_memory(const char * string, const byte * memory, const uint length){
+error_memory(const char * string, const byte * memory, const uint Length){
 	const uint buffer_length = 8 * 1024;
 	char buffer[buffer_length];
 
-	uint memory_length = less(length, (buffer_length - 1) / 2);
+	uint memory_length = less(Length, (buffer_length - 1) / 2);
 
 	for(uint index = 0; index < memory_length; index++){
 		uint8 low = memory[index] & 0x0F;

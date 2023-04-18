@@ -1,6 +1,12 @@
 ﻿#pragma once
 
-#include "Generic.h"
+
+
+
+#include ".\Generic.h"
+
+
+
 
 /*	Wrapping of Windows critical sections.
 	Critical sections can be used only by the threads of single process.

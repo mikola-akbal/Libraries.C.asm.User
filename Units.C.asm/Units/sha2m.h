@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "Generic.h"
+#include ".\Generic.h"
 
 /*	SHA2M - Secure Hash Algorithm 2 Modified (or M)
 
@@ -174,4 +174,4 @@
 	"hash" must point to buffer 64 bytes
 	"message" and "hash" must have levelling 16 bytes
 */
-extern "C" proc sha2m_hash(const byte * message, const uint length, byte * hash);
+extern "C" proc sha2m_hash(const byte * message, const uint Length, byte * hash);

@@ -1,8 +1,8 @@
-﻿#include "Generic.h"
-#include "files.h"
-#include "memory.h"
-#include "errors.h"
-#include "interface.h"
+﻿#include ".\Generic.h"
+#include ".\files.h"
+#include ".\memory.h"
+#include ".\errors.h"
+#include ".\interface.h"
 
 
 
@@ -30,20 +30,20 @@ interface_read(const wchar_t * path)
 
 		uint64 length64;
 		if(!file_get_length(file, &length64)) { error("interface_read() - error in file_get_length()"); break; }
-		uint32 length = (uint32)length64;
+		uint32 Length = (uint32)length64;
 
-		if(length < sizeof(uint64)){
+		if(Length < sizeof(uint64)){
 			error("interface_read() - interface file length is less then sizeof(uint64)");
 			break;
 		}
 
-		interface = memory_allocate(length);
-		if(!interface) { error_uint64("interface_read() - error in memory_allocate(length). length = ", length); break; }
+		interface = memory_allocate(Length);
+		if(!interface) { error_uint64("interface_read() - error in memory_allocate(length). Length = ", Length); break; }
 
 		uint32 bytes_read;
-		if(!file_read(file, interface, length, &bytes_read)) { error("interface_read() - error in file_read()"); break; }
+		if(!file_read(file, interface, Length, &bytes_read)) { error("interface_read() - error in file_read()"); break; }
 
-		if(bytes_read != length){
+		if(bytes_read != Length){
 			error("interface_read() - bytes_read != length");
 			break;
 		}
@@ -53,7 +53,7 @@ interface_read(const wchar_t * path)
 		uint64 count = *(uint64 *)interface;
 
 		if(count){
-			if(length < sizeof(uint64) + count * sizeof(uint64)){
+			if(Length < sizeof(uint64) + count * sizeof(uint64)){
 				error("interface_read() - file length is not enough to contain array of offsets for specified count");
 				break;
 			}
@@ -68,7 +68,7 @@ interface_read(const wchar_t * path)
 					nested_break = true;
 					break;
 				}
-				if(offset[index] > length - 2){
+				if(offset[index] > Length - 2){
 					error("interface_read() - one of indexes points out of file");
 					nested_break = true;
 					break;
@@ -76,7 +76,7 @@ interface_read(const wchar_t * path)
 			}
 			if(nested_break) break;
 
-			if(*(wchar_t *)(interface + length - sizeof(wchar_t))){
+			if(*(wchar_t *)(interface + Length - sizeof(wchar_t))){
 				error("interface_read() - last symbol of strings area is not null");
 				break;
 			}

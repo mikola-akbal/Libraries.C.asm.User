@@ -1,7 +1,7 @@
 ﻿#include <string.h>
 
-#include "Generic.h"
-#include "sha2m.h"
+#include ".\Generic.h"
+#include ".\sha2m.h"
 
 /* Microsoft Visual Studio x86-64 */
 #if defined(_M_AMD64)
@@ -67,7 +67,7 @@ sha256rnds2_c(byte * xmm1, const byte * xmm2, const byte * xmm0){
 
 extern "C"
 proc
-sha2m_hash(const byte * message, const uint length, byte * hash){
+sha2m_hash(const byte * message, const uint Length, byte * hash){
 	byte state[12 * 16];
 	memset(state, 0, sizeof(state));
 
@@ -84,18 +84,18 @@ sha2m_hash(const byte * message, const uint length, byte * hash){
 	byte * xmm11 = state + 10 * 16;
 	byte * xmm12 = state + 11 * 16;
 
-	*(uint64 *)xmm12 = (uint64)(length * 8);
+	*(uint64 *)xmm12 = (uint64)(Length * 8);
 
 	uint32 lfsr = 0x00000001;
 
-	uint chunk_count = length / 64;
-	if(length % 64) chunk_count++;
+	uint chunk_count = Length / 64;
+	if(Length % 64) chunk_count++;
 
 	for(uint chunk_index = 0; chunk_index < chunk_count; chunk_index++){
 		const byte * chunk = message + chunk_index * 64;
 
 		uint chunk_length;
-		if(chunk_index == chunk_count - 1) chunk_length = length - chunk_index * 64;
+		if(chunk_index == chunk_count - 1) chunk_length = Length - chunk_index * 64;
 		else chunk_length = 64;
 
 		/* XOR chunk to state */

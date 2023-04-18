@@ -24,14 +24,14 @@ _TEXT SEGMENT
 
 	ENDIF
 
-		; rax = number->length
-		mov rax, qword ptr unsigned_big_number.length_[rcx]
+		; rax = number->Length
+		mov rax, qword ptr unsigned_big_number.Length_[rcx]
 
-		; if(number->length == 0) goto exit with result in (rax == 0) - already;
+		; if(number->Length == 0) goto exit with result in (rax == 0) - already;
 		test rax, rax
 		jz exit
 
-		; rax = number->length - 1; (index of last (non-zero) element)
+		; rax = number->Length - 1; (index of last (non-zero) element)
 		dec rax
 		; r8 = base address of number->buffer;
 		mov r8, qword ptr unsigned_big_number.buffer[rcx]
@@ -39,7 +39,7 @@ _TEXT SEGMENT
 		bsr r9, qword ptr [r8 + rax * 8]
 		; r9 = count of bits in last element
 		inc r9
-		; rax = (number->length - 1) * sizeof(uint64) * 8; (number of bits in previous elements)
+		; rax = (number->Length - 1) * sizeof(uint64) * 8; (number of bits in previous elements)
 		shl rax, 6
 		; rax += count of bits in last element
 		add rax, r9

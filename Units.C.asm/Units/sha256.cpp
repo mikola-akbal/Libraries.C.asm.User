@@ -1,26 +1,46 @@
-﻿#include <string.h>
+﻿namespace Framework
+{
+	#ifndef Windows_H
 
-#include "Generic.h"
-#include "errors.h"
-#include "sha256.h"
-#include "exception.h"
+		#define Windows_H
 
-namespace Windows {
-	#include "targetver.h"
-	#include <windows.h>
-	#include <bcrypt.h>
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+
+
+
+
+	#ifndef Bcrypt_H
+
+		#define Bcrypt_H
+
+		#include <bcrypt.h>
+
+		#pragma comment(lib, "Bcrypt.lib")
+
+	#endif
 }
 
-#pragma comment(lib, "Bcrypt.lib")
+
+
+
+#include ".\Generic.h"
+#include ".\errors.h"
+#include ".\sha256.h"
+#include ".\exception.h"
 
 
 
 
 proc sha256_hash(byte * Сообщение, const uint32 Длина, byte * Хэш){
 
-	Windows::BCRYPT_ALG_HANDLE Описатель_Криптографического_Алгоритма = null;
+	Framework::BCRYPT_ALG_HANDLE Описатель_Криптографического_Алгоритма = null;
 
-	Windows::NTSTATUS Результат = Windows::BCryptOpenAlgorithmProvider(
+	Framework::NTSTATUS Результат = Framework::BCryptOpenAlgorithmProvider(
 		&Описатель_Криптографического_Алгоритма, // [out] BCRYPT_ALG_HANDLE * phAlgorithm,
 		L"SHA256",                               // [in] LPCWSTR pszAlgId,
 		null,                                    // [in] LPCWSTR pszImplementation,
@@ -37,7 +57,7 @@ proc sha256_hash(byte * Сообщение, const uint32 Длина, byte * Хэ
 
 
 
-	Результат = Windows::BCryptHash(
+	Результат = Framework::BCryptHash(
 		Описатель_Криптографического_Алгоритма, // BCRYPT_ALG_HANDLE hAlgorithm,
 		null,                                   // PUCHAR pbSecret,
 		0,                                      // ULONG cbSecret,
@@ -50,7 +70,7 @@ proc sha256_hash(byte * Сообщение, const uint32 Длина, byte * Хэ
 
 
 
-	Windows::BCryptCloseAlgorithmProvider(
+	Framework::BCryptCloseAlgorithmProvider(
 		Описатель_Криптографического_Алгоритма, // [in, out] BCRYPT_ALG_HANDLE hAlgorithm,
 		0                                       // [in] ULONG dwFlags
 	);

@@ -62,12 +62,12 @@ _TEXT SEGMENT
 		; bl = bit_shift (residue == (shift % 8) == number 0...7)
 		mov bl, dl
 
-		; r11 = number->length
-		mov r11, qword ptr unsigned_big_number.length_[r12]
-		; r11 (length) = number->length * 8 (count of bytes to shift)
+		; r11 = number->Length
+		mov r11, qword ptr unsigned_big_number.Length_[r12]
+		; r11 (Length) = number->Length * 8 (count of bytes to shift)
 		shl r11, 3
 
-		; if(number->length == 0) goto success
+		; if(number->Length == 0) goto success
 		jz success
 
 		; rcx (result_length) = length
@@ -99,15 +99,15 @@ _TEXT SEGMENT
 		mov rax, rcx
 		; rax /= 8 (count of segments)
 		shr rax, 3
-		; result->length = rax
-		mov qword ptr unsigned_big_number.length_[r14], rax
+		; result->Length = rax
+		mov qword ptr unsigned_big_number.Length_[r14], rax
 
 		; if(result_length % 8 == 0) goto jump_over_length_increment
 		test rcx, 7
 		jz jump_over_length_increment
 
-			; result->length++
-			inc qword ptr unsigned_big_number.length_[r14]
+			; result->Length++
+			inc qword ptr unsigned_big_number.Length_[r14]
 
 	jump_over_length_increment:
 

@@ -1,19 +1,19 @@
 ﻿#define _CRT_SECURE_NO_WARNINGS
 #include <string.h>
 
-#include "Generic.h"
-#include "errors.h"
-#include "memory.h"
-#include "sockets.h"
-#include "strings.h"
-#include "threads.h"
-#include "critical.sections.h"
-#include "events.h"
-#include "time.h"
-#include "random.h"
-#include "atomic.h"
-#include "byte.locker.h"
-#include "rds.h"
+#include ".\Generic.h"
+#include ".\errors.h"
+#include ".\memory.h"
+#include ".\sockets.h"
+#include ".\strings.h"
+#include ".\threads.h"
+#include ".\critical.sections.h"
+#include ".\events.h"
+#include ".\time.h"
+#include ".\random.h"
+#include ".\atomic.h"
+#include ".\byte.locker.h"
+#include ".\rds.h"
 
 /* Maximal length of transporting UDP packet */
 #define transport_maximal_length (508)
@@ -29,7 +29,7 @@ typedef struct sending_packet_ {
 	uint32 address;
 	uint16 port;
 	/* Length of packet */
-	uint32 length;
+	uint32 Length;
 	/* Packet buffer */
 	byte buffer[transport_maximal_length];
 } sending_packet;
@@ -64,7 +64,7 @@ typedef struct incoming_packet_ {
 	uint32 address;
 	uint16 port;
 	/* Length of packet */
-	uint32 length;
+	uint32 Length;
 	/* Packet buffer */
 	byte buffer[transport_maximal_length];
 } incoming_packet;
@@ -339,7 +339,7 @@ sending(rds_engine * rds){
 
 				uint64 elapsed = current_time - current_packet->last_send;
 				if(elapsed > send_interval_for_age(age)){
-					if(socket_send_to(rds->socket, current_packet->address, current_packet->port, current_packet->buffer, current_packet->length)){
+					if(socket_send_to(rds->socket, current_packet->address, current_packet->port, current_packet->buffer, current_packet->Length)){
 						current_packet->last_send = current_time;
 					}
 					else { error("RDS.sending() - error in socket_send_to()"); }
@@ -579,14 +579,14 @@ receiving(rds_engine * rds){
 			continue;
 		}
 
-		packet->length = transport_maximal_length;
-		if(!socket_receive_from(rds->socket, &packet->address, &packet->port, packet->buffer, &packet->length)){
+		packet->Length = transport_maximal_length;
+		if(!socket_receive_from(rds->socket, &packet->address, &packet->port, packet->buffer, &packet->Length)){
 			error("RDS.receiving() - error in socket_receive_from()");
 			continue;
 		}
 
 		/* Every packet must have "version" and "type" */
-		if(packet->length < 2) continue;
+		if(packet->Length < 2) continue;
 
 		/* "version" must be 0 */
 		if(packet->buffer[0] != rds_version_0) continue;
@@ -594,24 +594,24 @@ receiving(rds_engine * rds){
 		/* Switch by "type" */
 		switch(packet->buffer[1]){
 			case proof: {
-				if(packet->length == 6) { incoming_proof(rds, packet->address, packet->port, *(uint32 *)(packet->buffer + 2)); }
+				if(packet->Length == 6) { incoming_proof(rds, packet->address, packet->port, *(uint32 *)(packet->buffer + 2)); }
 				break;
 			}
 			case one: {
 				/* Must be at least 1 byte of payload */
-				if(packet->length >= 7){
+				if(packet->Length >= 7){
 					incoming_one(rds, packet);
 					packet = null;
 				}
 				break;
 			}
 			case segment_proof: {
-				if(packet->length == 7) { incoming_segment_proof(rds, packet->address, packet->port, *(uint32 *)(packet->buffer + 2), packet->buffer[6]); }
+				if(packet->Length == 7) { incoming_segment_proof(rds, packet->address, packet->port, *(uint32 *)(packet->buffer + 2), packet->buffer[6]); }
 				break;
 			}
 			case segment: {
 				/* Must be at least 1 byte of payload */
-				if(packet->length >= 9){
+				if(packet->Length >= 9){
 					/* "count" must be 2 and more */
 					if(packet->buffer[7] >= 2){
 						/* "index" must be less than "count" */
@@ -771,7 +771,7 @@ rds_bind(rds_handle rds, const uint32 address, const uint16 port){
 
 static
 bool
-rds_send_one(rds_engine * rds, const uint32 address, const uint16 port, const byte * datagram, const uint32 length){
+rds_send_one(rds_engine * rds, const uint32 address, const uint16 port, const byte * datagram, const uint32 Length){
 	bool result = false;
 
 	sending_packet * packet = null;
@@ -792,9 +792,9 @@ rds_send_one(rds_engine * rds, const uint32 address, const uint16 port, const by
 		uint32 id = atomic_32_increment(&rds->sending.id);
 		*(uint32 *)(packet->buffer + 2) = id;
 
-		memcpy(packet->buffer + 6, datagram, length);
+		memcpy(packet->buffer + 6, datagram, Length);
 
-		packet->length = 6 + length;
+		packet->Length = 6 + Length;
 
 		sending_task * task = sending_task_for_id(rds, id);
 
@@ -807,7 +807,7 @@ rds_send_one(rds_engine * rds, const uint32 address, const uint16 port, const by
 			packet->creation = 0;
 		}
 
-		if(socket_send_to(rds->socket, packet->address, packet->port, packet->buffer, packet->length)){
+		if(socket_send_to(rds->socket, packet->address, packet->port, packet->buffer, packet->Length)){
 			packet->last_send = packet->creation;
 		}
 		else {
@@ -827,7 +827,7 @@ rds_send_one(rds_engine * rds, const uint32 address, const uint16 port, const by
 
 static
 bool
-rds_send_segments(rds_engine * rds, const uint32 address, const uint16 port, const byte * datagram, const uint32 length){
+rds_send_segments(rds_engine * rds, const uint32 address, const uint16 port, const byte * datagram, const uint32 Length){
 	bool result = false;
 
 	/* These variables are initialized immidiately in do { } */
@@ -836,8 +836,8 @@ rds_send_segments(rds_engine * rds, const uint32 address, const uint16 port, con
 
 	do {
 		/* 2...20 with current value "rds_maximal_length" (10000) */
-		count = (uint8)(length / segment_maximal_length);
-		if(length % segment_maximal_length) count++;
+		count = (uint8)(Length / segment_maximal_length);
+		if(Length % segment_maximal_length) count++;
 
 		memset(packets, 0, sizeof(sending_packet *) * count);
 
@@ -868,11 +868,11 @@ rds_send_segments(rds_engine * rds, const uint32 address, const uint16 port, con
 
 			uint32 segment_length;
 			if(index != count - 1) segment_length = segment_maximal_length;
-			else segment_length = length - index * segment_maximal_length;
+			else segment_length = Length - index * segment_maximal_length;
 
 			memcpy(packets[index]->buffer + 8, datagram + index * segment_maximal_length, segment_length);
 
-			packets[index]->length = 8 + segment_length;
+			packets[index]->Length = 8 + segment_length;
 		}
 
 		sending_task * task = sending_task_for_id(rds, id);
@@ -887,7 +887,7 @@ rds_send_segments(rds_engine * rds, const uint32 address, const uint16 port, con
 				packets[index]->creation = 0;
 			}
 
-			if(socket_send_to(rds->socket, packets[index]->address, packets[index]->port, packets[index]->buffer, packets[index]->length)){
+			if(socket_send_to(rds->socket, packets[index]->address, packets[index]->port, packets[index]->buffer, packets[index]->Length)){
 				packets[index]->last_send = packets[index]->creation;
 			}
 			else {
@@ -911,19 +911,19 @@ rds_send_segments(rds_engine * rds, const uint32 address, const uint16 port, con
 }
 
 bool
-rds_send(rds_handle rds, const uint32 address, const uint16 port, const byte * datagram, const uint32 length){
-	if(length == 0){
+rds_send(rds_handle rds, const uint32 address, const uint16 port, const byte * datagram, const uint32 Length){
+	if(Length == 0){
 		error("rds_send() - length can not be 0");
 		return false;
 	}
 
-	if(length > rds_maximal_length){
-		error_uint64("rds_send() - length > rds_maximal_length. length = ", length);
+	if(Length > rds_maximal_length){
+		error_uint64("rds_send() - length > rds_maximal_length. Length = ", Length);
 		return false;
 	}
 
-	if(length <= one_maximal_length){
-		if(!rds_send_one((rds_engine *)rds, address, port, datagram, length)){
+	if(Length <= one_maximal_length){
+		if(!rds_send_one((rds_engine *)rds, address, port, datagram, Length)){
 			error("rds_send() - error in rds_send_one()");
 			return false;
 		}
@@ -931,7 +931,7 @@ rds_send(rds_handle rds, const uint32 address, const uint16 port, const byte * d
 		return true;
 	}
 
-	if(!rds_send_segments((rds_engine *)rds, address, port, datagram, length)){
+	if(!rds_send_segments((rds_engine *)rds, address, port, datagram, Length)){
 		error("rds_send() - error in rds_send_segments()");
 		return false;
 	}
@@ -954,6 +954,6 @@ rds_send_alive(rds_handle rds, const uint32 address, const uint16 port){
 }
 
 bool
-rds_receive(rds_handle rds, uint32 * address, uint16 * port, byte * datagram, uint32 * length){
+rds_receive(rds_handle rds, uint32 * address, uint16 * port, byte * datagram, uint32 * Length){
 	return true;
 }

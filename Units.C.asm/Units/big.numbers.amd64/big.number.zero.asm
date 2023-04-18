@@ -25,24 +25,24 @@ _TEXT SEGMENT
 
 	ENDIF
 
-		; r8 = number->length
-		mov r8, qword ptr unsigned_big_number.length_[rcx]
+		; r8 = number->Length
+		mov r8, qword ptr unsigned_big_number.Length_[rcx]
 
-		; if(number->length == 0) goto exit
+		; if(number->Length == 0) goto exit
 		test r8, r8
 		jz exit
 
-			; number->length = 0
-			mov qword ptr unsigned_big_number.length_[rcx], 0
+			; number->Length = 0
+			mov qword ptr unsigned_big_number.Length_[rcx], 0
 
-			; third_parameter = number->length (previous) * 8 (bytes)
+			; third_parameter = number->Length (previous) * 8 (bytes)
 			shl r8, 3
 			; second_parameter = 0
 			xor rdx, rdx
 			; first_parameter = number->buffer
 			mov rcx, qword ptr unsigned_big_number.buffer[rcx]
 
-			; memset(number->buffer, 0, number->length * sizeof(uint64))
+			; memset(number->buffer, 0, number->Length * sizeof(uint64))
 			call memset_wrapped
 
 	exit:

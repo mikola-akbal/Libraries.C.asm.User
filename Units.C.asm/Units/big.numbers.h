@@ -1,7 +1,7 @@
 ﻿#pragma once
 
-#include "Generic.h"
-#include "stack.h"
+#include ".\Generic.h"
+#include ".\stack.h"
 
 /*	Structure, containing unsigned big number has three members:
 
@@ -46,7 +46,7 @@
 
 
 typedef struct {
-	uint64 length;
+	uint64 Length;
 	uint64 buffer_length;
 	uint64 * buffer;
 } unsigned_big_number;

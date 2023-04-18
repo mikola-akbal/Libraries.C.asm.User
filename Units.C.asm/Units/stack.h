@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "Generic.h"
+#include ".\Generic.h"
 
 /*	Experience of using malloc() and free():
 
@@ -28,7 +28,7 @@ typedef struct {
 	/* Memory frame allocated for stack */
 	byte * frame;
 	/* Length of frame in bytes */
-	uint64 length;
+	uint64 Length;
 	/* Current offset to unused memory */
 	uint64 current;
 
@@ -38,10 +38,10 @@ typedef struct {
 	#endif
 } stack_structure;
 
-stack_structure * stack_create(const uint64 length);
+stack_structure * stack_create(const uint64 Length);
 proc stack_free(stack_structure * stack);
 
-byte * stack_allocate(stack_structure * stack, const uint64 length);
+byte * stack_allocate(stack_structure * stack, const uint64 Length);
 
 /*	On function begin you have to save current position of stack in local variable.
 	And before function exit you have to restore it - to free memory allocated during function work.

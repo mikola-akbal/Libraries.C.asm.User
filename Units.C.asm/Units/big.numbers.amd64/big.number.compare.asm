@@ -32,16 +32,16 @@ _TEXT SEGMENT
 
 	ENDIF
 
-		; r10 (first_length) = first->length
-		mov r10, qword ptr unsigned_big_number.length_[rcx]
+		; r10 (first_length) = first->Length
+		mov r10, qword ptr unsigned_big_number.Length_[rcx]
 
-		; compare: first_length, second->length
-		cmp r10, qword ptr unsigned_big_number.length_[rdx]
+		; compare: first_length, second->Length
+		cmp r10, qword ptr unsigned_big_number.Length_[rdx]
 
-		; if(first_length > second->length) goto greater
+		; if(first_length > second->Length) goto greater
 		ja greater
 
-		; if(first_length < second->length) goto less
+		; if(first_length < second->Length) goto less
 		jb less
 
 		; r10 - length == first_length == second_length

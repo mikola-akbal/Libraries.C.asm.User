@@ -28,8 +28,8 @@ _TEXT SEGMENT
 
 	ENDIF
 
-		; if(!number->length) goto downflow
-		cmp qword ptr unsigned_big_number.length_[rcx], 0
+		; if(!number->Length) goto downflow
+		cmp qword ptr unsigned_big_number.Length_[rcx], 0
 		jz downflow
 
 		; rdx(index) = 0

@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "Generic.h"
+#include ".\Generic.h"
 
 /*	RDS - Reliable Datagram Sockets. RDP - Reliable Datagram Protocol.
 
@@ -44,6 +44,6 @@ bool rds_close(rds_handle rds);
 
 bool rds_bind(rds_handle rds, const uint32 address = 0, const uint16 port = 0);
 
-bool rds_send(rds_handle rds, const uint32 address, const uint16 port, const byte * datagram, const uint32 length);
+bool rds_send(rds_handle rds, const uint32 address, const uint16 port, const byte * datagram, const uint32 Length);
 
 bool rds_send_alive(rds_handle rds, const uint32 address, const uint16 port);

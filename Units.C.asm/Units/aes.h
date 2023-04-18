@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "Generic.h"
+#include ".\Generic.h"
 
 /*	This is realization of AES-256 cipher. Key length is always 256 bits (32 bytes).
 

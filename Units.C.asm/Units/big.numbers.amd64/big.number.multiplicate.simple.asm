@@ -47,29 +47,29 @@ _TEXT SEGMENT
 		; r9 = base address of second->buffer
 		mov r9, qword ptr unsigned_big_number.buffer[r13]
 
-		; r10 = first->length
-		mov r10, qword ptr unsigned_big_number.length_[r12]
-		; rcx = second->length
-		mov rcx, qword ptr unsigned_big_number.length_[r13]
+		; r10 = first->Length
+		mov r10, qword ptr unsigned_big_number.Length_[r12]
+		; rcx = second->Length
+		mov rcx, qword ptr unsigned_big_number.Length_[r13]
 
 		; r12 - reassign for base address of result->buffer
 
 		; r12 = base address of result->buffer
 		mov r12, qword ptr unsigned_big_number.buffer[r14]
 
-		; rdx = first->length + second->length
+		; rdx = first->Length + second->Length
 		mov rdx, r10
 		add rdx, rcx
 
-		; if(first->length + second->length > result->buffer_length) goto out_of_buffer
+		; if(first->Length + second->Length > result->buffer_length) goto out_of_buffer
 		cmp rdx, qword ptr unsigned_big_number.buffer_length[r14]
 		ja out_of_buffer
 
-		; rax = first->length
+		; rax = first->Length
 		mov rax, r10
 		; rax *= 8
 		shl rax, 3
-		; base address of first += first->length * 8
+		; base address of first += first->Length * 8
 		add r8, rax
 
 		; To reduce number of instructions in second cycle, we use in result index of second.
@@ -77,17 +77,17 @@ _TEXT SEGMENT
 
 		; Second cycle is realized by "loop" instruction. rcx - positive index. r10 - negative index of first cycle.
 
-		; r10 (negative incremental index in first) = (-1) * first->length
+		; r10 (negative incremental index in first) = (-1) * first->Length
 		neg r10
-		; if(first->length == 0) goto success
+		; if(first->Length == 0) goto success
 		jz success
 
-		; if(second->length == 0) goto success
+		; if(second->Length == 0) goto success
 		test rcx, rcx
 		jz success
 
-		; result->length = first->length + second->length; (previous max, with squeeze on finish)
-		mov qword ptr unsigned_big_number.length_[r14], rdx
+		; result->Length = first->Length + second->Length; (previous max, with squeeze on finish)
+		mov qword ptr unsigned_big_number.Length_[r14], rdx
 
 		; r11 (store for initial rcx) = rcx
 		mov r11, rcx

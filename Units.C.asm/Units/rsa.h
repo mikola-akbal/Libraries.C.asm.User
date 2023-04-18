@@ -1,7 +1,7 @@
 ﻿#pragma once
 
-#include "Generic.h"
-#include "big.numbers.h"
+#include ".\Generic.h"
+#include ".\big.numbers.h"
 
 
 

@@ -1,10 +1,10 @@
-﻿#include "Generic.h"
-#include "big.numbers.h"
-#include "random.big.numbers.h"
-#include "random.h"
-#include "errors.h"
-#include "memory.h"
-#include "prime.numbers.h"
+﻿#include ".\Generic.h"
+#include ".\big.numbers.h"
+#include ".\random.big.numbers.h"
+#include ".\random.h"
+#include ".\errors.h"
+#include ".\memory.h"
+#include ".\prime.numbers.h"
 
 
 
@@ -452,7 +452,7 @@ const uint16 first_primes[] = {
 
 
 
-#define first_primes_count elemsof(first_primes)
+#define first_primes_count elemscount(first_primes)
 
 /* Memory stack that contains array of pointers and real_big_number's */
 static
@@ -532,15 +532,15 @@ prime_number_reach(unsigned_big_number * number, stack_structure * stack){
 	if(!divider) { error("prime_number_reach() - error in big_number_create_unsigned(divider, stack)"); return false; }
 	unsigned_big_number * residue = big_number_create_unsigned(stack, 1);
 	if(!residue) { error("prime_number_reach() - error in big_number_create_unsigned(residue, stack)"); return false; }
-	real_big_number * number_reciprocal = big_number_create_real(stack, number->length * 2 + 2);
+	real_big_number * number_reciprocal = big_number_create_real(stack, number->Length * 2 + 2);
 	if(!number_reciprocal) { error("prime_number_reach() - error in big_number_create_real(number_reciprocal, stack)"); return false; }
-	unsigned_big_number * number_minus_one = big_number_create_unsigned(stack, number->length);
+	unsigned_big_number * number_minus_one = big_number_create_unsigned(stack, number->Length);
 	if(!number_minus_one) { error("prime_number_reach() - error in big_number_create_unsigned(number_minus_one, stack)"); return false; }
-	unsigned_big_number * base = big_number_create_unsigned(stack, number->length);
+	unsigned_big_number * base = big_number_create_unsigned(stack, number->Length);
 	if(!base) { error("prime_number_reach() - error in big_number_create_unsigned(base, stack)"); return false; }
-	unsigned_big_number * random_number = big_number_create_unsigned(stack, number->length);
+	unsigned_big_number * random_number = big_number_create_unsigned(stack, number->Length);
 	if(!random_number) { error("prime_number_reach() - error in big_number_create_unsigned(random_number, stack)"); return false; }
-	unsigned_big_number * operand = big_number_create_unsigned(stack, number->length);
+	unsigned_big_number * operand = big_number_create_unsigned(stack, number->Length);
 	if(!operand) { error("prime_number_reach() - error in big_number_create_unsigned(operand, stack)"); return false; }
 	unsigned_big_number * square = big_number_create_unsigned(stack, operand->buffer_length * 2);
 	if(!square) { error("prime_number_reach() - error in big_number_create_unsigned(square, stack)"); return false; }

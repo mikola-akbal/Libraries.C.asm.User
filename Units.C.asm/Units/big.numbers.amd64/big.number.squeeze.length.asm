@@ -24,8 +24,8 @@ _TEXT SEGMENT
 
 	ENDIF
 
-		; rdx = number->length
-		mov rdx, qword ptr unsigned_big_number.length_[rcx]
+		; rdx = number->Length
+		mov rdx, qword ptr unsigned_big_number.Length_[rcx]
 		; r8 = base address of number->buffer
 		mov r8, qword ptr unsigned_big_number.buffer[rcx]
 
@@ -52,8 +52,8 @@ _TEXT SEGMENT
 
 	done:
 
-		; number->length = rdx
-		mov qword ptr unsigned_big_number.length_[rcx], rdx
+		; number->Length = rdx
+		mov qword ptr unsigned_big_number.Length_[rcx], rdx
 
 	exit:
 

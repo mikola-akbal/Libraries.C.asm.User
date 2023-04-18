@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "Generic.h"
+#include ".\Generic.h"
 
 /*	Structure of interface file:
 

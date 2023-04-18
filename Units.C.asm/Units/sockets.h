@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "Generic.h"
+#include ".\Generic.h"
 
 /*	winsock2.h: typedef UINT_PTR SOCKET;
 
@@ -60,11 +60,11 @@ socket_handle socket_accept(socket_handle socket);
 bool socket_disconnect(socket_handle socket);
 
 // TCP send
-bool socket_send(socket_handle socket, const byte * data, const uint32 length);
+bool socket_send(socket_handle socket, const byte * data, const uint32 Length);
 
 // TCP receive
 // length - на входе длина буфера, на выходе - количество полученных байт
-bool socket_receive(socket_handle socket, byte * buffer, uint32 * length);
+bool socket_receive(socket_handle socket, byte * buffer, uint32 * Length);
 
 // Получает локальный адрес и порт
 // Только IPv4
@@ -74,8 +74,8 @@ proc socket_get_local_address_and_port(socket_handle socket, uint32 * Адрес
 // Только IPv4
 proc socket_get_remote_address_and_port(socket_handle socket, uint32 * Адрес, uint16 * Порт);
 
-bool socket_send_to(socket_handle socket, const uint32 address, const uint16 port, const byte * datagram, const uint32 length);
-bool socket_receive_from(socket_handle socket, uint32 * address, uint16 * port, byte * datagram, uint32 * length);
+bool socket_send_to(socket_handle socket, const uint32 address, const uint16 port, const byte * datagram, const uint32 Length);
+bool socket_receive_from(socket_handle socket, uint32 * address, uint16 * port, byte * datagram, uint32 * Length);
 
 bool string_to_address(const char * string, uint32 * address);
 bool address_to_string(const uint32 address, char * string, const uint string_buffer_length);

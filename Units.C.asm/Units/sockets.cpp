@@ -1,22 +1,52 @@
 ﻿#define _CRT_SECURE_NO_WARNINGS
+
+
+
+
+namespace Framework
+{
+	#ifndef Winsock2_H
+
+		#define Winsock2_H
+
+		#include <winsock2.h>
+
+		#pragma comment(lib, "Ws2_32.lib")
+
+	#endif
+
+
+
+
+	#ifndef Ws2tcpip_H
+
+		#define Ws2tcpip_H
+
+		#include <ws2tcpip.h>
+
+	#endif
+}
+
+
+
+
 #include <string.h>
 #include <ctype.h>
 #include <stdlib.h>
 #include <errno.h>
 
-#include "Generic.h"
-#include "errors.h"
-#include "strings.h"
-#include "sockets.h"
 
-#pragma comment(lib, "Ws2_32.lib")
 
-namespace Windows {
-	#include <winsock2.h>
-	#include <ws2tcpip.h>
-}
 
-/*	The same with Windows::INVALID_SOCKET that can not be used because of type SOCKET inside macro.
+#include ".\Generic.h"
+#include ".\errors.h"
+#include ".\strings.h"
+#include ".\sockets.h"
+
+
+
+
+/*	The same with Framework::INVALID_SOCKET that can not be used because of type SOCKET inside macro.
 	You need previous cast to (sint) because type "socket_handle" is unsigned.
 */
 #define invalid_socket ((socket_handle)(sint)(-1))
@@ -29,7 +59,7 @@ namespace Windows {
 	more friendly interface.
 */
 
-/*	It seems, Windows::socket() can return 0 as socket's descriptor.
+/*	It seems, Framework::socket() can return 0 as socket's descriptor.
 	Let's swap this 0 with value "invalid_socket".
 
 	You have to use this swap function as LAYER between interface functions of this module and Windows functions.
@@ -64,15 +94,15 @@ bool
 sockets_initialize(){
 	if(initialized) return true;
 
-	Windows::WSADATA wsadata;
-	int wsa_result = Windows::WSAStartup(0x0202, &wsadata);
+	Framework::WSADATA wsadata;
+	int wsa_result = Framework::WSAStartup(0x0202, &wsadata);
 	if(wsa_result == 0){
 		initialized = true;
 		return true;
 	}
 
 	error_wsa();
-	error("sockets_initialize() - error in Windows::WSAStartup()");
+	error("sockets_initialize() - error in Framework::WSAStartup()");
 	return false;
 }
 
@@ -84,14 +114,14 @@ bool
 sockets_release(){
 	if(!initialized) return true;
 
-	int wsa_result = Windows::WSACleanup();
+	int wsa_result = Framework::WSACleanup();
 	if(wsa_result == 0){
 		initialized = false;
 		return true;
 	}
 
 	error_wsa();
-	error("sockets_release() - error in Windows::WSACleanup()");
+	error("sockets_release() - error in Framework::WSACleanup()");
 	return false;
 }
 
@@ -101,11 +131,11 @@ sockets_release(){
 
 socket_handle
 socket_create(const address_family family, const socket_type type, const socket_protocol protocol){
-	socket_handle result = Windows::socket(family, type, protocol);
+	socket_handle result = Framework::socket(family, type, protocol);
 
 	if(result == invalid_socket){
 		error_wsa();
-		error("socket_create() - error in Windows::socket()");
+		error("socket_create() - error in Framework::socket()");
 		return null;
 	}
 
@@ -123,11 +153,11 @@ socket_close(socket_handle socket){
 	/* Do it after checking socket by interface rules */
 	socket = socket_swap_handle(socket);
 
-	int result = Windows::closesocket(socket);
+	int result = Framework::closesocket(socket);
 	if(!result) return true;
 
 	error_wsa();
-	error("socket_close() - error in Windows::closesocket()");
+	error("socket_close() - error in Framework::closesocket()");
 	return false;
 }
 
@@ -139,17 +169,17 @@ bool
 socket_bind(socket_handle socket, const uint32 address, const uint16 port){
 	socket = socket_swap_handle(socket);
 
-	struct Windows::sockaddr_in structure;
+	struct Framework::sockaddr_in structure;
 	structure.sin_family = AF_INET;
 	structure.sin_addr.S_un.S_addr = address;
 	structure.sin_port = port;
 	*(uint64 *)structure.sin_zero = 0;
 
-	int result = Windows::bind(socket, (struct Windows::sockaddr *)&structure, sizeof(structure));
+	int result = Framework::bind(socket, (struct Framework::sockaddr *)&structure, sizeof(structure));
 	if(result == 0) return true;
 
 	error_wsa();
-	error("socket_bind() - error in Windows::bind()");
+	error("socket_bind() - error in Framework::bind()");
 	return false;
 }
 
@@ -161,11 +191,11 @@ bool
 socket_listen(socket_handle socket, const uint32 back_log) {
     socket = socket_swap_handle(socket);
 
-    int result = Windows::listen(socket, back_log);
+    int result = Framework::listen(socket, back_log);
     if (result == 0) return true;
 
     error_wsa();
-    error("socket_listen() - error in Windows::listen()");
+    error("socket_listen() - error in Framework::listen()");
     return false;
 }
 
@@ -177,11 +207,11 @@ socket_handle
 socket_accept(socket_handle socket) {
     socket = socket_swap_handle(socket);
 
-    Windows::SOCKET Подключившийся_Сокет = Windows::accept(socket, null, null);
+    Framework::SOCKET Подключившийся_Сокет = Framework::accept(socket, null, null);
 
     if (Подключившийся_Сокет == invalid_socket) {
         error_wsa();
-        error(L"socket_accept() - Ошибка при вызове Windows::accept()");
+        error(L"socket_accept() - Ошибка при вызове Framework::accept()");
 
         return null;
     }
@@ -196,7 +226,7 @@ bool
 socket_disconnect(socket_handle socket) {
     socket = socket_swap_handle(socket);
 
-    int Результат = Windows::shutdown(
+    int Результат = Framework::shutdown(
         socket,
         SD_BOTH
     );
@@ -209,13 +239,13 @@ socket_disconnect(socket_handle socket) {
     if (Результат == SOCKET_ERROR)
     {
         error_wsa();
-        error(L"socket_disconnect() - Ошибка при вызове Windows::shutdown()");
+        error(L"socket_disconnect() - Ошибка при вызове Framework::shutdown()");
 
         return false;
     }
 
     error_wsa();
-    error(L"socket_disconnect() - Ошибка при вызове Windows::shutdown() - unknown code");
+    error(L"socket_disconnect() - Ошибка при вызове Framework::shutdown() - unknown code");
 
     return false;
 }
@@ -225,32 +255,32 @@ socket_disconnect(socket_handle socket) {
 
 
 bool
-socket_send(socket_handle socket, const byte * data, const uint32 length) {
+socket_send(socket_handle socket, const byte * data, const uint32 Length) {
     socket = socket_swap_handle(socket);
 
     // Отправлять нечего, считаем, что отправка совершена
-    if(length == 0)
+    if(Length == 0)
     {
         return true;
     }
 
-    if(length > 0x7FFFFFFF)
+    if(Length > 0x7FFFFFFF)
     {
-        error_uint64("socket_send() - length слишком велико. length = ", length);
+        error_uint64("socket_send() - length слишком велико. Length = ", Length);
         return false;
     }
 
 
 
 
-    // Windows::send() может отправить лишь часть данных, поэтому отправляем всю порцию в цикле до конца данных
+    // Framework::send() может отправить лишь часть данных, поэтому отправляем всю порцию в цикле до конца данных
     uint32 Смещение = 0;
 
     while(true){
         // Осталось байт для отправки
-        uint32 Осталось = length - Смещение;
+        uint32 Осталось = Length - Смещение;
 
-        int Результат = Windows::send(
+        int Результат = Framework::send(
             socket,
             (char *)(data + Смещение),
             Осталось,
@@ -260,14 +290,14 @@ socket_send(socket_handle socket, const byte * data, const uint32 length) {
         if(Результат == SOCKET_ERROR)
         {
             error_wsa();
-            error("socket_send() - ошибка в Windows::send()");
+            error("socket_send() - ошибка в Framework::send()");
             return false;
         }
 
         if (Результат < 0)
         {
             error_wsa();
-            error_uint64("socket_send() - ошибка в Windows::send(): Результат < 0. Результат = ", Результат);
+            error_uint64("socket_send() - ошибка в Framework::send(): Результат < 0. Результат = ", Результат);
             return false;
         }
 
@@ -275,7 +305,7 @@ socket_send(socket_handle socket, const byte * data, const uint32 length) {
         if (Результат == 0)
         {
             error_wsa();
-            error("socket_send() - ошибка в Windows::send(): Результат == 0.");
+            error("socket_send() - ошибка в Framework::send(): Результат == 0.");
             return false;
         }
 
@@ -283,7 +313,7 @@ socket_send(socket_handle socket, const byte * data, const uint32 length) {
         if ((uint32)Результат > Осталось)
         {
             error_wsa();
-            error("socket_send() - ошибка в Windows::send(): Отправлено больше, чем просили.");
+            error("socket_send() - ошибка в Framework::send(): Отправлено больше, чем просили.");
             return false;
         }
 
@@ -292,7 +322,7 @@ socket_send(socket_handle socket, const byte * data, const uint32 length) {
 
         Смещение += Результат;
 
-        if(Смещение >= length)
+        if(Смещение >= Length)
         {
             break;
         }
@@ -305,7 +335,7 @@ socket_send(socket_handle socket, const byte * data, const uint32 length) {
 
 
 bool
-socket_receive(socket_handle socket, byte * buffer, uint32 * length) {
+socket_receive(socket_handle socket, byte * buffer, uint32 * Length) {
     socket = socket_swap_handle(socket);
 
     if (buffer == null)
@@ -314,31 +344,31 @@ socket_receive(socket_handle socket, byte * buffer, uint32 * length) {
         return false;
     }
 
-    if (length == null)
+    if (Length == null)
     {
         error("socket_receive() - length == null");
         return false;
     }
 
-    if (*length == 0)
+    if (*Length == 0)
     {
         error("socket_receive() - *length == 0");
         return false;
     }
 
-    if (*length > 0x7FFFFFFF)
+    if (*Length > 0x7FFFFFFF)
     {
-        error_uint64("socket_receive() - *length слишком велико. *length = ", *length);
+        error_uint64("socket_receive() - *length слишком велико. *Length = ", *Length);
         return false;
     }
 
 
 
 
-    int Результат = Windows::recv(
+    int Результат = Framework::recv(
         socket,
         (char *)buffer,
-        *length,
+        *Length,
         0
     );
 
@@ -351,21 +381,21 @@ socket_receive(socket_handle socket, byte * buffer, uint32 * length) {
     if (Результат == SOCKET_ERROR)
     {
         error_wsa();
-        error("socket_receive() - ошибка в Windows::recv()");
+        error("socket_receive() - ошибка в Framework::recv()");
         return false;
     }
 
     if (Результат < 0)
     {
         error_wsa();
-        error_uint64("socket_receive() - ошибка в Windows::recv(): Результат < 0. Результат = ", Результат);
+        error_uint64("socket_receive() - ошибка в Framework::recv(): Результат < 0. Результат = ", Результат);
         return false;
     }
 
 
 
 
-    *length = Результат;
+    *Length = Результат;
 
     return true;
 }
@@ -376,12 +406,12 @@ socket_receive(socket_handle socket, byte * buffer, uint32 * length) {
 proc
 socket_get_local_address_and_port(socket_handle socket, uint32 * Адрес, uint16 * Порт)
 {
-    struct Windows::sockaddr_in Sockaddr_In;
+    struct Framework::sockaddr_in Sockaddr_In;
     int Длина = sizeof(Sockaddr_In);
 
-    int Результат = Windows::getsockname(
+    int Результат = Framework::getsockname(
         socket,
-        (struct Windows::sockaddr *)&Sockaddr_In,
+        (struct Framework::sockaddr *)&Sockaddr_In,
         &Длина
     );
 
@@ -417,12 +447,12 @@ socket_get_local_address_and_port(socket_handle socket, uint32 * Адрес, uin
 proc
 socket_get_remote_address_and_port(socket_handle socket, uint32 * Адрес, uint16 * Порт)
 {
-    struct Windows::sockaddr_in Sockaddr_In;
+    struct Framework::sockaddr_in Sockaddr_In;
     int Длина = sizeof(Sockaddr_In);
 
-    int Результат = Windows::getpeername(
+    int Результат = Framework::getpeername(
         socket,
-        (struct Windows::sockaddr *)&Sockaddr_In,
+        (struct Framework::sockaddr *)&Sockaddr_In,
         &Длина
     );
 
@@ -456,26 +486,26 @@ socket_get_remote_address_and_port(socket_handle socket, uint32 * Адрес, ui
 
 
 bool
-socket_send_to(socket_handle socket, const uint32 address, const uint16 port, const byte * datagram, const uint32 length){
+socket_send_to(socket_handle socket, const uint32 address, const uint16 port, const byte * datagram, const uint32 Length){
 	socket = socket_swap_handle(socket);
 
-	struct Windows::sockaddr_in to;
+	struct Framework::sockaddr_in to;
 	to.sin_family = AF_INET;
 	to.sin_addr.S_un.S_addr = address;
 	to.sin_port = port;
 	*(uint64 *)to.sin_zero = 0;
 
-	int result = Windows::sendto(socket, (const char *)datagram, length, 0, (struct Windows::sockaddr *)&to, sizeof(to));
-	if(result == length) return true;
+	int result = Framework::sendto(socket, (const char *)datagram, Length, 0, (struct Framework::sockaddr *)&to, sizeof(to));
+	if(result == Length) return true;
 
 	if(result == SOCKET_ERROR){
 		error_wsa();
-		error("socket_send_to() - error in Windows::sendto()");
+		error("socket_send_to() - error in Framework::sendto()");
 		return false;
 	}
 
-	error_uint64("socket_send_to() - Windows::sendto() - bytes sent and requested are different. sent = ", result);
-	error_uint64("socket_send_to() - requested = ", length);
+	error_uint64("socket_send_to() - Framework::sendto() - bytes sent and requested are different. sent = ", result);
+	error_uint64("socket_send_to() - requested = ", Length);
 	return false;
 }
 
@@ -484,16 +514,16 @@ socket_send_to(socket_handle socket, const uint32 address, const uint16 port, co
 
 
 bool
-socket_receive_from(socket_handle socket, uint32 * address, uint16 * port, byte * datagram, uint32 * length){
+socket_receive_from(socket_handle socket, uint32 * address, uint16 * port, byte * datagram, uint32 * Length){
 	socket = socket_swap_handle(socket);
 
-	struct Windows::sockaddr_in from;
+	struct Framework::sockaddr_in from;
 	int from_length = sizeof(from);
 
-	int result = Windows::recvfrom(socket, (char *)datagram, *length, 0, (struct Windows::sockaddr *)&from, &from_length);
+	int result = Framework::recvfrom(socket, (char *)datagram, *Length, 0, (struct Framework::sockaddr *)&from, &from_length);
 
 	if(result == SOCKET_ERROR){
-		int last_error = Windows::WSAGetLastError();
+		int last_error = Framework::WSAGetLastError();
 
 		/* Usual errors - don't report */
 
@@ -509,7 +539,7 @@ socket_receive_from(socket_handle socket, uint32 * address, uint16 * port, byte 
 		//if(last_error == WSAECONNRESET) return false;
 
 		error_wsa();
-		error("socket_receive_from() - error in Windows::recvfrom()");
+		error("socket_receive_from() - error in Framework::recvfrom()");
 		return false;
 	}
 
@@ -525,7 +555,7 @@ socket_receive_from(socket_handle socket, uint32 * address, uint16 * port, byte 
 		return false;
 	}
 
-	*length = result;
+	*Length = result;
 	*address = from.sin_addr.S_un.S_addr;
 	*port = from.sin_port;
 	return true;
@@ -542,22 +572,22 @@ string_to_address(const char * string, uint32 * address){
 
 	for(uint index = 0; index < 4; index++){
 		const char * dot_end;
-		if(index == 3) dot_end = strchr(string, 0);
-		else dot_end = strchr(string, '.');
+		if(index == 3) dot_end = Framework::strchr(string, 0);
+		else dot_end = Framework::strchr(string, '.');
 
 		if(!dot_end) return false;
 
-		uint length = dot_end - string;
-		if(length == 0 || length > 3) return false;
+		uint Length = dot_end - string;
+		if(Length == 0 || Length > 3) return false;
 
-		for(uint i = 0; i < length; i++){
+		for(uint i = 0; i < Length; i++){
 			char character = string[i];
-			if(!isdigit(character)) return false;
+			if(!Framework::isdigit(character)) return false;
 			buffer[i] = character;
 		}
-		buffer[length] = 0;
+		buffer[Length] = 0;
 
-		int number = atoi(buffer);
+		int number = Framework::atoi(buffer);
 		if(number > 255) return false;
 
 		*((uint8 *)address + index) = (uint8)number;
@@ -583,7 +613,7 @@ address_to_string(const uint32 address, char * string, const uint string_buffer_
 
 	for(uint index = 0; index < 4; index++){
 		uint8 current = *((uint8 *)&address + index);
-		_itoa(current, buffer, 10);
+		Framework::_itoa(current, buffer, 10);
 		buffer[buffer_length - 1] = 0;
 
 		if(!char_append(string, string_buffer_length, buffer)){
@@ -608,12 +638,12 @@ address_to_string(const uint32 address, char * string, const uint string_buffer_
 
 bool
 string_to_port(const char * string, uint16 * port){
-	uint string_length = strlen(string);
+	uint string_length = Framework::strlen(string);
 
 	if(string_length == 0 || string_length > 5) return false;
-	for(uint i = 0; i < string_length; i++) if(!isdigit(string[i])) return false;
+	for(uint i = 0; i < string_length; i++) if(!Framework::isdigit(string[i])) return false;
 
-	int number = atoi(string);
+	int number = Framework::atoi(string);
 	if(number > 65535) return false;
 
 	*port = swap16((uint16)number);
@@ -631,7 +661,7 @@ port_to_string(const uint16 port, char * string, const uint string_buffer_length
 		return false;
 	}
 
-	_itoa(swap16(port), string, 10);
+	Framework::_itoa(swap16(port), string, 10);
 	string[string_buffer_length - 1] = 0;
 
 	return true;
@@ -648,22 +678,22 @@ string_to_address(const wchar_t * string, uint32 * address){
 
 	for(uint index = 0; index < 4; index++){
 		const wchar_t * dot_end;
-		if(index == 3) dot_end = wcschr(string, 0);
-		else dot_end = wcschr(string, L'.');
+		if(index == 3) dot_end = Framework::wcschr(string, 0);
+		else dot_end = Framework::wcschr(string, L'.');
 
 		if(!dot_end) return false;
 
-		uint length = dot_end - string;
-		if(length == 0 || length > 3) return false;
+		uint Length = dot_end - string;
+		if(Length == 0 || Length > 3) return false;
 
-		for(uint i = 0; i < length; i++){
+		for(uint i = 0; i < Length; i++){
 			wchar_t character = string[i];
-			if(!iswdigit(character)) return false;
+			if(!Framework::iswdigit(character)) return false;
 			buffer[i] = character;
 		}
-		buffer[length] = 0;
+		buffer[Length] = 0;
 
-		int number = _wtoi(buffer);
+		int number = Framework::_wtoi(buffer);
 		if(number > 255) return false;
 
 		*((uint8 *)address + index) = (uint8)number;
@@ -689,7 +719,7 @@ address_to_string(const uint32 address, wchar_t * string, const uint string_buff
 
 	for(uint index = 0; index < 4; index++){
 		uint8 current = *((uint8 *)&address + index);
-		_itow(current, buffer, 10);
+		Framework::_itow(current, buffer, 10);
 		buffer[buffer_length - 1] = 0;
 
 		if(!wchar_t_append(string, string_buffer_length, buffer)){
@@ -714,12 +744,12 @@ address_to_string(const uint32 address, wchar_t * string, const uint string_buff
 
 bool
 string_to_port(const wchar_t * string, uint16 * port){
-	uint string_length = wcslen(string);
+	uint string_length = Framework::wcslen(string);
 
 	if(string_length == 0 || string_length > 5) return false;
-	for(uint i = 0; i < string_length; i++) if(!iswdigit(string[i])) return false;
+	for(uint i = 0; i < string_length; i++) if(!Framework::iswdigit(string[i])) return false;
 
-	int number = _wtoi(string);
+	int number = Framework::_wtoi(string);
 	if(number > 65535) return false;
 
 	*port = swap16((uint16)number);
@@ -737,7 +767,7 @@ port_to_string(const uint16 port, wchar_t * string, const uint string_buffer_len
 		return false;
 	}
 
-	_itow(swap16(port), string, 10);
+	Framework::_itow(swap16(port), string, 10);
 	string[string_buffer_length - 1] = 0;
 
 	return true;

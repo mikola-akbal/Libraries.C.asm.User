@@ -30,10 +30,10 @@ _TEXT SEGMENT
 
 	ENDIF
 
-		; rax = subtract->length
-		mov rax, qword ptr unsigned_big_number.length_[rdx]
-		; if(subtract->length > number->length) goto downflow
-		cmp rax, qword ptr unsigned_big_number.length_[rcx]
+		; rax = subtract->Length
+		mov rax, qword ptr unsigned_big_number.Length_[rdx]
+		; if(subtract->Length > number->Length) goto downflow
+		cmp rax, qword ptr unsigned_big_number.Length_[rcx]
 		ja downflow
 
 		; r8 = base address of number->buffer
@@ -41,19 +41,19 @@ _TEXT SEGMENT
 		; r9 = base address of subtract->buffer
 		mov r9, qword ptr unsigned_big_number.buffer[rdx]
 
-		; r10 (negative incremental index) = (-1) * subtract->length
+		; r10 (negative incremental index) = (-1) * subtract->Length
 		mov r10, rax
 		neg r10
 
-		; rax = subtract->length * 8
+		; rax = subtract->Length * 8
 		shl rax, 3
-		; base adresses += subtract->length * 8
+		; base adresses += subtract->Length * 8
 		add r8, rax
 		add r9, rax
 
 		; Initial setting: CF = 0; ZF - according to value
 		test r10, r10
-		; if(index (subtract->length) == 0) goto success
+		; if(index (subtract->Length) == 0) goto success
 		jz success
 
 		;***************** main cycle *******************
@@ -72,8 +72,8 @@ _TEXT SEGMENT
 		; if(carry_flag == 0) goto length_of_changes
 		jnc length_of_changes
 
-			; r10 (incremental index) = subtract->length
-			mov r10, qword ptr unsigned_big_number.length_[rdx]
+			; r10 (incremental index) = subtract->Length
+			mov r10, qword ptr unsigned_big_number.Length_[rdx]
 			; r8 = base address of number->buffer
 			mov r8, qword ptr unsigned_big_number.buffer[rcx]
 
@@ -81,8 +81,8 @@ _TEXT SEGMENT
 
 	carry_cycle:
 
-				; if(index >= number->length) goto out_of_buffer
-				cmp r10, qword ptr unsigned_big_number.length_[rcx]
+				; if(index >= number->Length) goto out_of_buffer
+				cmp r10, qword ptr unsigned_big_number.Length_[rcx]
 				jae downflow
 
 				; if(--number->buffer[index] != ~0) goto length_of_changes
@@ -103,8 +103,8 @@ _TEXT SEGMENT
 		test r10, r10
 		jnz after_carry
 
-			; else r10 = subtract->length
-			mov r10, qword ptr unsigned_big_number.length_[rdx]
+			; else r10 = subtract->Length
+			mov r10, qword ptr unsigned_big_number.Length_[rdx]
 			jmp length_update
 
 	after_carry:
@@ -114,8 +114,8 @@ _TEXT SEGMENT
 
 	length_update:
 
-		; if(length < number->length) goto success
-		cmp r10, qword ptr unsigned_big_number.length_[rcx]
+		; if(length < number->Length) goto success
+		cmp r10, qword ptr unsigned_big_number.Length_[rcx]
 		jb success
 
 			; else big_number_squeeze_length(number)

@@ -1,7 +1,7 @@
-﻿#include "Generic.h"
+﻿#include ".\Generic.h"
 
-#include "cpuid.h"
-#include "time.stamp.counter.h"
+#include ".\cpuid.h"
+#include ".\time.stamp.counter.h"
 
 
 

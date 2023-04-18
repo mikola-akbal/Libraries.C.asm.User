@@ -52,13 +52,13 @@ _TEXT SEGMENT
 
 	done:
 
-		; if(index < number->length) goto success
-		cmp rdx, qword ptr unsigned_big_number.length_[rcx]
+		; if(index < number->Length) goto success
+		cmp rdx, qword ptr unsigned_big_number.Length_[rcx]
 		jb success
 
-			; else { number->length = index + 1; }
+			; else { number->Length = index + 1; }
 			inc rdx
-			mov qword ptr unsigned_big_number.length_[rcx], rdx
+			mov qword ptr unsigned_big_number.Length_[rcx], rdx
 
 	success:
 

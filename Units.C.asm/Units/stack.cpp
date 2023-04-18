@@ -1,12 +1,12 @@
 ﻿#include <string.h>
 
-#include "errors.h"
-#include "memory.h"
-#include "stack.h"
+#include ".\errors.h"
+#include ".\memory.h"
+#include ".\stack.h"
 
 stack_structure *
-stack_create(const uint64 length){
-	uint64 common_length = sizeof(stack_structure) + length;
+stack_create(const uint64 Length){
+	uint64 common_length = sizeof(stack_structure) + Length;
 
 	byte * common = memory_allocate((uint)common_length);
 	if(!common){
@@ -16,7 +16,7 @@ stack_create(const uint64 length){
 
 	stack_structure * result = (stack_structure *)common;
 	result->frame = common + sizeof(stack_structure);
-	result->length = length;
+	result->Length = Length;
 	result->current = 0;
 
 	#if defined(STACK_PROFILING)
@@ -46,17 +46,17 @@ stack_free(stack_structure * stack)
 
 
 byte *
-stack_allocate(stack_structure * stack, const uint64 length){
-	if(stack->current + length > stack->length){
+stack_allocate(stack_structure * stack, const uint64 Length){
+	if(stack->current + Length > stack->Length){
 		error("stack_allocate() - stack->current + length > stack->length");
 		error_uint64("stack_allocate() - stack->current = ", stack->current);
-		error_uint64("stack_allocate() -         length = ", length);
-		error_uint64("stack_allocate() -  stack->length = ", stack->length);
+		error_uint64("stack_allocate() -         length = ", Length);
+		error_uint64("stack_allocate() -  stack->length = ", stack->Length);
 		return null;
 	}
 
 	byte * result = stack->frame + stack->current;
-	stack->current += length;
+	stack->current += Length;
 
 	#if defined(STACK_PROFILING)
 	if(stack->current > stack->maximum) stack->maximum = stack->current;

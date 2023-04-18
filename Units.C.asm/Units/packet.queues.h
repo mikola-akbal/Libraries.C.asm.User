@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "Generic.h"
+#include ".\Generic.h"
 
 const int maximal_packet_length = 508;
 
@@ -12,7 +12,7 @@ typedef struct packet_ {
 	uint16 port;
 
 	byte buffer[maximal_packet_length];
-	uint32 length;
+	uint32 Length;
 } packet;
 
 typedef struct {

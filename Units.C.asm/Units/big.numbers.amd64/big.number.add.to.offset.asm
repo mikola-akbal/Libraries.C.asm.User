@@ -31,12 +31,12 @@ _TEXT SEGMENT
 
 	ENDIF
 
-		; r10 = add->length;
-		mov r10, qword ptr unsigned_big_number.length_[r8]
-		; rax = add->length + offset;
+		; r10 = add->Length;
+		mov r10, qword ptr unsigned_big_number.Length_[r8]
+		; rax = add->Length + offset;
 		mov rax, r10
 		add rax, rdx
-		; if(offset + add->length > number->buffer_length) goto out_of_buffer
+		; if(offset + add->Length > number->buffer_length) goto out_of_buffer
 		cmp rax, qword ptr unsigned_big_number.buffer_length[rcx]
 		ja out_of_buffer
 
@@ -51,18 +51,18 @@ _TEXT SEGMENT
 		; base address of number += offset * 8
 		add r9, rax
 
-		; rax = add->length
+		; rax = add->Length
 		mov rax, r10
-		; rax = add->length * 8
+		; rax = add->Length * 8
 		shl rax, 3
-		; base addresses += add->length * 8
+		; base addresses += add->Length * 8
 		add r9, rax
 		add r11, rax
 
-		; r10 (negative incremental index) = (-1) * add->length
+		; r10 (negative incremental index) = (-1) * add->Length
 		neg r10
 
-		; if(add->length == 0) goto success
+		; if(add->Length == 0) goto success
 		jz success
 
 		; Initial setting for adc: CF = 0;
@@ -72,7 +72,7 @@ _TEXT SEGMENT
 
 	main_cycle:
 
-			; number->buffer[length + negative index] += add->buffer[length + negative index] + carry_flag;
+			; number->buffer[Length + negative index] += add->buffer[Length + negative index] + carry_flag;
 			mov rax, qword ptr [r11 + r10 * 8]
 			adc qword ptr [r9 + r10 * 8], rax
 			; index++
@@ -85,8 +85,8 @@ _TEXT SEGMENT
 		; if(carry_flag == 0) goto length_of_changes
 		jnc length_of_changes
 
-			; r10 (incremental_index) = add->length
-			mov r10, qword ptr unsigned_big_number.length_[r8]
+			; r10 (incremental_index) = add->Length
+			mov r10, qword ptr unsigned_big_number.Length_[r8]
 			; incremental_index += offset
 			add r10, rdx
 			; r9 = base address of number->buffer
@@ -122,8 +122,8 @@ _TEXT SEGMENT
 
 			; else - it was main_cycle only
 
-			; length_of_changes = add->length
-			mov r11, qword ptr unsigned_big_number.length_[r8]
+			; length_of_changes = add->Length
+			mov r11, qword ptr unsigned_big_number.Length_[r8]
 			; length_of_changes += offset
 			add r11, rdx
 			jmp length_update
@@ -137,12 +137,12 @@ _TEXT SEGMENT
 
 	length_update:
 
-		; if(length <= number->length) goto success
-		cmp r11, qword ptr unsigned_big_number.length_[rcx]
+		; if(length <= number->Length) goto success
+		cmp r11, qword ptr unsigned_big_number.Length_[rcx]
 		jbe success
 
-			; else { number->length = length; }
-			mov qword ptr unsigned_big_number.length_[rcx], r11
+			; else { number->Length = length; }
+			mov qword ptr unsigned_big_number.Length_[rcx], r11
 
 	success:
 

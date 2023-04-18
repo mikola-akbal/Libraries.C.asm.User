@@ -1,7 +1,7 @@
 ﻿#pragma once
 
-#include "big.numbers.h"
-#include "stack.h"
+#include ".\big.numbers.h"
+#include ".\stack.h"
 
 bool prime_numbers_initialize(const uint64 reciprocal_length);
 proc prime_numbers_release();

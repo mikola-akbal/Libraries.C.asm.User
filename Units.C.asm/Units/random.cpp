@@ -1,18 +1,25 @@
-﻿#include "Generic.h"
-#include "errors.h"
-#include "time.stamp.counter.h"
-#include "random.h"
-#include "cpuid.h"
-
-
-
-
-namespace Windows
+﻿namespace Framework
 {
-	/* rand_s depends on the RtlGenRandom API, which is only available in Windows XP and later. */
-	#define _CRT_RAND_S
-	#include <stdlib.h>
+	#ifndef Stdlib_H
+
+		#define Stdlib_H
+
+		/* rand_s depends on the RtlGenRandom API, which is only available in Windows XP and later. */
+		#define _CRT_RAND_S
+
+		#include <stdlib.h>
+
+	#endif
 }
+
+
+
+
+#include ".\Generic.h"
+#include ".\errors.h"
+#include ".\time.stamp.counter.h"
+#include ".\random.h"
+#include ".\cpuid.h"
 
 
 
@@ -20,7 +27,7 @@ namespace Windows
 proc
 random_initialize()
 {
-	Windows::srand((unsigned int)time_stamp_counter());
+	Framework::srand((unsigned int)time_stamp_counter());
 }
 
 
@@ -34,26 +41,26 @@ random_residue()
 
 	uint32 half;
 
-	if(Windows::rand_s(&half))
+	if(Framework::rand_s(&half))
 	{
 		error_errno();
 
-		error("random_residue() - error in Windows::rand_s()");
+		error("random_residue() - error in Framework::rand_s()");
 
-		*((uint16 *)&half + 0) = (uint16)Windows::rand();
-		*((uint16 *)&half + 1) = (uint16)Windows::rand();
+		*((uint16 *)&half + 0) = (uint16)Framework::rand();
+		*((uint16 *)&half + 1) = (uint16)Framework::rand();
 	}
 
 	result = (uint64)half << 32;
 
-	if(Windows::rand_s(&half))
+	if(Framework::rand_s(&half))
 	{
 		error_errno();
 
-		error("random_residue() - error in Windows::rand_s()");
+		error("random_residue() - error in Framework::rand_s()");
 
-		*((uint16 *)&half + 0) = (uint16)Windows::rand();
-		*((uint16 *)&half + 1) = (uint16)Windows::rand();
+		*((uint16 *)&half + 0) = (uint16)Framework::rand();
+		*((uint16 *)&half + 1) = (uint16)Framework::rand();
 	}
 
 	result |= (uint64)half;

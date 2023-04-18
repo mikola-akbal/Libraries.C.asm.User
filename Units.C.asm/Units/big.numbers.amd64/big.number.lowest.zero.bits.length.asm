@@ -24,10 +24,10 @@ _TEXT SEGMENT
 
 	ENDIF
 
-		; rax = number->length
-		mov rax, qword ptr unsigned_big_number.length_[rcx]
+		; rax = number->Length
+		mov rax, qword ptr unsigned_big_number.Length_[rcx]
 
-		; if(number->length == 0) goto exit with result in (rax == 0) already;
+		; if(number->Length == 0) goto exit with result in (rax == 0) already;
 		test rax, rax
 		jz exit
 

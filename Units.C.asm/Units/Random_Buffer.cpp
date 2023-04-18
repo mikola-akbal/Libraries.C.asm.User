@@ -1,18 +1,25 @@
-﻿#include "Generic.h"
-
-#include "memory.h"
-#include "errors.h"
-#include "time.h"
-
-
-
-
-namespace Windows
+﻿namespace Framework
 {
-	/* rand_s depends on the RtlGenRandom API, which is only available in Windows XP and later. */
-	#define _CRT_RAND_S
-	#include <stdlib.h>
+	#ifndef Stdlib_H
+
+		#define Stdlib_H
+
+		/* rand_s depends on the RtlGenRandom API, which is only available in Windows XP and later. */
+		#define _CRT_RAND_S
+
+		#include <stdlib.h>
+
+	#endif
 }
+
+
+
+
+#include ".\Generic.h"
+
+#include ".\memory.h"
+#include ".\errors.h"
+#include ".\time.h"
 
 
 
@@ -40,7 +47,7 @@ Seed_Rand()
 
 
 
-	Windows::srand(Seed_Value);
+	Framework::srand(Seed_Value);
 }
 
 
@@ -57,15 +64,15 @@ Rand_S()
 
 
 
-	if (Windows::rand_s(&Half))
+	if (Framework::rand_s(&Half))
 	{
 		error_errno();
 
-		error("Rand_S() - error in Windows::rand_s()");
+		error("Rand_S() - error in Framework::rand_s()");
 
-		*((uint16 *)&Half + 0) = (uint16)Windows::rand();
+		*((uint16 *)&Half + 0) = (uint16)Framework::rand();
 
-		*((uint16 *)&Half + 1) = (uint16)Windows::rand();
+		*((uint16 *)&Half + 1) = (uint16)Framework::rand();
 	}
 
 	Result = (uint64)Half << 32;
@@ -73,15 +80,15 @@ Rand_S()
 
 
 
-	if (Windows::rand_s(&Half))
+	if (Framework::rand_s(&Half))
 	{
 		error_errno();
 
-		error("Rand_S() - error in Windows::rand_s()");
+		error("Rand_S() - error in Framework::rand_s()");
 
-		*((uint16 *)&Half + 0) = (uint16)Windows::rand();
+		*((uint16 *)&Half + 0) = (uint16)Framework::rand();
 
-		*((uint16 *)&Half + 1) = (uint16)Windows::rand();
+		*((uint16 *)&Half + 1) = (uint16)Framework::rand();
 	}
 
 	Result |= (uint64)Half;
