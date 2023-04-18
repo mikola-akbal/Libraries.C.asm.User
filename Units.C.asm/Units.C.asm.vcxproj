@@ -41,8 +41,10 @@
     <ClCompile Include="Units\prime.numbers.cpp" />
     <ClCompile Include="Units\random.big.numbers.cpp" />
     <ClCompile Include="Units\random.cpp" />
+    <ClCompile Include="Units\Время.cpp" />
     <ClCompile Include="Units\Единственный_Экземпляр_Процесса.cpp" />
     <ClCompile Include="Units\Память.cpp" />
+    <ClCompile Include="Units\Поток.cpp" />
     <ClCompile Include="Units\Случайный_Буфер.cpp" />
     <ClCompile Include="Units\rds.cpp" />
     <ClCompile Include="Units\registry.cpp" />
@@ -92,8 +94,10 @@
     <ClInclude Include="Units\prime.numbers.h" />
     <ClInclude Include="Units\random.big.numbers.h" />
     <ClInclude Include="Units\random.h" />
+    <ClInclude Include="Units\Время.h" />
     <ClInclude Include="Units\Единственный_Экземпляр_Процесса.h" />
     <ClInclude Include="Units\Память.h" />
+    <ClInclude Include="Units\Поток.h" />
     <ClInclude Include="Units\Случайный_Буфер.h" />
     <ClInclude Include="Units\rds.h" />
     <ClInclude Include="Units\registry.h" />
