@@ -58,6 +58,7 @@
     <ClCompile Include="Units\time.stamp.counter.cpp" />
     <ClCompile Include="Units\unique.instance.cpp" />
     <ClCompile Include="Units\window.functions.cpp" />
+    <ClCompile Include="Units\Исключение.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Units\aes.h" />
@@ -103,6 +104,7 @@
     <ClInclude Include="Units\time.stamp.counter.h" />
     <ClInclude Include="Units\unique.instance.h" />
     <ClInclude Include="Units\window.functions.h" />
+    <ClInclude Include="Units\Исключение.h" />
   </ItemGroup>
   <ItemGroup>
     <MASM Include="Units\byte.locker.amd64\byte.lock.asm">
