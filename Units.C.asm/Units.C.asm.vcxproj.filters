@@ -37,6 +37,9 @@
     <Filter Include="Units\Sueuf.amd64">
       <UniqueIdentifier>{c11653ac-3583-47ba-9bda-f919fceeec47}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Units\Строка.amd64">
+      <UniqueIdentifier>{edb0b28e-0653-425d-a42b-18a001effd9e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Units\aes.cpp">
@@ -502,9 +505,6 @@
     <MASM Include="Units\strings.amd64\memcpy.wrapped.asm">
       <Filter>Units\strings.amd64</Filter>
     </MASM>
-    <MASM Include="Units\strings.amd64\memory.search.asm">
-      <Filter>Units\strings.amd64</Filter>
-    </MASM>
     <MASM Include="Units\strings.amd64\memset.wrapped.asm">
       <Filter>Units\strings.amd64</Filter>
     </MASM>
@@ -519,6 +519,9 @@
     </MASM>
     <MASM Include="Units\Sueuf.amd64\Sueuf_Length_In_Symbols.asm">
       <Filter>Units\Sueuf.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\Строка.amd64\memory_search.asm">
+      <Filter>Units\Строка.amd64</Filter>
     </MASM>
   </ItemGroup>
   <ItemGroup>
