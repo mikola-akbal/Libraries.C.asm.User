@@ -284,6 +284,9 @@
     <ClInclude Include="Units\Interlocked.h">
       <Filter>Units</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Generic.h">
+      <Filter>Units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <MASM Include="Units\aes.amd64\aes.decrypt.random.delta.asm">
