@@ -159,6 +159,24 @@
     <ClCompile Include="Units\Sha256.cpp">
       <Filter>Units</Filter>
     </ClCompile>
+    <ClCompile Include="Units\Единственный_Экземпляр_Процесса.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Строка.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Файл_Модуля.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Файл_Процесса.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Память.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Файл.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Units\aes.h">
@@ -291,6 +309,24 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Sha256.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Единственный_Экземпляр_Процесса.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Строка.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Файл_Модуля.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Файл_Процесса.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Память.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Файл.h">
       <Filter>Units</Filter>
     </ClInclude>
   </ItemGroup>

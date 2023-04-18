@@ -41,6 +41,8 @@
     <ClCompile Include="Units\prime.numbers.cpp" />
     <ClCompile Include="Units\random.big.numbers.cpp" />
     <ClCompile Include="Units\random.cpp" />
+    <ClCompile Include="Units\Единственный_Экземпляр_Процесса.cpp" />
+    <ClCompile Include="Units\Память.cpp" />
     <ClCompile Include="Units\Случайный_Буфер.cpp" />
     <ClCompile Include="Units\rds.cpp" />
     <ClCompile Include="Units\registry.cpp" />
@@ -59,6 +61,10 @@
     <ClCompile Include="Units\unique.instance.cpp" />
     <ClCompile Include="Units\window.functions.cpp" />
     <ClCompile Include="Units\Исключение.cpp" />
+    <ClCompile Include="Units\Строка.cpp" />
+    <ClCompile Include="Units\Файл.cpp" />
+    <ClCompile Include="Units\Файл_Модуля.cpp" />
+    <ClCompile Include="Units\Файл_Процесса.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Units\aes.h" />
@@ -86,6 +92,8 @@
     <ClInclude Include="Units\prime.numbers.h" />
     <ClInclude Include="Units\random.big.numbers.h" />
     <ClInclude Include="Units\random.h" />
+    <ClInclude Include="Units\Единственный_Экземпляр_Процесса.h" />
+    <ClInclude Include="Units\Память.h" />
     <ClInclude Include="Units\Случайный_Буфер.h" />
     <ClInclude Include="Units\rds.h" />
     <ClInclude Include="Units\registry.h" />
@@ -105,6 +113,10 @@
     <ClInclude Include="Units\unique.instance.h" />
     <ClInclude Include="Units\window.functions.h" />
     <ClInclude Include="Units\Исключение.h" />
+    <ClInclude Include="Units\Строка.h" />
+    <ClInclude Include="Units\Файл.h" />
+    <ClInclude Include="Units\Файл_Модуля.h" />
+    <ClInclude Include="Units\Файл_Процесса.h" />
   </ItemGroup>
   <ItemGroup>
     <MASM Include="Units\byte.locker.amd64\byte.lock.asm">
