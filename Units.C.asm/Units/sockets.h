@@ -69,7 +69,7 @@ bool socket_disconnect(socket_handle socket);
 bool socket_send(socket_handle socket, const byte * data, const uint32 Length);
 
 // TCP receive
-// length - на входе длина буфера, на выходе - количество полученных байт
+// Length - на входе длина буфера, на выходе - количество полученных байт
 bool socket_receive(socket_handle socket, byte * buffer, uint32 * Length);
 
 // Получает локальный адрес и порт

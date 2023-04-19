@@ -38,9 +38,9 @@ proc rsa_keys_free(rsa_keys_set * keys);
 rsa_keys_set * rsa_keys_read(const wchar_t * folder);
 bool rsa_keys_write(const rsa_keys_set * keys, const wchar_t * folder);
 
-/*	length - guarantee length of modulus in bits (can be one bit longer)
-	random - buffer with truly random input (primes are direct copy of it)
-	random_length - has to be enough to copy two independent primes from it (half and half)
+/*	length_in_bits - guarantee length of modulus in bits (can be one bit longer)
+	truly - buffer with truly random input (primes are direct copy of it)
+	truly_length_in_bytes - has to be enough to copy two independent primes from it (half and half)
 */
 rsa_keys_set * rsa_generate_keys(const uint32 length_in_bits, const byte * truly, const uint truly_length_in_bytes);
 

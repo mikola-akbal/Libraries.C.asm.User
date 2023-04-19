@@ -48,10 +48,10 @@ stack_free(stack_structure * stack)
 byte *
 stack_allocate(stack_structure * stack, const uint64 Length){
 	if(stack->current + Length > stack->Length){
-		error("stack_allocate() - stack->current + length > stack->length");
+		error("stack_allocate() - stack->current + Length > stack->Length");
 		error_uint64("stack_allocate() - stack->current = ", stack->current);
-		error_uint64("stack_allocate() -         length = ", Length);
-		error_uint64("stack_allocate() -  stack->length = ", stack->Length);
+		error_uint64("stack_allocate() -         Length = ", Length);
+		error_uint64("stack_allocate() -  stack->Length = ", stack->Length);
 		return null;
 	}
 

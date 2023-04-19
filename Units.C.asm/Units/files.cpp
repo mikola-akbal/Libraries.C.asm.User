@@ -613,7 +613,7 @@ file_write(file_handle file, const byte * buffer, const uint32 Length, bool exec
 	{
 		if (executing_of_error == false)
 		{
-			error("file_write() - number_of_bytes_written != length");
+			error("file_write() - number_of_bytes_written != Length");
 		}
 
 		return false;

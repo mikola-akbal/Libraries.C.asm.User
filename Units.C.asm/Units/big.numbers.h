@@ -11,7 +11,7 @@
 
 /*	Structure, containing unsigned big number has three members:
 
-	length - contains current count of significant uint64's segments in buffer (higher must be zeros);
+	Length - contains current count of significant uint64's segments in buffer (higher must be zeros);
 	buffer_length - maximum count of uint64's thar buffer can contain - specified on creation, can not be zero;
 	buffer - array of uint64's.
 
@@ -19,9 +19,9 @@
 	The least significant uint64 is in a first element of array, the most - in the last.
 
 	Any unused elements of array have to be always zero.
-	Last uint64 in sequence (buffer[length - 1]) has to be always non-zero.
+	Last uint64 in sequence (buffer[Length - 1]) has to be always non-zero.
 
-	On creation only highest segment of buffer is initialized to non-null value, and length is set to buffer_length -
+	On creation only highest segment of buffer is initialized to non-null value, and Length is set to buffer_length -
 	without memset(0) - for fast creation. So, big_number is created uninitialized.
 
 	Definition of structure "unsigned_big_number" is doubled in assembler header (*.inc) file, and assembler routines

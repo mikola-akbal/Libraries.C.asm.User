@@ -4,7 +4,7 @@ _DATA ENDS
 _TEXT SEGMENT
 
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
-; extern "C" proc sha2m_hash_sse2_sha(const byte * message, const uint length, byte * hash);
+; extern "C" proc sha2m_hash_sse2_sha(const byte * message, const uint Length, byte * hash);
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
 	PUBLIC sha2m_hash_sse2_sha
 	sha2m_hash_sse2_sha PROC
@@ -36,7 +36,7 @@ _TEXT SEGMENT
 		xmm_container_offset        EQU saved_xmms_offset + saved_xmms_length
 		xmm_container_length        EQU 16
 
-		; [r12 + length_argument_offset] - "const uint length"
+		; [r12 + length_argument_offset] - "const uint Length"
 		length_argument_offset      EQU xmm_container_offset + xmm_container_length
 		length_argument_length      EQU 8
 
@@ -66,7 +66,7 @@ _TEXT SEGMENT
 		; r13 = message
 		mov message, rcx
 
-		; length_argument = length
+		; length_argument = Length
 		mov qword ptr [stack_variables + length_argument_offset], rdx
 		; hash_argument = hash
 		mov qword ptr [stack_variables + hash_argument_offset], r8
@@ -98,7 +98,7 @@ _TEXT SEGMENT
 		; xmm12 is initialized lower by "movq", high 64 bits are set to zero
 		;pxor xmm12, xmm12
 
-		; *(uint64 *)xmm12 = (uint64)(length * 8);
+		; *(uint64 *)xmm12 = (uint64)(Length * 8);
 		mov rax, qword ptr [stack_variables + length_argument_offset]
 		mov rcx, rax
 		shl rcx, 3
@@ -113,10 +113,10 @@ _TEXT SEGMENT
 				; r15 - assign for chunk_count
 				chunk_count TEXTEQU <r15>
 
-		; chunk_count = length / 64
+		; chunk_count = Length / 64
 		mov chunk_count, rax
 		shr chunk_count, 6
-		; if(length % 64) chunk_count++
+		; if(Length % 64) chunk_count++
 		test rax, 000000000000003Fh
 		jz continue0
 
@@ -158,7 +158,7 @@ _TEXT SEGMENT
 					; r9 - assign for chunk_length
 					chunk_length TEXTEQU <r9>
 
-			; if(chunk_index == chunk_count - 1) chunk_length = length - chunk_index * 64
+			; if(chunk_index == chunk_count - 1) chunk_length = Length - chunk_index * 64
 			; else chunk_length = 64
 
 			; chunk_length can be: 1...64 bytes
@@ -177,7 +177,7 @@ _TEXT SEGMENT
 
 	last:
 
-				; chunk_length = length - chunk_index * 64
+				; chunk_length = Length - chunk_index * 64
 				mov chunk_length, qword ptr [stack_variables + length_argument_offset]
 				sub chunk_length, chunk_index_mul_64
 

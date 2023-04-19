@@ -50,7 +50,7 @@ ini_read(const wchar_t * path, const byte * section, const byte * key, byte * va
 		uint32 bytes_read;
 		if(!file_read(file, (byte *)ini, Length, &bytes_read)) { error("ini_read(file) - error in file_read()"); break; }
 
-		if(bytes_read != Length) { error("ini_read(byte *) - bytes_read != length"); break; }
+		if(bytes_read != Length) { error("ini_read(byte *) - bytes_read != Length"); break; }
 
 		/*	Null-termination characters after file text.
 			Two - for secure text ending: single zero byte can be last byte of multibyte sequence.

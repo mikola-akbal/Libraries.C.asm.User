@@ -984,7 +984,7 @@ big_number_add_to_offset(unsigned_big_number * number, const uint64 offset, cons
 	if(big_number_is_zero(add)) return true;
 
 	if(number->buffer_length < offset + add->Length){
-		error("big_number_add_to_offset() - number->buffer_length < offset + add->length");
+		error("big_number_add_to_offset() - number->buffer_length < offset + add->Length");
 		return false;
 	}
 
@@ -1041,7 +1041,7 @@ big_number_subtract(unsigned_big_number * number, const unsigned_big_number * su
 	if(big_number_is_zero(subtract)) return true;
 
 	if(number->Length < subtract->Length){
-		error("big_number_subtract() - number->length < subtract->length");
+		error("big_number_subtract() - number->Length < subtract->Length");
 		return false;
 	}
 
@@ -1391,7 +1391,7 @@ big_number_bit_value(const unsigned_big_number * number, const uint64 index, boo
 
 	if(index >= number->Length * sizeof(uint64) * 8){
 		error_uint64("big_number_bit_value() - bit index is too big. index = ", index);
-		error_uint64("big_number_bit_value() - number->length = ", number->Length);
+		error_uint64("big_number_bit_value() - number->Length = ", number->Length);
 		return false;
 	}
 
@@ -2469,7 +2469,7 @@ big_number_print_hexadecimal(const unsigned_big_number * number){
 		return;
 	}
 
-	error_uint64("number->length = ", number->Length);
+	error_uint64("number->Length = ", number->Length);
 
 	uint64 buffer_length = (uint64)number->Length * sizeof(uint64) * 2 + 1;
 	char * buffer = (char *)memory_allocate((uint)buffer_length);

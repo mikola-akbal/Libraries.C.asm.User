@@ -100,7 +100,7 @@ rsa_runtime_additions_calculate(rsa_keys_set * keys){
 	#if defined(STACK_PROFILING)
 	error("******************************************************");
 	error("rsa_runtime_additions_calculate() stack profiling:");
-	error_uint64("keys->modulus->length = ", keys->modulus->length);
+	error_uint64("keys->modulus->Length = ", keys->modulus->Length);
 	error_uint64("stack->maximum = ", stack->maximum);
 	error("******************************************************");
 	#endif
@@ -138,7 +138,7 @@ rsa_keys_read_number(wchar_t * buffer, const uint buffer_length, const wchar_t *
 
 	uint64 Length;
 	if(!file_get_length(buffer, &Length)){
-		error("rsa_keys_read_number() - error in file_get_length(buffer, &length)");
+		error("rsa_keys_read_number() - error in file_get_length(buffer, &Length)");
 		return false;
 	}
 
@@ -622,7 +622,7 @@ rsa_encrypt(const unsigned_big_number * message, const unsigned_big_number * pub
 	#if defined(STACK_PROFILING)
 	error("******************************************************");
 	error("rsa_encrypt() stack profiling:");
-	error_uint64("modulus->length = ", modulus->length);
+	error_uint64("modulus->Length = ", modulus->Length);
 	error_uint64("stack->maximum = ", stack->maximum);
 	error("******************************************************");
 	#endif
@@ -703,7 +703,7 @@ rsa_decrypt(const unsigned_big_number * encrypted, const rsa_keys_set * keys, un
 	#if defined(STACK_PROFILING)
 	error("******************************************************");
 	error("rsa_decrypt() stack profiling:");
-	error_uint64("keys->modulus->length = ", keys->modulus->length);
+	error_uint64("keys->modulus->Length = ", keys->modulus->Length);
 	error_uint64("stack->maximum = ", stack->maximum);
 	error("******************************************************");
 	#endif

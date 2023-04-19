@@ -913,12 +913,12 @@ rds_send_segments(rds_engine * rds, const uint32 address, const uint16 port, con
 bool
 rds_send(rds_handle rds, const uint32 address, const uint16 port, const byte * datagram, const uint32 Length){
 	if(Length == 0){
-		error("rds_send() - length can not be 0");
+		error("rds_send() - Length can not be 0");
 		return false;
 	}
 
 	if(Length > rds_maximal_length){
-		error_uint64("rds_send() - length > rds_maximal_length. Length = ", Length);
+		error_uint64("rds_send() - Length > rds_maximal_length. Length = ", Length);
 		return false;
 	}
 

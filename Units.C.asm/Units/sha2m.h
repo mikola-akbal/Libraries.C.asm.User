@@ -53,7 +53,7 @@
 	       |-----------|
 		     xor_area
 
-	If message is empty (length == 0) - there is no chunks processing.
+	If message is empty (Length == 0) - there is no chunks processing.
 
 	Next step - 64 bytes of "xor_area" are expanded to 256 bytes of "schedule" -
 	identical to SHA2-256 expansion. schedule == uint32 round_keys[64].
@@ -148,7 +148,7 @@
 	It uses configuration Galua with reversed polinomial 0xea000001. It gives short code for making new values.
 	"lfsr" is used through entire message processing (not for each chunk) - it gives better asymmetry.
 
-	After processing all chunks (or without processing in case of length == 0), residue of sponge {xmm5...xmm12}
+	After processing all chunks (or without processing in case of Length == 0), residue of sponge {xmm5...xmm12}
 	is compressed by "sha256rnds2" to {xmm3,xmm4} with xmm0 == 0 in following order:
 
 	xmm3 <- xmm5
@@ -176,7 +176,7 @@
 */
 
 /*	Calculates SHA2M hash
-	"length" - length of message in bytes
+	"Length" - Length of message in bytes
 	"hash" must point to buffer 64 bytes
 	"message" and "hash" must have levelling 16 bytes
 */

@@ -1,8 +1,8 @@
 INCLUDE units\cpuid.amd64\cpuid.inc
 
-; extern "C" proc sha2m_hash_sse2_sha(const byte * message, const uint length, byte * hash);
+; extern "C" proc sha2m_hash_sse2_sha(const byte * message, const uint Length, byte * hash);
 EXTERN sha2m_hash_sse2_sha: PROC
-; extern "C" proc sha2m_hash_common(const byte * message, const uint length, byte * hash);
+; extern "C" proc sha2m_hash_common(const byte * message, const uint Length, byte * hash);
 EXTERN sha2m_hash_common: PROC
 
 _DATA SEGMENT
@@ -11,7 +11,7 @@ _DATA ENDS
 _TEXT SEGMENT
 
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
-; extern "C" proc sha2m_hash(const byte * message, const uint length, byte * hash);
+; extern "C" proc sha2m_hash(const byte * message, const uint Length, byte * hash);
 ;--------------------------------------------------------------------------------------------------------------------------------------------------------------
 	PUBLIC sha2m_hash
 	sha2m_hash PROC

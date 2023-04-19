@@ -333,7 +333,7 @@ Convert_Sueuf_To_Utf_16_Le(readonly byte * readonly Input_Sueuf_String, wchar_t 
 
 
 	/// <summary>
-	/// Input Sueuf string length in bytes
+	/// Input Sueuf string Length in bytes
 	/// </summary>
 	readonly uint Input_Sueuf_String_Length_In_Bytes = Sueuf_Length_In_Bytes(Input_Sueuf_String);
 
@@ -382,7 +382,7 @@ Convert_Sueuf_To_Utf_16_Le(readonly byte * readonly Input_Sueuf_String, wchar_t 
 
 
 		/// <summary>
-		/// Sueuf symbol multibyte sequence length
+		/// Sueuf symbol multibyte sequence Length
 		/// </summary>
 		readonly uint Symbol_Sequence_Length = Last_Byte_Index - Input_Byte_Index + 1;
 
@@ -574,7 +574,7 @@ Convert_Utf_16_Le_To_Sueuf(readonly wchar_t * readonly Input_Wchar_T_String, byt
 
 
 	/// <summary>
-	/// Input string length in wchar_t symbols
+	/// Input string Length in wchar_t symbols
 	/// </summary>
 	readonly uint Input_String_Length_In_Wchar_T_Symbols = wcslen(Input_Wchar_T_String);
 

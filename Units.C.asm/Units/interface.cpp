@@ -38,13 +38,13 @@ interface_read(const wchar_t * path)
 		}
 
 		interface = memory_allocate(Length);
-		if(!interface) { error_uint64("interface_read() - error in memory_allocate(length). Length = ", Length); break; }
+		if(!interface) { error_uint64("interface_read() - error in memory_allocate(Length). Length = ", Length); break; }
 
 		uint32 bytes_read;
 		if(!file_read(file, interface, Length, &bytes_read)) { error("interface_read() - error in file_read()"); break; }
 
 		if(bytes_read != Length){
-			error("interface_read() - bytes_read != length");
+			error("interface_read() - bytes_read != Length");
 			break;
 		}
 

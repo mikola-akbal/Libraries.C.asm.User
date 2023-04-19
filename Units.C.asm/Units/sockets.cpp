@@ -266,7 +266,7 @@ socket_send(socket_handle socket, const byte * data, const uint32 Length) {
 
     if(Length > 0x7FFFFFFF)
     {
-        error_uint64("socket_send() - length слишком велико. Length = ", Length);
+        error_uint64("socket_send() - Length слишком велико. Length = ", Length);
         return false;
     }
 
@@ -346,19 +346,19 @@ socket_receive(socket_handle socket, byte * buffer, uint32 * Length) {
 
     if (Length == null)
     {
-        error("socket_receive() - length == null");
+        error("socket_receive() - Length == null");
         return false;
     }
 
     if (*Length == 0)
     {
-        error("socket_receive() - *length == 0");
+        error("socket_receive() - *Length == 0");
         return false;
     }
 
     if (*Length > 0x7FFFFFFF)
     {
-        error_uint64("socket_receive() - *length слишком велико. *Length = ", *Length);
+        error_uint64("socket_receive() - *Length слишком велико. *Length = ", *Length);
         return false;
     }
 
