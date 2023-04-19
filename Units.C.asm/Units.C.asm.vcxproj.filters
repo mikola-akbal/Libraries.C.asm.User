@@ -201,6 +201,9 @@
     <ClCompile Include="Units\Событие.cpp">
       <Filter>Units</Filter>
     </ClCompile>
+    <ClCompile Include="Units\Буфер_Обмена.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Units\aes.h">
@@ -372,6 +375,9 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Событие.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Буфер_Обмена.h">
       <Filter>Units</Filter>
     </ClInclude>
   </ItemGroup>
