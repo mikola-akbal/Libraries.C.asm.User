@@ -1,8 +1,8 @@
 ﻿#include <string.h>
 
-#include ".\errors.h"
-#include ".\memory.h"
-#include ".\tables.h"
+#include "errors.h"
+#include "memory.h"
+#include "tables.h"
 
 static
 proc

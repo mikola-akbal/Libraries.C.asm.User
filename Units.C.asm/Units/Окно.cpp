@@ -37,10 +37,10 @@
 
 
 
-#include ".\Generic.h"
-#include ".\Строка.h"
-#include ".\Окно.h"
-#include ".\Журнал.h"
+#include "Generic.h"
+#include "Строка.h"
+#include "Окно.h"
+#include "Журнал.h"
 
 
 

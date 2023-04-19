@@ -1,6 +1,6 @@
-﻿#include ".\Generic.h"
+﻿#include "Generic.h"
 
-#include ".\cpuid.h"
+#include "cpuid.h"
 
 
 

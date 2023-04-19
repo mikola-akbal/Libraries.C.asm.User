@@ -3,8 +3,8 @@
 
 
 
-#include ".\Generic.h"
-#include ".\stack.h"
+#include "Generic.h"
+#include "stack.h"
 
 
 

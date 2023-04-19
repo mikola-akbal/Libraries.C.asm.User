@@ -38,10 +38,10 @@ namespace Framework
 
 
 
-#include ".\Generic.h"
-#include ".\errors.h"
-#include ".\strings.h"
-#include ".\sockets.h"
+#include "Generic.h"
+#include "errors.h"
+#include "strings.h"
+#include "sockets.h"
 
 
 

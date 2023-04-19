@@ -1,19 +1,19 @@
 ﻿#define _CRT_SECURE_NO_WARNINGS
 #include <string.h>
 
-#include ".\Generic.h"
-#include ".\errors.h"
-#include ".\memory.h"
-#include ".\sockets.h"
-#include ".\strings.h"
-#include ".\threads.h"
-#include ".\critical.sections.h"
-#include ".\events.h"
-#include ".\time.h"
-#include ".\random.h"
-#include ".\atomic.h"
-#include ".\byte.locker.h"
-#include ".\rds.h"
+#include "Generic.h"
+#include "errors.h"
+#include "memory.h"
+#include "sockets.h"
+#include "strings.h"
+#include "threads.h"
+#include "critical.sections.h"
+#include "events.h"
+#include "time.h"
+#include "random.h"
+#include "atomic.h"
+#include "byte.locker.h"
+#include "rds.h"
 
 /* Maximal length of transporting UDP packet */
 #define transport_maximal_length (508)

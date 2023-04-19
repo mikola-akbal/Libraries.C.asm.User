@@ -1,8 +1,8 @@
 ﻿#include <string.h>
 
-#include ".\errors.h"
-#include ".\memory.h"
-#include ".\stack.h"
+#include "errors.h"
+#include "memory.h"
+#include "stack.h"
 
 stack_structure *
 stack_create(const uint64 Length){

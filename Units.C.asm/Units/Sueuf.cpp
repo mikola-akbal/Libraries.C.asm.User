@@ -3,10 +3,10 @@
 #include <string.h>
 #include <wchar.h>
 
-#include ".\errors.h"
-#include ".\strings.h"
-#include ".\Строка.h"
-#include ".\Sueuf.h"
+#include "errors.h"
+#include "strings.h"
+#include "Строка.h"
+#include "Sueuf.h"
 
 
 

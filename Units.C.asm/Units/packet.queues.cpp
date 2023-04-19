@@ -1,7 +1,7 @@
-﻿#include ".\memory.h"
-#include ".\byte.locker.h"
-#include ".\threads.h"
-#include ".\packet.queues.h"
+﻿#include "memory.h"
+#include "byte.locker.h"
+#include "threads.h"
+#include "packet.queues.h"
 
 proc
 packet_queue_initialize(packet_queue * queue){

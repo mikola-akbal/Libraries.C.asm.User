@@ -1,8 +1,8 @@
-﻿#include ".\Generic.h"
-#include ".\files.h"
-#include ".\memory.h"
-#include ".\errors.h"
-#include ".\interface.h"
+﻿#include "Generic.h"
+#include "files.h"
+#include "memory.h"
+#include "errors.h"
+#include "interface.h"
 
 
 

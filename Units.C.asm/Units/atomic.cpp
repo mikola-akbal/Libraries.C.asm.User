@@ -1,6 +1,6 @@
-﻿#include ".\Generic.h"
+﻿#include "Generic.h"
 
-#include ".\atomic.h"
+#include "atomic.h"
 
 
 

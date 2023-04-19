@@ -15,11 +15,11 @@
 
 
 
-#include ".\Generic.h"
-#include ".\errors.h"
-#include ".\time.stamp.counter.h"
-#include ".\random.h"
-#include ".\cpuid.h"
+#include "Generic.h"
+#include "errors.h"
+#include "time.stamp.counter.h"
+#include "random.h"
+#include "cpuid.h"
 
 
 

@@ -3,8 +3,8 @@
 
 
 
-#include ".\Generic.h"
-#include ".\critical.sections.h"
+#include "Generic.h"
+#include "critical.sections.h"
 
 
 

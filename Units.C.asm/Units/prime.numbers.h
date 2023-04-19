@@ -3,8 +3,8 @@
 
 
 
-#include ".\big.numbers.h"
-#include ".\stack.h"
+#include "big.numbers.h"
+#include "stack.h"
 
 
 

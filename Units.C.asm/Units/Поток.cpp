@@ -15,7 +15,7 @@
 
 
 
-#include ".\Поток.h"
+#include "Поток.h"
 
 
 

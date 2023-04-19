@@ -3,8 +3,8 @@
 
 
 
-#include ".\Generic.h"
-#include ".\Sueuf.h"
+#include "Generic.h"
+#include "Sueuf.h"
 
 
 

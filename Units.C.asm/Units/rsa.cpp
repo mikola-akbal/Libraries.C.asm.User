@@ -1,14 +1,14 @@
 ﻿#include <string.h>
 
-#include ".\big.numbers.h"
-#include ".\prime.numbers.h"
-#include ".\random.big.numbers.h"
-#include ".\errors.h"
-#include ".\strings.h"
-#include ".\files.h"
-#include ".\memory.h"
-#include ".\stack.h"
-#include ".\rsa.h"
+#include "big.numbers.h"
+#include "prime.numbers.h"
+#include "random.big.numbers.h"
+#include "errors.h"
+#include "strings.h"
+#include "files.h"
+#include "memory.h"
+#include "stack.h"
+#include "rsa.h"
 
 
 

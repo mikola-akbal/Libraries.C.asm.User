@@ -66,16 +66,16 @@
 
 
 
-#include ".\Generic.h"
-#include ".\Время.h"
-#include ".\Строка.h"
-#include ".\Файл.h"
-#include ".\Мьютекс.h"
-#include ".\Файл_Процесса.h"
-#include ".\Поток.h"
-#include ".\Журнал.h"
-#include ".\Исключение.h"
-#include ".\Память.h"
+#include "Generic.h"
+#include "Время.h"
+#include "Строка.h"
+#include "Файл.h"
+#include "Мьютекс.h"
+#include "Файл_Процесса.h"
+#include "Поток.h"
+#include "Журнал.h"
+#include "Исключение.h"
+#include "Память.h"
 
 
 

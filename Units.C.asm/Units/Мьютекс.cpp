@@ -15,8 +15,8 @@
 
 
 
-#include ".\Generic.h"
-#include ".\Мьютекс.h"
+#include "Generic.h"
+#include "Мьютекс.h"
 
 
 

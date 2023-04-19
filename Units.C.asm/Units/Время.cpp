@@ -28,8 +28,8 @@
 
 
 
-#include ".\Generic.h"
-#include ".\Время.h"
+#include "Generic.h"
+#include "Время.h"
 
 
 

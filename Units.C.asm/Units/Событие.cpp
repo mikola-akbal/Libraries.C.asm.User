@@ -15,8 +15,8 @@
 
 
 
-#include ".\Память.h"
-#include ".\Событие.h"
+#include "Память.h"
+#include "Событие.h"
 
 
 

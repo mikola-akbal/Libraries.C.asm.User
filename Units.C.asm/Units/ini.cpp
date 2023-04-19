@@ -2,12 +2,12 @@
 #include <string.h>
 #include <stdlib.h>
 
-#include ".\Generic.h"
-#include ".\files.h"
-#include ".\memory.h"
-#include ".\errors.h"
-#include ".\sockets.h"
-#include ".\Sueuf.h"
+#include "Generic.h"
+#include "files.h"
+#include "memory.h"
+#include "errors.h"
+#include "sockets.h"
+#include "Sueuf.h"
 
 
 

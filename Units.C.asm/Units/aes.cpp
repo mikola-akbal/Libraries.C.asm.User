@@ -1,6 +1,6 @@
-﻿#include ".\Generic.h"
-#include ".\random.h"
-#include ".\aes.h"
+﻿#include "Generic.h"
+#include "random.h"
+#include "aes.h"
 
 extern "C"
 const
@@ -208,8 +208,8 @@ aes_multiply_by_14[256] = {
 
 #if defined(AES_PERFORMANCE_PROFILING)
 
-#include ".\time.stamp.counter.h"
-#include ".\errors.h"
+#include "time.stamp.counter.h"
+#include "errors.h"
 
 extern "C" uint64 aes_performance_random = 0;
 

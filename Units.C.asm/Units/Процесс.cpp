@@ -15,9 +15,9 @@
 
 
 
-#include ".\Generic.h"
-#include ".\Строка.h"
-#include ".\Процесс.h"
+#include "Generic.h"
+#include "Строка.h"
+#include "Процесс.h"
 
 
 

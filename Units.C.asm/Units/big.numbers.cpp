@@ -1,11 +1,11 @@
 ﻿#include <string.h>
 #include <stdlib.h>
 
-#include ".\errors.h"
-#include ".\files.h"
-#include ".\memory.h"
-#include ".\stack.h"
-#include ".\big.numbers.h"
+#include "errors.h"
+#include "files.h"
+#include "memory.h"
+#include "stack.h"
+#include "big.numbers.h"
 
 
 
@@ -16,7 +16,7 @@
 
 #if defined(BIG_NUMBERS_PERFORMANCE_PROFILING)
 
-#include ".\time.stamp.counter.h"
+#include "time.stamp.counter.h"
 
 extern "C" uint64 big_numbers_performance_bit_length = 0;
 extern "C" uint64 big_numbers_performance_lowest_zero_bits_length = 0;

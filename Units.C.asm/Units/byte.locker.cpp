@@ -1,6 +1,6 @@
-﻿#include ".\Generic.h"
+﻿#include "Generic.h"
 
-#include ".\byte.locker.h"
+#include "byte.locker.h"
 
 
 

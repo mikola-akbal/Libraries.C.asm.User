@@ -1,7 +1,7 @@
 ﻿#include <string.h>
 
-#include ".\Generic.h"
-#include ".\sha2m.h"
+#include "Generic.h"
+#include "sha2m.h"
 
 /* Microsoft Visual Studio x86-64 */
 #if defined(_M_AMD64)
