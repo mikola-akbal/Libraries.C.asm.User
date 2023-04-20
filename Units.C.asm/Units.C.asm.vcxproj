@@ -104,6 +104,7 @@
     <ClInclude Include="Units\Время.h" />
     <ClInclude Include="Units\Единственный_Экземпляр_Процесса.h" />
     <ClInclude Include="Units\Журнал.h" />
+    <ClInclude Include="Units\Клавиша.h" />
     <ClInclude Include="Units\Мьютекс.h" />
     <ClInclude Include="Units\Окно.h" />
     <ClInclude Include="Units\Память.h" />

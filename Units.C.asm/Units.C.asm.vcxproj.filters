@@ -380,6 +380,9 @@
     <ClInclude Include="Units\Буфер_Обмена.h">
       <Filter>Units</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Клавиша.h">
+      <Filter>Units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <MASM Include="Units\aes.amd64\aes.decrypt.random.delta.asm">
