@@ -71,5 +71,5 @@ namespace Клавиша
 	/// </returns>
 	readonly
 	uni_16_le *
-	Мнемоника_Клавиши(readonly uint8 Клавиша);
+	Мнемоника(readonly uint8 Клавиша);
 }

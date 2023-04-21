@@ -25,7 +25,7 @@ namespace Клавиша
 {
 	readonly
 	uni_16_le *
-	Мнемоника_Клавиши(readonly uint8 Клавиша)
+	Мнемоника(readonly uint8 Клавиша)
 	{
 		branch(Клавиша)
 		{
