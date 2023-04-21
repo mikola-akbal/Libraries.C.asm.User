@@ -204,6 +204,9 @@
     <ClCompile Include="Units\Буфер_Обмена.cpp">
       <Filter>Units</Filter>
     </ClCompile>
+    <ClCompile Include="Units\Клавиша.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Units\aes.h">

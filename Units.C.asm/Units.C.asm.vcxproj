@@ -45,6 +45,7 @@
     <ClCompile Include="Units\Время.cpp" />
     <ClCompile Include="Units\Единственный_Экземпляр_Процесса.cpp" />
     <ClCompile Include="Units\Журнал.cpp" />
+    <ClCompile Include="Units\Клавиша.cpp" />
     <ClCompile Include="Units\Мьютекс.cpp" />
     <ClCompile Include="Units\Окно.cpp" />
     <ClCompile Include="Units\Память.cpp" />
