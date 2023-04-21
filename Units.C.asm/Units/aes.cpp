@@ -231,7 +231,7 @@ aes_performance_print(const uint64 total){
 	error("performances / total :");
 	error("");
 
-	error_real64("random()                   = ", (real64)aes_performance_random / (real64)total);
+	error_real("random()                   = ", (real64)aes_performance_random / (real64)total);
 }
 
 #endif
