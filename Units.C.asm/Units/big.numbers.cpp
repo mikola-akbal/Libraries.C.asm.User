@@ -146,7 +146,7 @@ big_numbers_performance_print(const uint64 total){
 	error("**********************************************************************************************");
 	error("");
 
-	error_uint64("total = ", total);
+	error("total = ", total);
 
 	if(total){
 		error("");
@@ -237,7 +237,7 @@ big_number_create_unsigned(const uint64 buffer_length)
 
 	byte * common = memory_allocate((uint)Length);
 	if(!common){
-		error_uint64("big_number_create_unsigned() - error in memory_allocate(). Length = ", Length);
+		error("big_number_create_unsigned() - error in memory_allocate(). Length = ", Length);
 		return null;
 	}
 
@@ -276,7 +276,7 @@ big_number_create_signed(const uint64 buffer_length)
 
 	byte * common = memory_allocate((uint)Length);
 	if(!common){
-		error_uint64("big_number_create_signed() - error in memory_allocate(). Length = ", Length);
+		error("big_number_create_signed() - error in memory_allocate(). Length = ", Length);
 		return null;
 	}
 
@@ -318,7 +318,7 @@ big_number_create_real(const uint64 buffer_length)
 
 	byte * common = memory_allocate((uint)Length);
 	if(!common){
-		error_uint64("big_number_create_real() - error in memory_allocate(). Length = ", Length);
+		error("big_number_create_real() - error in memory_allocate(). Length = ", Length);
 		return null;
 	}
 
@@ -389,7 +389,7 @@ big_number_create_unsigned(stack_structure * stack, const uint64 buffer_length)
 
 	byte * common = stack_allocate(stack, Length);
 	if(!common){
-		error_uint64("big_number_create_unsigned(stack) - error in stack_allocate(). Length = ", Length);
+		error("big_number_create_unsigned(stack) - error in stack_allocate(). Length = ", Length);
 		return null;
 	}
 
@@ -428,7 +428,7 @@ big_number_create_signed(stack_structure * stack, const uint64 buffer_length)
 
 	byte * common = stack_allocate(stack, Length);
 	if(!common){
-		error_uint64("big_number_create_signed(stack) - error in stack_allocate(). Length = ", Length);
+		error("big_number_create_signed(stack) - error in stack_allocate(). Length = ", Length);
 		return null;
 	}
 
@@ -470,7 +470,7 @@ big_number_create_real(stack_structure * stack, const uint64 buffer_length)
 
 	byte * common = stack_allocate(stack, Length);
 	if(!common){
-		error_uint64("big_number_create_real(stack) - error in stack_allocate(). Length = ", Length);
+		error("big_number_create_real(stack) - error in stack_allocate(). Length = ", Length);
 		return null;
 	}
 
@@ -520,7 +520,7 @@ big_number_read(const wchar_t * path, unsigned_big_number * number)
 		uint32 Length = (uint32)length64;
 
 		if(Length > number->buffer_length * sizeof(uint64)){
-			error_uint64("big_number_read() - file length is bigger then buffer length. Length = ", Length);
+			error("big_number_read() - file length is bigger then buffer length. Length = ", Length);
 			break;
 		}
 
@@ -1390,8 +1390,8 @@ big_number_bit_value(const unsigned_big_number * number, const uint64 index, boo
 	#endif
 
 	if(index >= number->Length * sizeof(uint64) * 8){
-		error_uint64("big_number_bit_value() - bit index is too big. index = ", index);
-		error_uint64("big_number_bit_value() - number->Length = ", number->Length);
+		error("big_number_bit_value() - bit index is too big. index = ", index);
+		error("big_number_bit_value() - number->Length = ", number->Length);
 		return false;
 	}
 
@@ -1763,7 +1763,7 @@ big_number_floor(const real_big_number * number, unsigned_big_number * floor){
 
 	int64 mantissa_bit_length = big_number_bit_length(number->mantissa);
 	if(mantissa_bit_length + number->exponent > (int64)(floor->buffer_length * sizeof(uint64) * 8)){
-		error_uint64("big_number_floor() - floor part is greater then buffer. floor->buffer_length = ", floor->buffer_length);
+		error("big_number_floor() - floor part is greater then buffer. floor->buffer_length = ", floor->buffer_length);
 		return false;
 	}
 
@@ -2374,8 +2374,8 @@ big_number_print_exponent(const real_big_number * number){
 		return;
 	}
 
-	if(number->exponent > 0) error_uint64("exponent = +", number->exponent);
-	else if(number->exponent < 0) error_uint64("exponent = -", (-1) * number->exponent);
+	if(number->exponent > 0) error("exponent = +", number->exponent);
+	else if(number->exponent < 0) error("exponent = -", (-1) * number->exponent);
 	else error("exponent = 0");
 }
 
@@ -2469,7 +2469,7 @@ big_number_print_hexadecimal(const unsigned_big_number * number){
 		return;
 	}
 
-	error_uint64("number->Length = ", number->Length);
+	error("number->Length = ", number->Length);
 
 	uint64 buffer_length = (uint64)number->Length * sizeof(uint64) * 2 + 1;
 	char * buffer = (char *)memory_allocate((uint)buffer_length);

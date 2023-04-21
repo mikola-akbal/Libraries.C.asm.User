@@ -119,7 +119,7 @@ Allocate_Buffer_Of_Certain_Length_And_Fill_It_With_Random_Values(const uint Buff
 
 	if (Buffer == null)
 	{
-		error_uint64(L"Allocate_Buffer_Of_Certain_Length_And_Fill_It_With_Random_Values() - error in memory_allocate(). Buffer_Length = ", Buffer_Length);
+		error(L"Allocate_Buffer_Of_Certain_Length_And_Fill_It_With_Random_Values() - error in memory_allocate(). Buffer_Length = ", Buffer_Length);
 
 		return null;
 	}

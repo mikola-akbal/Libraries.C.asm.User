@@ -473,7 +473,7 @@ prime_numbers_initialize(const uint64 reciprocal_length){
 		uint64 stack_length = (uint64)(50000.0 + 628656.0 + 1.5 * 52405.34 * (real64)reciprocal_length);
 
 		stack = stack_create(stack_length);
-		if(!stack) { error_uint64("prime_numbers_initialize() - error in stack_create(stack_length). stack_length = ", stack_length); break; }
+		if(!stack) { error("prime_numbers_initialize() - error in stack_create(stack_length). stack_length = ", stack_length); break; }
 
 		const uint64 reciprocals_length = first_primes_count * sizeof(real_big_number *);
 		reciprocals = (real_big_number **)stack_allocate(stack, reciprocals_length);
@@ -504,8 +504,8 @@ prime_numbers_release(){
 	#if defined(STACK_PROFILING)
 	error("******************************************************");
 	error("prime_numbers_release() stack profiling:");
-	error_uint64("reciprocals[0]->mantissa->buffer_length = ", reciprocals[0]->mantissa->buffer_length);
-	error_uint64("stack->maximum = ", stack->maximum);
+	error("reciprocals[0]->mantissa->buffer_length = ", reciprocals[0]->mantissa->buffer_length);
+	error("stack->maximum = ", stack->maximum);
 	error("******************************************************");
 	#endif
 

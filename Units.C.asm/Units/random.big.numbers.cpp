@@ -15,15 +15,15 @@ random_big_number_generate(unsigned_big_number * number, const uint64 number_len
 	if(number_length_in_bits % 8) number_length_in_bytes++;
 
 	if(number_length_in_bytes > number->buffer_length * sizeof(uint64)){
-		error_uint64("random_big_number_generate() - desired length is longer then big number buffer can contain. number_length_in_bits = ", number_length_in_bits);
-		error_uint64("random_big_number_generate() - number->buffer_length = ", number->buffer_length);
+		error("random_big_number_generate() - desired length is longer then big number buffer can contain. number_length_in_bits = ", number_length_in_bits);
+		error("random_big_number_generate() - number->buffer_length = ", number->buffer_length);
 		return false;
 	}
 
 	if(truly){
 		if(number_length_in_bytes > truly_length_in_bytes){
-			error_uint64("random_big_number_generate() - desired length is longer then truly buffer. number_length_in_bytes = ", number_length_in_bytes);
-			error_uint64("random_big_number_generate() - truly_length_in_bytes = ", truly_length_in_bytes);
+			error("random_big_number_generate() - desired length is longer then truly buffer. number_length_in_bytes = ", number_length_in_bytes);
+			error("random_big_number_generate() - truly_length_in_bytes = ", truly_length_in_bytes);
 			return false;
 		}
 	}

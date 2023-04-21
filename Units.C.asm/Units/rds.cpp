@@ -723,7 +723,7 @@ rds_create(const uint32 accumulators_count, const uint32 sending_count, const ui
 		for(uint32 index = 0; index < sending_count; index++){
 			rds->sending.threads[index] = thread_create((thread_function)sending, rds);
 			if(!rds->sending.threads[index]){
-				error_uint64("rds_create() - error in thread_create(sending). index = ", index);
+				error("rds_create() - error in thread_create(sending). index = ", index);
 				nested_break = true;
 				break;
 			}
@@ -737,7 +737,7 @@ rds_create(const uint32 accumulators_count, const uint32 sending_count, const ui
 		for(uint32 index = 0; index < receiving_count; index++){
 			rds->receiving.threads[index] = thread_create((thread_function)receiving, rds);
 			if(!rds->receiving.threads[index]){
-				error_uint64("rds_create() - error in thread_create(receiving). index = ", index);
+				error("rds_create() - error in thread_create(receiving). index = ", index);
 				nested_break = true;
 				break;
 			}
@@ -918,7 +918,7 @@ rds_send(rds_handle rds, const uint32 address, const uint16 port, const byte * d
 	}
 
 	if(Length > rds_maximal_length){
-		error_uint64("rds_send() - Length > rds_maximal_length. Length = ", Length);
+		error("rds_send() - Length > rds_maximal_length. Length = ", Length);
 		return false;
 	}
 

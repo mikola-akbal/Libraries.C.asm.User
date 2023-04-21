@@ -226,7 +226,7 @@ aes_performance_print(const uint64 total){
 	error("**********************************************************************************************");
 	error("");
 
-	error_uint64("total = ", total);
+	error("total = ", total);
 	error("");
 	error("performances / total :");
 	error("");

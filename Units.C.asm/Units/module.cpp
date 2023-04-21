@@ -96,7 +96,7 @@ bool
 		{
 			if (executing_of_error == false)
 			{
-				error_uint64(L"module::Найти_Длину_Пути() - ошибка в memory_allocate(). Длина_Буфера_В_Символах = ", Длина_Буфера_В_Символах);
+				error(L"module::Найти_Длину_Пути() - ошибка в memory_allocate(). Длина_Буфера_В_Символах = ", Длина_Буфера_В_Символах);
 			}
 
 			break;
@@ -149,7 +149,7 @@ bool
 		{
 			if (executing_of_error == false)
 			{
-				error_uint64(L"module::Найти_Длину_Пути() - ошибка в memory_allocate(). Длина_Буфера_В_Символах = ", Длина_Буфера_В_Символах);
+				error(L"module::Найти_Длину_Пути() - ошибка в memory_allocate(). Длина_Буфера_В_Символах = ", Длина_Буфера_В_Символах);
 			}
 
 			break;
@@ -294,7 +294,7 @@ module_get(bool executing_of_error)
 		{
 			if (executing_of_error == false)
 			{
-				error_uint64(L"module_get() - error in memory_allocate(). Общая_Длина = ", Общая_Длина);
+				error(L"module_get() - error in memory_allocate(). Общая_Длина = ", Общая_Длина);
 			}
 
 			break;

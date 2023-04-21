@@ -10,8 +10,8 @@ invalid_parameter_handler(const wchar_t * expression, const wchar_t * function, 
 	if(expression) error(L"expression = \"", expression, L"\"");
 	if(function) error(L"function = \"", function, L"\"");
 	if(file) error(L"file = \"", file, L"\"");
-	if(line) error_uint64("line = ", line);
-	if(reserved) error_uint64("reserved = ", reserved);
+	if(line) error("line = ", line);
+	if(reserved) error("reserved = ", reserved);
 	error("*************** CRT invalid parameter handler - end ***************");
 }
 

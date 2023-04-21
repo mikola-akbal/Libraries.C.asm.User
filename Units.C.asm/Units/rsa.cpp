@@ -17,7 +17,7 @@ rsa_keys_set *
 rsa_keys_allocate(){
 	rsa_keys_set * result = (rsa_keys_set *)memory_allocate(sizeof(rsa_keys_set));
 	if(!result){
-		error_uint64("rsa_keys_allocate() - error in memory_allocate(sizeof(rsa_keys_set)). sizeof(rsa_keys_set) = ", sizeof(rsa_keys_set));
+		error("rsa_keys_allocate() - error in memory_allocate(sizeof(rsa_keys_set)). sizeof(rsa_keys_set) = ", sizeof(rsa_keys_set));
 		return null;
 	}
 
@@ -62,7 +62,7 @@ rsa_runtime_additions_calculate(rsa_keys_set * keys){
 		uint64 stack_length = (uint64)(5000.0 + 1448.0 + 1.5 * 225 * (real64)keys->modulus->Length);
 
 		stack = stack_create(stack_length);
-		if(!stack) { error_uint64("rsa_runtime_additions_calculate() - error in stack_create(stack_length). stack_length = ", stack_length); break; }
+		if(!stack) { error("rsa_runtime_additions_calculate() - error in stack_create(stack_length). stack_length = ", stack_length); break; }
 
 		keys->modulus_reciprocal = big_number_create_real(keys->modulus->Length * 2 + 1);
 		if(!keys->modulus_reciprocal) { error("rsa_runtime_additions_calculate() - error in big_number_create_real(keys->modulus_reciprocal)"); break; }
@@ -100,8 +100,8 @@ rsa_runtime_additions_calculate(rsa_keys_set * keys){
 	#if defined(STACK_PROFILING)
 	error("******************************************************");
 	error("rsa_runtime_additions_calculate() stack profiling:");
-	error_uint64("keys->modulus->Length = ", keys->modulus->Length);
-	error_uint64("stack->maximum = ", stack->maximum);
+	error("keys->modulus->Length = ", keys->modulus->Length);
+	error("stack->maximum = ", stack->maximum);
 	error("******************************************************");
 	#endif
 
@@ -147,7 +147,7 @@ rsa_keys_read_number(wchar_t * buffer, const uint buffer_length, const wchar_t *
 
 	*number = big_number_create_unsigned(big_number_buffer_length);
 	if(!*number){
-		error_uint64("rsa_keys_read_number() - error in big_number_create_unsigned(big_number_buffer_length). big_number_buffer_length = ", big_number_buffer_length);
+		error("rsa_keys_read_number() - error in big_number_create_unsigned(big_number_buffer_length). big_number_buffer_length = ", big_number_buffer_length);
 		return false;
 	}
 
@@ -375,7 +375,7 @@ rsa_choose_public_exponent(unsigned_big_number * public_exponent, const unsigned
 rsa_keys_set *
 rsa_generate_keys(const uint32 length_in_bits, const byte * truly, const uint truly_length_in_bytes){
 	if(length_in_bits < 7) {
-		error_uint64("rsa_generate_keys() - key length is too small; length_in_bits = ", length_in_bits);
+		error("rsa_generate_keys() - key length is too small; length_in_bits = ", length_in_bits);
 		return null;
 	}
 
@@ -389,7 +389,7 @@ rsa_generate_keys(const uint32 length_in_bits, const byte * truly, const uint tr
 		uint64 stack_length = (uint64)(5000.0 + 3904.0 + 1.5 * 6.608 * (real64)length_in_bits);
 
 		stack = stack_create(stack_length);
-		if(!stack) { error_uint64("rsa_generate_keys() - error in stack_create(stack_length). stack_length = ", stack_length); break; }
+		if(!stack) { error("rsa_generate_keys() - error in stack_create(stack_length). stack_length = ", stack_length); break; }
 
 		keys = rsa_keys_allocate();
 		if(!keys) { error("rsa_generate_keys() - error in rsa_keys_allocate()"); break; }
@@ -421,7 +421,7 @@ rsa_generate_keys(const uint32 length_in_bits, const byte * truly, const uint tr
 		if(first_prime_length % (sizeof(uint64) * 8)) reciprocal_length++;
 		reciprocal_length++;
 
-		if(!prime_numbers_initialize(reciprocal_length)) { error_uint64("rsa_generate_keys() - error in prime_numbers_initialize(reciprocal_length). reciprocal_length = ", reciprocal_length); break; }
+		if(!prime_numbers_initialize(reciprocal_length)) { error("rsa_generate_keys() - error in prime_numbers_initialize(reciprocal_length). reciprocal_length = ", reciprocal_length); break; }
 
 		const uint first_prime_truly_length = truly_length_in_bytes / 2;
 		const byte * first_prime_truly = truly;
@@ -545,8 +545,8 @@ rsa_generate_keys(const uint32 length_in_bits, const byte * truly, const uint tr
 	#if defined(STACK_PROFILING)
 	error("******************************************************");
 	error("rsa_generate_keys() stack profiling:");
-	error_uint64("length_in_bits = ", length_in_bits);
-	error_uint64("stack->maximum = ", stack->maximum);
+	error("length_in_bits = ", length_in_bits);
+	error("stack->maximum = ", stack->maximum);
 	error("******************************************************");
 	#endif
 
@@ -603,7 +603,7 @@ rsa_encrypt(const unsigned_big_number * message, const unsigned_big_number * pub
 		uint64 stack_length = (uint64)(5000.0 + 1448.0 + 1.5 * 280.8 * (real64)modulus->Length);
 
 		stack = stack_create(stack_length);
-		if(!stack) { error_uint64("rsa_encrypt(public_exponent) - error in stack_create(stack_length). stack_length = ", stack_length); break; }
+		if(!stack) { error("rsa_encrypt(public_exponent) - error in stack_create(stack_length). stack_length = ", stack_length); break; }
 
 		modulus_reciprocal = big_number_create_real(greater(modulus->Length, message->Length) * 2 + 1);
 		if(!modulus_reciprocal) break;
@@ -622,8 +622,8 @@ rsa_encrypt(const unsigned_big_number * message, const unsigned_big_number * pub
 	#if defined(STACK_PROFILING)
 	error("******************************************************");
 	error("rsa_encrypt() stack profiling:");
-	error_uint64("modulus->Length = ", modulus->Length);
-	error_uint64("stack->maximum = ", stack->maximum);
+	error("modulus->Length = ", modulus->Length);
+	error("stack->maximum = ", stack->maximum);
 	error("******************************************************");
 	#endif
 
@@ -668,7 +668,7 @@ rsa_decrypt(const unsigned_big_number * encrypted, const rsa_keys_set * keys, un
 		uint64 stack_length = (uint64)(5000.0 + 1616.0 + 1.5 * 291.7 * (real64)keys->modulus->Length);
 
 		stack = stack_create(stack_length);
-		if(!stack) { error_uint64("rsa_decrypt() - error in stack_create(stack_length). stack_length = ", stack_length); break; }
+		if(!stack) { error("rsa_decrypt() - error in stack_create(stack_length). stack_length = ", stack_length); break; }
 
 		unsigned_big_number * first_result = big_number_create_unsigned(stack, keys->first_prime->Length + 1);
 		if(!first_result) { error("rsa_decrypt() - error in big_number_create_unsigned(first_result, stack)"); break; }
@@ -703,8 +703,8 @@ rsa_decrypt(const unsigned_big_number * encrypted, const rsa_keys_set * keys, un
 	#if defined(STACK_PROFILING)
 	error("******************************************************");
 	error("rsa_decrypt() stack profiling:");
-	error_uint64("keys->modulus->Length = ", keys->modulus->Length);
-	error_uint64("stack->maximum = ", stack->maximum);
+	error("keys->modulus->Length = ", keys->modulus->Length);
+	error("stack->maximum = ", stack->maximum);
 	error("******************************************************");
 	#endif
 

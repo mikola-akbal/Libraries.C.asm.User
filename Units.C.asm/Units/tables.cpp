@@ -55,7 +55,7 @@ table_create(const uint64 pieces_count, const uint64 record_length, const uint64
 
 	byte * common = memory_allocate((uint)common_length);
 	if(!common){
-		error_uint64("table_create() - error in memory_allocate(). common_length = ", common_length);
+		error("table_create() - error in memory_allocate(). common_length = ", common_length);
 		return null;
 	}
 
@@ -170,7 +170,7 @@ piece_append_page(table_structure * table, piece_structure * piece){
 
 	page_structure * page = (page_structure *)memory_allocate((uint)page_length);
 	if(!page){
-		error_uint64("piece_append_page() - error in memory_allocate(). page_length = ", page_length);
+		error("piece_append_page() - error in memory_allocate(). page_length = ", page_length);
 		return false;
 	}
 

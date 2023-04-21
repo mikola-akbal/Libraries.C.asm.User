@@ -123,7 +123,7 @@ ini_read(const wchar_t * path, const byte * section, const byte * key, wchar_t *
 
 		buffer = (byte *)memory_allocate(buffer_length);
 		if(!buffer){
-			error_uint64("ini_read(wchar_t *) - error in memory_allocate(). buffer_length = ", buffer_length);
+			error("ini_read(wchar_t *) - error in memory_allocate(). buffer_length = ", buffer_length);
 			break;
 		}
 
@@ -313,7 +313,7 @@ ini_write(const wchar_t * path, const byte * section, const byte * key, const wc
 
 		buffer = (byte *)memory_allocate(buffer_length);
 		if(!buffer){
-			error_uint64("ini_write(wchar_t *) - error in memory_allocate(). buffer_length = ", buffer_length);
+			error("ini_write(wchar_t *) - error in memory_allocate(). buffer_length = ", buffer_length);
 			break;
 		}
 

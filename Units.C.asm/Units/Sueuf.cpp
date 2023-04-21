@@ -394,7 +394,7 @@ Convert_Sueuf_To_Utf_16_Le(readonly byte * readonly Input_Sueuf_String, wchar_t 
 
 		if (Symbol_Sequence_Length >= 4)
 		{
-			error_uint64("Convert_Sueuf_To_Utf_16_Le() - too long Sueuf symbol found. Symbol_Sequence_Length = ", Symbol_Sequence_Length);
+			error("Convert_Sueuf_To_Utf_16_Le() - too long Sueuf symbol found. Symbol_Sequence_Length = ", Symbol_Sequence_Length);
 
 			// Omit this symbol
 

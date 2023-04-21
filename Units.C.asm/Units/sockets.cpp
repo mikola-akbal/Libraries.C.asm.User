@@ -266,7 +266,7 @@ socket_send(socket_handle socket, const byte * data, const uint32 Length) {
 
     if(Length > 0x7FFFFFFF)
     {
-        error_uint64("socket_send() - Length слишком велико. Length = ", Length);
+        error("socket_send() - Length слишком велико. Length = ", Length);
         return false;
     }
 
@@ -297,7 +297,7 @@ socket_send(socket_handle socket, const byte * data, const uint32 Length) {
         if (Результат < 0)
         {
             error_wsa();
-            error_uint64("socket_send() - ошибка в Framework::send(): Результат < 0. Результат = ", Результат);
+            error("socket_send() - ошибка в Framework::send(): Результат < 0. Результат = ", Результат);
             return false;
         }
 
@@ -358,7 +358,7 @@ socket_receive(socket_handle socket, byte * buffer, uint32 * Length) {
 
     if (*Length > 0x7FFFFFFF)
     {
-        error_uint64("socket_receive() - *Length слишком велико. *Length = ", *Length);
+        error("socket_receive() - *Length слишком велико. *Length = ", *Length);
         return false;
     }
 
@@ -388,7 +388,7 @@ socket_receive(socket_handle socket, byte * buffer, uint32 * Length) {
     if (Результат < 0)
     {
         error_wsa();
-        error_uint64("socket_receive() - ошибка в Framework::recv(): Результат < 0. Результат = ", Результат);
+        error("socket_receive() - ошибка в Framework::recv(): Результат < 0. Результат = ", Результат);
         return false;
     }
 
@@ -504,8 +504,8 @@ socket_send_to(socket_handle socket, const uint32 address, const uint16 port, co
 		return false;
 	}
 
-	error_uint64("socket_send_to() - Framework::sendto() - bytes sent and requested are different. sent = ", result);
-	error_uint64("socket_send_to() - requested = ", Length);
+	error("socket_send_to() - Framework::sendto() - bytes sent and requested are different. sent = ", result);
+	error("socket_send_to() - requested = ", Length);
 	return false;
 }
 
@@ -546,12 +546,12 @@ socket_receive_from(socket_handle socket, uint32 * address, uint16 * port, byte 
 	/* Only IPv4 must arrive */
 
 	if(from_length != sizeof(from)){
-		error_uint64("socket_receive_from() - strange: packet with different \"from_length\" came. from_length = ", from_length);
+		error("socket_receive_from() - strange: packet with different \"from_length\" came. from_length = ", from_length);
 		return false;
 	}
 
 	if(from.sin_family != AF_INET){
-		error_uint64("socket_receive_from() - strange: packet with different address family came. sin_family = ", from.sin_family);
+		error("socket_receive_from() - strange: packet with different address family came. sin_family = ", from.sin_family);
 		return false;
 	}
 
@@ -657,7 +657,7 @@ string_to_port(const char * string, uint16 * port){
 bool
 port_to_string(const uint16 port, char * string, const uint string_buffer_length){
 	if(string_buffer_length < 6){
-		error_uint64("port_to_string(char *) - string_buffer_length can be not enough for conversion. string_buffer_length = ", string_buffer_length);
+		error("port_to_string(char *) - string_buffer_length can be not enough for conversion. string_buffer_length = ", string_buffer_length);
 		return false;
 	}
 
@@ -763,7 +763,7 @@ string_to_port(const wchar_t * string, uint16 * port){
 bool
 port_to_string(const uint16 port, wchar_t * string, const uint string_buffer_length){
 	if(string_buffer_length < 6){
-		error_uint64("port_to_string(wchar_t *) - string_buffer_length can be not enough for conversion. string_buffer_length = ", string_buffer_length);
+		error("port_to_string(wchar_t *) - string_buffer_length can be not enough for conversion. string_buffer_length = ", string_buffer_length);
 		return false;
 	}
 
