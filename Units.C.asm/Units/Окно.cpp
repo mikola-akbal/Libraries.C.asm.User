@@ -1230,6 +1230,7 @@ namespace Окно
 
 namespace Журнал
 {
+	static
 	readonly
 	uni_16_le *
 	Мнемоника_Оконного_Сообщения(readonly Framework::UINT Сообщение)
@@ -1881,6 +1882,7 @@ namespace Журнал
 
 
 
+	static
 	proc
 	Сформировать_Описание_wParam
 	(
@@ -2271,6 +2273,7 @@ namespace Журнал
 
 
 
+	static
 	proc
 	Сформировать_Описание_lParam
 	(
