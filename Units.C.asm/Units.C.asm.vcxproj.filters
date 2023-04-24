@@ -207,6 +207,9 @@
     <ClCompile Include="Units\Клавиша.cpp">
       <Filter>Units</Filter>
     </ClCompile>
+    <ClCompile Include="Units\Сокет.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Units\aes.h">
@@ -384,6 +387,9 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Клавиша.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Сокет.h">
       <Filter>Units</Filter>
     </ClInclude>
   </ItemGroup>

@@ -105,5 +105,13 @@ class Исключение
 
 
 
+	/// <summary>
+	/// Значение, возвращённое функцией WSAGetLastError()
+	/// </summary>
+	public: int32 WSAGetLastError = 0;
+
+
+
+
 	public: Исключение();
 };
