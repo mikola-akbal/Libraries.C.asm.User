@@ -12,18 +12,201 @@
 /// <summary>
 /// Сокет
 /// </summary>
-namespace Сокет
+class Сокет
 {
 	/// <summary>
 	/// Исключение сокета
 	/// </summary>
-	class Исключение_Сокета : public Исключение
+	public:
+	class
+	Исключение_Сокета : public Исключение
 	{
 		public: Исключение_Сокета() : Исключение()
 		{
 			Имя_Типа = L"Исключение_Сокета";
 		}
 	};
+
+
+
+
+	/// <summary>
+	/// Семья сокета
+	/// </summary>
+	public:
+	static
+	class
+	Семья
+	{
+		/// <summary>
+		/// IPv4 - протокол Интернет, версия 4
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// ws2def.h:
+		/// 
+		/// #define AF_INET 2
+		/// </remarks>
+		public:
+		static
+		readonly
+		int32
+		IPv4 = 2;
+
+
+
+
+		/// <summary>
+		/// IPv6 - протокол Интернет, версия 6
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// ws2def.h:
+		/// 
+		/// #define AF_INET6 23
+		/// </remarks>
+		public:
+		static
+		readonly
+		int32
+		IPv6 = 23;
+	};
+
+
+
+
+	/// <summary>
+	/// Семья сокета
+	/// </summary>
+	private:
+	int32
+	семья;
+
+
+
+
+	/// <summary>
+	/// Тип сокета
+	/// </summary>
+	public:
+	static
+	class
+	Тип
+	{
+		/// <summary>
+		/// Потоковый тип сокета
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// WinSock2.h:
+		/// 
+		/// #define SOCK_STREAM 1
+		/// </remarks>
+		public:
+		static
+		readonly
+		int32
+		Поток = 1;
+
+
+
+
+		/// <summary>
+		/// Датаграммный тип сокета
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// WinSock2.h:
+		/// 
+		/// #define SOCK_DGRAM 2
+		/// </remarks>
+		public:
+		static
+		readonly
+		int32
+		Датаграмма = 2;
+	};
+
+
+
+
+	/// <summary>
+	/// Тип сокета
+	/// </summary>
+	private:
+	int32
+	тип;
+
+
+
+
+	/// <summary>
+	/// Протокол сокета
+	/// </summary>
+	public:
+	static
+	class
+	Протокол
+	{
+		/// <summary>
+		/// TCP
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// ws2def.h:
+		/// 
+		/// enum IPPROTO::IPPROTO_TCP = 6
+		/// </remarks>
+		public:
+		static
+		readonly
+		int32
+		TCP = 6;
+
+
+
+
+		/// <summary>
+		/// TCP
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// ws2def.h:
+		/// 
+		/// enum IPPROTO::IPPROTO_UDP = 17
+		/// </remarks>
+		public:
+		static
+		readonly
+		int32
+		UDP = 17;
+	};
+
+
+
+
+	/// <summary>
+	/// Протокол сокета
+	/// </summary>
+	private:
+	int32
+	протокол;
+
+
+
+
+	/// <summary>
+	/// Недействительный описатель сокета
+	/// </summary>
+	/// 
+	/// <remarks>
+	/// То же, что INVALID_SOCKET
+	/// </remarks>
+	private: 
+	static
+	readonly
+	uint
+	Недействительный_Описатель = ((uint)(sint)(-1));
 
 
 
@@ -61,123 +244,32 @@ namespace Сокет
 	/// other than that the value INVALID_SOCKET is not a valid socket.
 	/// 
 	/// Socket handles may take any value in the range 0 to INVALID_SOCKET–1.
-	/// 
-	/// 
-	/// 
-	/// 
-	/// Этот модуль предоставляет использующему коду удобный, специально адаптированный, описатель сокета.
-	/// Описатель, который возвращает функция Создать(), гарантированно не равен null.
-	/// Это позволяет использовать null в качестве маркера несозданного сокета.
 	/// </remarks>
-	typedef uint Описатель_Сокета;
+	private:
+	uint
+	Описатель = Недействительный_Описатель;
+
+
+
+
+	public:
+	static
+	generic *
+	operator new(readonly uint Длина_В_Байтах);
+
+
+
+
+	public:
+	static
+	proc
+	operator delete(generic * readonly Указатель);
 
 
 
 
 	/// <summary>
-	/// Семья сокета
-	/// </summary>
-	namespace Семья
-	{
-		/// <summary>
-		/// IPv4 - протокол Интернет, версия 4
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// ws2def.h:
-		/// 
-		/// #define AF_INET 2
-		/// </remarks>
-		readonly int32 IPv4 = 2;
-
-
-
-
-		/// <summary>
-		/// IPv6 - протокол Интернет, версия 6
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// ws2def.h:
-		/// 
-		/// #define AF_INET6 23
-		/// </remarks>
-		readonly int32 IPv6 = 23;
-	}
-
-
-
-
-	/// <summary>
-	/// Тип сокета
-	/// </summary>
-	namespace Тип
-	{
-		/// <summary>
-		/// Потоковый тип сокета
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// WinSock2.h:
-		/// 
-		/// #define SOCK_STREAM 1
-		/// </remarks>
-		readonly int32 Поток = 1;
-
-
-
-
-		/// <summary>
-		/// Датаграммный тип сокета
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// WinSock2.h:
-		/// 
-		/// #define SOCK_DGRAM 2
-		/// </remarks>
-		readonly int32 Датаграмма = 2;
-	}
-
-
-
-
-	/// <summary>
-	/// Протокол сокета
-	/// </summary>
-	namespace Протокол
-	{
-		/// <summary>
-		/// TCP
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// ws2def.h:
-		/// 
-		/// enum IPPROTO::IPPROTO_TCP = 6
-		/// </remarks>
-		readonly int32 TCP = 6;
-
-
-
-
-		/// <summary>
-		/// TCP
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// ws2def.h:
-		/// 
-		/// enum IPPROTO::IPPROTO_UDP = 17
-		/// </remarks>
-		readonly int32 UDP = 17;
-	}
-
-
-
-
-	/// <summary>
-	/// Создаёт сокет и возвращает описатель сокета.
+	/// Создаёт сокет с указанной семьёй, типом и протоколом.
 	/// 
 	/// В случае ошибки выбрасывает Исключение_Сокета.
 	/// </summary>
@@ -185,12 +277,8 @@ namespace Сокет
 	/// <param name="Семья">Семья сокета</param>
 	/// <param name="Тип">Тип сокета</param>
 	/// <param name="Протокол">Протокол сокета</param>
-	/// 
-	/// <returns>
-	/// Описатель сокета, который гарантированно не равен null.
-	/// </returns>
-	Описатель_Сокета
-	Создать
+	public:
+	Сокет
 	(
 		readonly int32 Семья,
 		readonly int32 Тип,
@@ -201,31 +289,81 @@ namespace Сокет
 
 
 	/// <summary>
-	/// Закрывает сокет.
-	/// 
-	/// В случае ошибки выбрасывает Исключение_Сокета.
+	/// Пустой конструктор
 	/// </summary>
-	proc
-	Закрыть(Описатель_Сокета Описатель_Сокета);
+	/// 
+	/// <remarks>
+	/// Не делает ничего, предназначен для внутреннего использования
+	/// <remarks>
+	private:
+	Сокет();
 
 
 
 
 	/// <summary>
-	/// Привязывает сокет к локальному адресу IPv4 и порту
+	/// Недействительный конструктор.
+	/// 
+	/// Выбрасывает Исключение_Сокета.
+	/// </summary>
+	private:
+	Сокет(readonly Сокет &);
+
+
+
+
+	/// <summary>
+	/// Закрывает сокет.
+	/// 
+	/// В случае ошибки выбрасывает Исключение_Сокета.
+	/// </summary>
+	public:
+	proc
+	Закрыть();
+
+
+
+
+	/// <summary>
+	/// Назначает сокету локальный адрес IPv4 и порт
 	/// </summary>
 	/// 
 	/// <param name="Адрес">Адрес IPv4, обычный порядок байтов</param>
 	/// <param name="Порт">Порт, обычный порядок байтов</param>
+	public:
 	proc
 	Назначить_Локальный_Адрес_И_Порт
 	(
-		Описатель_Сокета Описатель_Сокета,
 		readonly uint32 Адрес,
 		readonly uint16 Порт
 	);
 
 
+
+
+	public:
+	proc
+	Прослушивать_Входящие_Соединения
+	(
+		readonly uint32 Максимальная_Длина_Очереди_Входящих_Соединений
+	);
+
+
+
+
+	public:
+	Сокет *
+	Принять_Входящее_Соединение();
+};
+
+
+
+
+/// <summary>
+/// Сокет
+/// </summary>
+namespace Сокет_Prev
+{
 
 
 	/// <summary>
