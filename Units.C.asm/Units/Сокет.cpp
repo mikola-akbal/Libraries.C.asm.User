@@ -89,21 +89,12 @@ proc
 	readonly int32 Протокол
 )
 {
-	семья = Семья;
-
-	тип = Тип;
-
-	протокол = Протокол;
-
-
-
-
 	Описатель =
 	Framework::socket
 	(
-		семья,			// [in] int af
-		тип,			// [in] int type
-		протокол		// [in] int protocol
+		Семья,			// [in] int af
+		Тип,			// [in] int type
+		Протокол		// [in] int protocol
 	);
 
 
@@ -499,7 +490,805 @@ proc
 	Сокет *
 	Соединившийся_Сокет =
 	new Сокет();
+
+
+
+
+	Соединившийся_Сокет->Описатель = Описатель_Соединившегося_Сокета;
+
+
+
+
+	return Соединившийся_Сокет;
 }
+
+
+
+
+proc
+Сокет::Отсоединить()
+{
+	if (Описатель == Недействительный_Описатель)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Описатель == Недействительный_Описатель";
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+
+
+
+	readonly
+	int
+	Результат =
+	Framework::shutdown
+	(
+		Описатель,		// [in] SOCKET s
+		SD_BOTH			// [in] int    how
+	);
+
+
+
+
+	if (Результат == 0)
+	{
+		// Успешно
+	}
+	else if (Результат == SOCKET_ERROR)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Ошибка в shutdown()";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+	else
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"shutdown() возвратила неожиданный результат";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Результат;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+}
+
+
+
+
+proc
+Сокет::Отправить
+(
+	readonly byte * readonly Буфер,
+	readonly uint32 Длина
+)
+{
+	if (Описатель == Недействительный_Описатель)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Описатель == Недействительный_Описатель";
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+	if (Буфер == null)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Буфер == null";
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+
+
+
+	// Отправлять нечего, считаем, что отправка совершена
+
+	if (Длина == 0)
+	{
+		return;
+	}
+
+
+
+
+	if (Длина > (uint32)0x7FFFFFFF)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Длина > 0x7FFFFFFF";
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+
+
+
+	// Один вызов send() может отправить лишь часть данных,
+	// поэтому отправляем всю порцию в цикле до конца данных
+
+	uint32 Смещение = 0;
+
+	while (true)
+	{
+		// Осталось байт для отправки
+
+		readonly uint32 Осталось = Длина - Смещение;
+
+
+
+
+		readonly
+		int
+		Результат =
+		Framework::send
+		(
+			Описатель,									// [in] SOCKET     s
+			(readonly char *)(Буфер + Смещение),		// [in] const char *buf
+			Осталось,									// [in] int        len
+			0											// [in] int        flags
+		);
+
+
+
+
+		if (Результат == SOCKET_ERROR)
+		{
+			Исключение_Сокета Исключение_Сокета;
+
+			Исключение_Сокета.Сообщение = L"Ошибка в send()";
+
+			Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+			Исключение_Сокета.Параметры_Указатели[0] = this;
+
+			Исключение_Сокета.Параметры_Указатели[1] = Буфер;
+
+			Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+			Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+			Исключение_Сокета.Параметры_Uint64[1] = Смещение;
+
+			Исключение_Сокета.Параметры_Uint64[2] = Осталось;
+
+			Исключение_Сокета.Файл = __FILEW__;
+
+			Исключение_Сокета.Номер_Строки = __LINE__;
+
+			throw Исключение_Сокета;
+		}
+
+		if (Результат < 0)
+		{
+			Исключение_Сокета Исключение_Сокета;
+
+			Исключение_Сокета.Сообщение = L"send() возвратила отрицательное количество отправленных байт";
+
+			Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+			Исключение_Сокета.Параметры_Указатели[0] = this;
+
+			Исключение_Сокета.Параметры_Указатели[1] = Буфер;
+
+			Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+			Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+			Исключение_Сокета.Параметры_Uint64[1] = Смещение;
+
+			Исключение_Сокета.Параметры_Uint64[2] = Осталось;
+
+			Исключение_Сокета.Параметры_Uint64[3] = (uint64)(int64)Результат;
+
+			Исключение_Сокета.Файл = __FILEW__;
+
+			Исключение_Сокета.Номер_Строки = __LINE__;
+
+			throw Исключение_Сокета;
+		}
+
+
+
+
+		// Отправлено 0 байт? Это может быть бесконечный цикл.
+
+		if (Результат == 0)
+		{
+			Исключение_Сокета Исключение_Сокета;
+
+			Исключение_Сокета.Сообщение = L"send() отправила 0 байт - это может быть бесконечный цикл";
+
+			Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+			Исключение_Сокета.Параметры_Указатели[0] = this;
+
+			Исключение_Сокета.Параметры_Указатели[1] = Буфер;
+
+			Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+			Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+			Исключение_Сокета.Параметры_Uint64[1] = Смещение;
+
+			Исключение_Сокета.Параметры_Uint64[2] = Осталось;
+
+			Исключение_Сокета.Файл = __FILEW__;
+
+			Исключение_Сокета.Номер_Строки = __LINE__;
+
+			throw Исключение_Сокета;
+		}
+
+
+
+
+		// Отправлено больше, чем просили?
+
+		if ((uint32)Результат > Осталось)
+		{
+			Исключение_Сокета Исключение_Сокета;
+
+			Исключение_Сокета.Сообщение = L"send() отправила больше, чем просили?";
+
+			Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+			Исключение_Сокета.Параметры_Указатели[0] = this;
+
+			Исключение_Сокета.Параметры_Указатели[1] = Буфер;
+
+			Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+			Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+			Исключение_Сокета.Параметры_Uint64[1] = Смещение;
+
+			Исключение_Сокета.Параметры_Uint64[2] = Осталось;
+
+			Исключение_Сокета.Параметры_Uint64[3] = (uint32)Результат;
+
+			Исключение_Сокета.Файл = __FILEW__;
+
+			Исключение_Сокета.Номер_Строки = __LINE__;
+
+			throw Исключение_Сокета;
+		}
+
+
+
+
+		// Отправлено корректное количество байт
+
+
+
+
+		Смещение += Результат;
+
+
+
+
+		// Если Смещение указывает чётко на границу массива - всё отправлено
+
+		if (Смещение == Длина)
+		{
+			// Отправка закончена
+
+			break;
+		}
+
+
+
+
+		// Не должно быть, но, на всякий случай, проверяем выход за границу массива
+
+		if (Смещение > Длина)
+		{
+			Исключение_Сокета Исключение_Сокета;
+
+			Исключение_Сокета.Сообщение = L"Смещение > Длина";
+
+			Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+			Исключение_Сокета.Параметры_Указатели[0] = this;
+
+			Исключение_Сокета.Параметры_Указатели[1] = Буфер;
+
+			Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+			Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+			Исключение_Сокета.Параметры_Uint64[1] = Смещение;
+
+			Исключение_Сокета.Параметры_Uint64[2] = Осталось;
+
+			Исключение_Сокета.Параметры_Uint64[3] = (uint32)Результат;
+
+			Исключение_Сокета.Файл = __FILEW__;
+
+			Исключение_Сокета.Номер_Строки = __LINE__;
+
+			throw Исключение_Сокета;
+		}
+	}
+}
+
+
+
+
+uint32
+Сокет::Принять
+(
+	byte * readonly Буфер,
+	readonly uint32 Длина
+)
+{
+	if (Описатель == Недействительный_Описатель)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Описатель == Недействительный_Описатель";
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+	if (Буфер == null)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Буфер == null";
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+	if (Длина == 0)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Длина == 0";
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+	if (Длина > (uint32)0x7FFFFFFF)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Длина > 0x7FFFFFFF";
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+
+
+
+	readonly
+	int
+	Результат =
+	Framework::recv
+	(
+		Описатель,			// [in]  SOCKET s
+		(char *)Буфер,		// [out] char   *buf
+		Длина,				// [in]  int    len
+		0					// [in]  int    flags
+	);
+
+
+
+
+	// If the connection has been gracefully closed, the return value is zero
+
+	if (Результат == 0)
+	{
+		Соединение_Закрыто Соединение_Закрыто;
+
+		Соединение_Закрыто.Файл = __FILEW__;
+
+		Соединение_Закрыто.Номер_Строки = __LINE__;
+
+		throw Соединение_Закрыто;
+	}
+
+	if (Результат == SOCKET_ERROR)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Ошибка в recv()";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = Буфер;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+	if (Результат < 0)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"recv() возвратила отрицательное количество полученных байт";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = Буфер;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+		Исключение_Сокета.Параметры_Uint64[3] = (uint64)(int64)Результат;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+
+
+
+	// Получено больше, чем длина буфера?
+
+	if ((uint32)Результат > Длина)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"recv() получила больше, чем длина буфера?";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = Буфер;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+		Исключение_Сокета.Параметры_Uint64[3] = (uint32)Результат;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+
+
+
+	return (uint32)Результат;
+}
+
+
+
+
+proc
+Сокет::Отправить
+(
+	readonly uint32 Адрес,
+	readonly uint16 Порт,
+	readonly byte * readonly Датаграмма,
+	readonly uint32 Длина
+)
+{
+	if (Описатель == Недействительный_Описатель)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Описатель == Недействительный_Описатель";
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+	if (Датаграмма == null)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Датаграмма == null";
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+	if (Длина > (uint32)0x7FFFFFFF)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Длина > 0x7FFFFFFF";
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+
+
+
+	struct
+	Framework::sockaddr_in
+	Sockaddr_In;
+
+	Память::Обнулить(&Sockaddr_In, length(Sockaddr_In));
+
+	Sockaddr_In.sin_family = AF_INET;
+
+	Sockaddr_In.sin_addr.S_un.S_addr = Строка::Преобразование::Порядок_Байтов::Поменять_На_Обратный(Адрес);
+
+	Sockaddr_In.sin_port = Строка::Преобразование::Порядок_Байтов::Поменять_На_Обратный(Порт);
+
+
+
+
+	readonly
+	int
+	Результат =
+	Framework::sendto
+	(
+		Описатель,										// [in] SOCKET         s
+		(readonly char *)Датаграмма,					// [in] const char     *buf
+		Длина,											// [in] int            len
+		0,												// [in] int            flags
+		(struct Framework::sockaddr *)&Sockaddr_In,		// [in] const sockaddr *to
+		length(Sockaddr_In)								// [in] int            tolen
+	);
+
+
+
+
+	if (Результат == SOCKET_ERROR)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Ошибка в sendto()";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = Датаграмма;
+
+		Исключение_Сокета.Параметры_Указатели[2] = &Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+	if (Результат < 0)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"sendto() возвратила отрицательное количество отправленных байт";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = Датаграмма;
+
+		Исключение_Сокета.Параметры_Указатели[2] = &Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+		Исключение_Сокета.Параметры_Uint64[3] = (uint64)(int64)Результат;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+
+
+
+	// Считаем, что при отправке датаграммы она должна отправится полностью
+	// Иначе нарушается структура данных датаграммы
+
+	if ((uint32)Результат != Длина)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"sendto() отправила количество байт, отличающееся от указанного";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = Датаграмма;
+
+		Исключение_Сокета.Параметры_Указатели[2] = &Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+		Исключение_Сокета.Параметры_Uint64[3] = (uint32)Результат;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+
+
+
+	// Отправлена датаграмма с указанной длиной
+}
+
+
+
+
+bool
+Сокет::Принять
+(
+	uint32 * Адрес,
+	uint16 * Порт,
+	byte * Датаграмма,
+	uint32 * Длина
+)
+{
+	socket = socket_swap_handle(socket);
+
+	struct Framework::sockaddr_in from;
+	int from_length = length(from);
+
+
+
+
+	int
+	Результат =
+	Framework::recvfrom
+	(
+		socket,
+		(char *)Датаграмма,
+		*Длина,
+		0,
+		(struct Framework::sockaddr *)&from,
+		&from_length
+	);
+
+
+
+
+	if(Результат == SOCKET_ERROR){
+		int last_error = Framework::WSAGetLastError();
+
+		/* Usual errors - don't report */
+
+		/* Message was too large for buffer and was truncated */
+		if(last_error == WSAEMSGSIZE) return false;
+		/* Blocking operation was interrupted */
+		if(last_error == WSAEINTR) return false;
+		/* The network subsystem has failed */
+		//if(last_error == WSAENETDOWN) return false;
+		/* The socket has been shut down */
+		//if(last_error == WSAESHUTDOWN) return false;
+		/* Connection was forcibly closed by the remote host */
+		//if(last_error == WSAECONNRESET) return false;
+
+		error_wsa();
+		error("socket_receive_from() - error in Framework::recvfrom()");
+		return false;
+	}
+
+	/* Only IPv4 must arrive */
+
+	if(from_length != length(from)){
+		error("socket_receive_from() - strange: packet with different \"from_length\" came. from_length = ", from_length);
+		return false;
+	}
+
+	if(from.sin_family != AF_INET){
+		error("socket_receive_from() - strange: packet with different Адрес family came. sin_family = ", from.sin_family);
+		return false;
+	}
+
+	*Длина = Результат;
+	*Адрес = from.sin_addr.S_un.S_addr;
+	*Порт = from.sin_port;
+	return true;
+}
+
 
 
 
@@ -507,195 +1296,9 @@ proc
 namespace Сокет_Prev
 {
 
-	bool
-	socket_disconnect(Описатель_Сокета socket) {
-		socket = socket_swap_handle(socket);
-
-		int Результат =
-		Framework::shutdown
-		(
-			(Framework::SOCKET)socket,
-			SD_BOTH
-		);
-
-		if(Результат == 0)
-		{
-			return true;
-		}
-
-		if (Результат == SOCKET_ERROR)
-		{
-			error_wsa();
-			error(L"socket_disconnect() - Ошибка при вызове Framework::shutdown()");
-
-			return false;
-		}
-
-		error_wsa();
-		error(L"socket_disconnect() - Ошибка при вызове Framework::shutdown() - unknown code");
-
-		return false;
-	}
-
-
-
-
-
-	bool
-	socket_send(Описатель_Сокета socket, readonly byte * data, readonly uint32 Length) {
-		socket = socket_swap_handle(socket);
-
-		// Отправлять нечего, считаем, что отправка совершена
-		if(Length == 0)
-		{
-			return true;
-		}
-
-		if(Length > 0x7FFFFFFF)
-		{
-			error("socket_send() - Length слишком велико. Length = ", Length);
-			return false;
-		}
-
-
-
-
-		// Framework::send() может отправить лишь часть данных, поэтому отправляем всю порцию в цикле до конца данных
-		uint32 Смещение = 0;
-
-		while(true){
-			// Осталось байт для отправки
-			uint32 Осталось = Length - Смещение;
-
-			int Результат =
-			Framework::send
-			(
-				(Framework::SOCKET)socket,
-				(char *)(data + Смещение),
-				Осталось,
-				0
-			);
-
-			if(Результат == SOCKET_ERROR)
-			{
-				error_wsa();
-				error("socket_send() - ошибка в Framework::send()");
-				return false;
-			}
-
-			if (Результат < 0)
-			{
-				error_wsa();
-				error("socket_send() - ошибка в Framework::send(): Результат < 0. Результат = ", Результат);
-				return false;
-			}
-
-			// Отправлено 0 байт? Это может быть бесконечный цикл.
-			if (Результат == 0)
-			{
-				error_wsa();
-				error("socket_send() - ошибка в Framework::send(): Результат == 0.");
-				return false;
-			}
-
-			// Отправлено больше, чем просили?
-			if ((uint32)Результат > Осталось)
-			{
-				error_wsa();
-				error("socket_send() - ошибка в Framework::send(): Отправлено больше, чем просили.");
-				return false;
-			}
-
-
-
-
-			Смещение += Результат;
-
-			if(Смещение >= Length)
-			{
-				break;
-			}
-		}
-
-		return true;
-	}
-
-
-
-
-	bool
-	socket_receive(Описатель_Сокета socket, byte * buffer, uint32 * Length) {
-		socket = socket_swap_handle(socket);
-
-		if (buffer == null)
-		{
-			error("socket_receive() - buffer == null");
-			return false;
-		}
-
-		if (Length == null)
-		{
-			error("socket_receive() - Length == null");
-			return false;
-		}
-
-		if (*Length == 0)
-		{
-			error("socket_receive() - *Length == 0");
-			return false;
-		}
-
-		if (*Length > 0x7FFFFFFF)
-		{
-			error("socket_receive() - *Length слишком велико. *Length = ", *Length);
-			return false;
-		}
-
-
-
-
-		int Результат =
-		Framework::recv
-		(
-			(Framework::SOCKET)socket,
-			(char *)buffer,
-			*Length,
-			0
-		);
-
-		// If the connection has been gracefully closed, the return value is zero.
-		if(Результат == 0)
-		{
-			return false;
-		}
-
-		if (Результат == SOCKET_ERROR)
-		{
-			error_wsa();
-			error("socket_receive() - ошибка в Framework::recv()");
-			return false;
-		}
-
-		if (Результат < 0)
-		{
-			error_wsa();
-			error("socket_receive() - ошибка в Framework::recv(): Результат < 0. Результат = ", Результат);
-			return false;
-		}
-
-
-
-
-		*Length = Результат;
-
-		return true;
-	}
-
-
-
 
 	proc
-	socket_get_local_address_and_port(Описатель_Сокета socket, uint32 * Адрес, uint16 * Порт)
+	socket_get_local_Адрес_and_port(Описатель_Сокета socket, uint32 * Адрес, uint16 * Порт)
 	{
 		struct Framework::sockaddr_in Sockaddr_In;
 		int Длина = length(Sockaddr_In);
@@ -713,7 +1316,7 @@ namespace Сокет_Prev
 		{
 			if (Sockaddr_In.sin_family != AF_INET)
 			{
-				throw "socket_get_local_address_and_port() - Реализовано только для IPv4";
+				throw "socket_get_local_Адрес_and_port() - Реализовано только для IPv4";
 			}
 
 			*Адрес = Sockaddr_In.sin_addr.S_un.S_addr;
@@ -726,11 +1329,11 @@ namespace Сокет_Prev
 		else if (Результат == SOCKET_ERROR)
 		{
 			error_wsa();
-			throw "socket_get_local_address_and_port() - SOCKET_ERROR";
+			throw "socket_get_local_Адрес_and_port() - SOCKET_ERROR";
 		}
 		else
 		{
-			throw "socket_get_local_address_and_port() - неизвестный результат";
+			throw "socket_get_local_Адрес_and_port() - неизвестный результат";
 		}
 	}
 
@@ -738,7 +1341,7 @@ namespace Сокет_Prev
 
 
 	proc
-	socket_get_remote_address_and_port(Описатель_Сокета socket, uint32 * Адрес, uint16 * Порт)
+	socket_get_remote_Адрес_and_port(Описатель_Сокета socket, uint32 * Адрес, uint16 * Порт)
 	{
 		struct Framework::sockaddr_in Sockaddr_In;
 		int Длина = length(Sockaddr_In);
@@ -756,7 +1359,7 @@ namespace Сокет_Prev
 		{
 			if (Sockaddr_In.sin_family != AF_INET)
 			{
-				throw "socket_get_remote_address_and_port() - Реализовано только для IPv4";
+				throw "socket_get_remote_Адрес_and_port() - Реализовано только для IPv4";
 			}
 
 			*Адрес = Sockaddr_In.sin_addr.S_un.S_addr;
@@ -769,49 +1372,12 @@ namespace Сокет_Prev
 		else if (Результат == SOCKET_ERROR)
 		{
 			error_wsa();
-			throw "socket_get_remote_address_and_port() - SOCKET_ERROR";
+			throw "socket_get_remote_Адрес_and_port() - SOCKET_ERROR";
 		}
 		else
 		{
-			throw "socket_get_remote_address_and_port() - неизвестный результат";
+			throw "socket_get_remote_Адрес_and_port() - неизвестный результат";
 		}
-	}
-
-
-
-
-	bool
-	socket_send_to(Описатель_Сокета socket, readonly uint32 address, readonly uint16 port, readonly byte * datagram, readonly uint32 Length){
-		socket = socket_swap_handle(socket);
-
-		struct Framework::sockaddr_in to;
-		to.sin_family = AF_INET;
-		to.sin_addr.S_un.S_addr = address;
-		to.sin_port = port;
-		*(uint64 *)to.sin_zero = 0;
-
-		int
-		result =
-		Framework::sendto
-		(
-			(Framework::SOCKET)socket,
-			(readonly char *)datagram,
-			Length,
-			0,
-			(struct Framework::sockaddr *)&to, length(to)
-		);
-
-		if(result == Length) return true;
-
-		if(result == SOCKET_ERROR){
-			error_wsa();
-			error("socket_send_to() - error in Framework::sendto()");
-			return false;
-		}
-
-		error("socket_send_to() - Framework::sendto() - bytes sent and requested are different. sent = ", result);
-		error("socket_send_to() - requested = ", Length);
-		return false;
 	}
 
 
@@ -819,70 +1385,7 @@ namespace Сокет_Prev
 
 
 	bool
-	socket_receive_from(Описатель_Сокета socket, uint32 * address, uint16 * port, byte * datagram, uint32 * Length)
-	{
-		socket = socket_swap_handle(socket);
-
-		struct Framework::sockaddr_in from;
-		int from_length = length(from);
-
-		int
-		result =
-		Framework::recvfrom
-		(
-			(Framework::SOCKET)socket,
-			(char *)datagram,
-			*Length,
-			0,
-			(struct Framework::sockaddr *)&from,
-			&from_length
-		);
-
-		if(result == SOCKET_ERROR){
-			int last_error = Framework::WSAGetLastError();
-
-			/* Usual errors - don't report */
-
-			/* Message was too large for buffer and was truncated */
-			if(last_error == WSAEMSGSIZE) return false;
-			/* Blocking operation was interrupted */
-			if(last_error == WSAEINTR) return false;
-			/* The network subsystem has failed */
-			//if(last_error == WSAENETDOWN) return false;
-			/* The socket has been shut down */
-			//if(last_error == WSAESHUTDOWN) return false;
-			/* Connection was forcibly closed by the remote host */
-			//if(last_error == WSAECONNRESET) return false;
-
-			error_wsa();
-			error("socket_receive_from() - error in Framework::recvfrom()");
-			return false;
-		}
-
-		/* Only IPv4 must arrive */
-
-		if(from_length != length(from)){
-			error("socket_receive_from() - strange: packet with different \"from_length\" came. from_length = ", from_length);
-			return false;
-		}
-
-		if(from.sin_family != AF_INET){
-			error("socket_receive_from() - strange: packet with different address family came. sin_family = ", from.sin_family);
-			return false;
-		}
-
-		*Length = result;
-		*address = from.sin_addr.S_un.S_addr;
-		*port = from.sin_port;
-		return true;
-	}
-
-
-
-
-
-	bool
-	string_to_address(readonly char * string, uint32 * address){
+	string_to_Адрес(readonly char * string, uint32 * Адрес){
 		readonly uint buffer_length = 5;
 		char buffer[buffer_length];
 
@@ -893,20 +1396,20 @@ namespace Сокет_Prev
 
 			if(!dot_end) return false;
 
-			uint Length = dot_end - string;
-			if(Length == 0 || Length > 3) return false;
+			uint Длина = dot_end - string;
+			if(Длина == 0 || Длина > 3) return false;
 
-			for(uint i = 0; i < Length; i++){
+			for(uint i = 0; i < Длина; i++){
 				char character = string[i];
 				if(!Framework::isdigit(character)) return false;
 				buffer[i] = character;
 			}
-			buffer[Length] = 0;
+			buffer[Длина] = 0;
 
 			int number = Framework::atoi(buffer);
 			if(number > 255) return false;
 
-			*((uint8 *)address + index) = (uint8)number;
+			*((uint8 *)Адрес + index) = (uint8)number;
 
 			string = dot_end + 1;
 		}
@@ -919,7 +1422,7 @@ namespace Сокет_Prev
 
 
 	bool
-	address_to_string(readonly uint32 address, char * string, readonly uint string_buffer_length){
+	Адрес_to_string(readonly uint32 Адрес, char * string, readonly uint string_buffer_length){
 		if(string_buffer_length == 0) return false;
 
 		string[0] = 0;
@@ -928,18 +1431,18 @@ namespace Сокет_Prev
 		char buffer[buffer_length];
 
 		for(uint index = 0; index < 4; index++){
-			uint8 current = *((uint8 *)&address + index);
+			uint8 current = *((uint8 *)&Адрес + index);
 			Framework::_itoa(current, buffer, 10);
 			buffer[buffer_length - 1] = 0;
 
 			if(!char_append(string, string_buffer_length, buffer)){
-				error("address_to_string(char *) - error in char_append() - 1");
+				error("Адрес_to_string(char *) - error in char_append() - 1");
 				return false;
 			}
 
 			if(index != 3){
 				if(!char_append(string, string_buffer_length, ".")){
-					error("address_to_string(char *) - error in char_append() - 2");
+					error("Адрес_to_string(char *) - error in char_append() - 2");
 					return false;
 				}
 			}
@@ -953,7 +1456,7 @@ namespace Сокет_Prev
 
 
 	bool
-	string_to_port(readonly char * string, uint16 * port){
+	string_to_port(readonly char * string, uint16 * Порт){
 		uint string_length = Framework::strlen(string);
 
 		if(string_length == 0 || string_length > 5) return false;
@@ -962,7 +1465,7 @@ namespace Сокет_Prev
 		int number = Framework::atoi(string);
 		if(number > 65535) return false;
 
-		*port = swap16((uint16)number);
+		*Порт = swap16((uint16)number);
 		return true;
 	}
 
@@ -971,13 +1474,13 @@ namespace Сокет_Prev
 
 
 	bool
-	port_to_string(readonly uint16 port, char * string, readonly uint string_buffer_length){
+	port_to_string(readonly uint16 Порт, char * string, readonly uint string_buffer_length){
 		if(string_buffer_length < 6){
 			error("port_to_string(char *) - string_buffer_length can be not enough for conversion. string_buffer_length = ", string_buffer_length);
 			return false;
 		}
 
-		Framework::_itoa(swap16(port), string, 10);
+		Framework::_itoa(swap16(Порт), string, 10);
 		string[string_buffer_length - 1] = 0;
 
 		return true;
@@ -988,7 +1491,7 @@ namespace Сокет_Prev
 
 
 	bool
-	string_to_address(readonly wchar_t * string, uint32 * address){
+	string_to_Адрес(readonly wchar_t * string, uint32 * Адрес){
 		readonly uint buffer_length = 5;
 		wchar_t buffer[buffer_length];
 
@@ -999,20 +1502,20 @@ namespace Сокет_Prev
 
 			if(!dot_end) return false;
 
-			uint Length = dot_end - string;
-			if(Length == 0 || Length > 3) return false;
+			uint Длина = dot_end - string;
+			if(Длина == 0 || Длина > 3) return false;
 
-			for(uint i = 0; i < Length; i++){
+			for(uint i = 0; i < Длина; i++){
 				wchar_t character = string[i];
 				if(!Framework::iswdigit(character)) return false;
 				buffer[i] = character;
 			}
-			buffer[Length] = 0;
+			buffer[Длина] = 0;
 
 			int number = Framework::_wtoi(buffer);
 			if(number > 255) return false;
 
-			*((uint8 *)address + index) = (uint8)number;
+			*((uint8 *)Адрес + index) = (uint8)number;
 
 			string = dot_end + 1;
 		}
@@ -1025,7 +1528,7 @@ namespace Сокет_Prev
 
 
 	bool
-	address_to_string(readonly uint32 address, wchar_t * string, readonly uint string_buffer_length){
+	Адрес_to_string(readonly uint32 Адрес, wchar_t * string, readonly uint string_buffer_length){
 		if(string_buffer_length == 0) return false;
 
 		string[0] = 0;
@@ -1034,18 +1537,18 @@ namespace Сокет_Prev
 		wchar_t buffer[buffer_length];
 
 		for(uint index = 0; index < 4; index++){
-			uint8 current = *((uint8 *)&address + index);
+			uint8 current = *((uint8 *)&Адрес + index);
 			Framework::_itow(current, buffer, 10);
 			buffer[buffer_length - 1] = 0;
 
 			if(!wchar_t_append(string, string_buffer_length, buffer)){
-				error("address_to_string(wchar_t *) - error in wchar_t_append() - 1");
+				error("Адрес_to_string(wchar_t *) - error in wchar_t_append() - 1");
 				return false;
 			}
 
 			if(index != 3){
 				if(!wchar_t_append(string, string_buffer_length, L".")){
-					error("address_to_string(wchar_t *) - error in wchar_t_append() - 2");
+					error("Адрес_to_string(wchar_t *) - error in wchar_t_append() - 2");
 					return false;
 				}
 			}
@@ -1059,7 +1562,7 @@ namespace Сокет_Prev
 
 
 	bool
-	string_to_port(readonly wchar_t * string, uint16 * port){
+	string_to_port(readonly wchar_t * string, uint16 * Порт){
 		uint string_length = Framework::wcslen(string);
 
 		if(string_length == 0 || string_length > 5) return false;
@@ -1068,7 +1571,7 @@ namespace Сокет_Prev
 		int number = Framework::_wtoi(string);
 		if(number > 65535) return false;
 
-		*port = swap16((uint16)number);
+		*Порт = swap16((uint16)number);
 		return true;
 	}
 
@@ -1077,13 +1580,13 @@ namespace Сокет_Prev
 
 
 	bool
-	port_to_string(readonly uint16 port, wchar_t * string, readonly uint string_buffer_length){
+	port_to_string(readonly uint16 Порт, wchar_t * string, readonly uint string_buffer_length){
 		if(string_buffer_length < 6){
 			error("port_to_string(wchar_t *) - string_buffer_length can be not enough for conversion. string_buffer_length = ", string_buffer_length);
 			return false;
 		}
 
-		Framework::_itow(swap16(port), string, 10);
+		Framework::_itow(swap16(Порт), string, 10);
 		string[string_buffer_length - 1] = 0;
 
 		return true;
@@ -1105,8 +1608,8 @@ namespace Сокет_Prev
 		if(initialized) return true;
 
 		Framework::WSADATA wsadata;
-		int wsa_result = Framework::WSAStartup(0x0202, &wsadata);
-		if(wsa_result == 0){
+		int wsa_Результат = Framework::WSAStartup(0x0202, &wsadata);
+		if(wsa_Результат == 0){
 			initialized = true;
 			return true;
 		}
@@ -1125,8 +1628,8 @@ namespace Сокет_Prev
 	{
 		if(!initialized) return true;
 
-		int wsa_result = Framework::WSACleanup();
-		if(wsa_result == 0){
+		int wsa_Результат = Framework::WSACleanup();
+		if(wsa_Результат == 0){
 			initialized = false;
 			return true;
 		}

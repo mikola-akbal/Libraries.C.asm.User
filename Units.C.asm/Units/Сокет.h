@@ -31,6 +31,22 @@ class Сокет
 
 
 	/// <summary>
+	/// Исключение, выбрасываемое в случае закрытия соединения
+	/// </summary>
+	public:
+	class
+	Соединение_Закрыто : public Исключение_Сокета
+	{
+		public: Соединение_Закрыто() : Исключение_Сокета()
+		{
+			Имя_Типа = L"Соединение_Закрыто";
+		}
+	};
+
+
+
+
+	/// <summary>
 	/// Семья сокета
 	/// </summary>
 	public:
@@ -71,16 +87,6 @@ class Сокет
 		int32
 		IPv6 = 23;
 	};
-
-
-
-
-	/// <summary>
-	/// Семья сокета
-	/// </summary>
-	private:
-	int32
-	семья;
 
 
 
@@ -131,16 +137,6 @@ class Сокет
 
 
 	/// <summary>
-	/// Тип сокета
-	/// </summary>
-	private:
-	int32
-	тип;
-
-
-
-
-	/// <summary>
 	/// Протокол сокета
 	/// </summary>
 	public:
@@ -181,16 +177,6 @@ class Сокет
 		int32
 		UDP = 17;
 	};
-
-
-
-
-	/// <summary>
-	/// Протокол сокета
-	/// </summary>
-	private:
-	int32
-	протокол;
 
 
 
@@ -341,6 +327,9 @@ class Сокет
 
 
 
+	/// <summary>
+	/// Помещает сокет в состояние прослушивания входящих соединений
+	/// </summary>
 	public:
 	proc
 	Прослушивать_Входящие_Соединения
@@ -351,9 +340,81 @@ class Сокет
 
 
 
+	/// <summary>
+	/// Принимает входящее соединение
+	/// </summary>
 	public:
 	Сокет *
 	Принять_Входящее_Соединение();
+
+
+
+
+	/// <summary>
+	/// Отсоединяет соединённый сокет
+	/// </summary>
+	public:
+	proc
+	Отсоединить();
+
+
+
+
+	/// <summary>
+	/// Отправляет данные в соединённый сокет
+	/// </summary>
+	/// 
+	/// <param name="Буфер">Указатель на буфер с данными</param>
+	/// <param name="Длина">Длина данных в байтах</param>
+	public:
+	proc
+	Отправить
+	(
+		readonly byte * readonly Буфер,
+		readonly uint32 Длина
+	);
+
+
+
+
+	/// <summary>
+	/// Принимает данные из соединённого сокета
+	/// </summary>
+	/// 
+	/// <param name="Буфер">Буфер, в который записываются принимаемые данные</param>
+	/// <param name="Длина">Длина буфера в байтах</param>
+	/// 
+	/// <returns>
+	/// Количество принятых байт
+	/// </returns>
+	public:
+	uint32
+	Принять
+	(
+		byte * readonly Буфер,
+		readonly uint32 Длина
+	);
+
+
+
+
+	/// <summary>
+	/// Отправляет указанному адресу IPv4 и порту датаграмму
+	/// </summary>
+	/// 
+	/// <param name="Адрес">Адрес IPv4, обычный порядок байтов</param>
+	/// <param name="Порт">Порт, обычный порядок байтов</param>
+	/// <param name="Датаграмма">Указатель на буфер, содержащий датаграмму</param>
+	/// <param name="Длина">Длина датаграммы в байтах</param>
+	public:
+	proc
+	Отправить
+	(
+		readonly uint32 Адрес,
+		readonly uint16 Порт,
+		readonly byte * readonly Датаграмма,
+		readonly uint32 Длина
+	);
 };
 
 
@@ -366,39 +427,10 @@ namespace Сокет_Prev
 {
 
 
-	/// <summary>
-	/// Помещает сокет в состояние прослушивания (ожидания входящих соединений)
-	/// </summary>
-	proc
-	Прослушивать
-	(
-		Описатель_Сокета Описатель_Сокета,
-		readonly uint32 Максимальная_Длина_Очереди_Входящих_Подключений
-	);
-
-
-
-
 	/* Address and port - network byte order, everywhere */
 
 	/* Following functions are for IPv4 only */
 
-	// address и port должны передаваться в сетевом порядке
-	bool socket_bind(Описатель_Сокета socket, readonly uint32 address, readonly uint16 port);
-
-	bool socket_listen(Описатель_Сокета socket, readonly uint32 back_log);
-
-	// Возвращает описатель сокета или null в случае ошибки
-	Описатель_Сокета socket_accept(Описатель_Сокета socket);
-
-	bool socket_disconnect(Описатель_Сокета socket);
-
-	// TCP send
-	bool socket_send(Описатель_Сокета socket, readonly byte * data, readonly uint32 Length);
-
-	// TCP receive
-	// Length - на входе длина буфера, на выходе - количество полученных байт
-	bool socket_receive(Описатель_Сокета socket, byte * buffer, uint32 * Length);
 
 	// Получает локальный адрес и порт
 	// Только IPv4
