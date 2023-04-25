@@ -415,14 +415,183 @@ class Сокет
 		readonly byte * readonly Датаграмма,
 		readonly uint32 Длина
 	);
+
+
+
+
+	/// <summary>
+	/// Принимает датаграмму
+	/// </summary>
+	/// 
+	/// <param name="Адрес">
+	/// Указатель на uint32, в котором будет сохранён адрес IPv4, от которого пришла датаграмма.
+	/// Обычный порядок байтов.
+	/// Может быть равен null.
+	/// </param>
+	/// 
+	/// <param name="Порт">
+	/// Указатель на uint16, в котором будет сохранён порт, от которого пришла датаграмма.
+	/// Обычный порядок байтов.
+	/// Может быть равен null.
+	/// </param>
+	/// 
+	/// <param name="Датаграмма">Указатель на буфер, принимающий датаграмму</param>
+	/// <param name="Длина">Длина буфера датаграммы в байтах</param>
+	/// 
+	/// <returns>
+	/// Длина полученной датаграммы
+	/// </returns>
+	uint32
+	Принять
+	(
+		uint32 * readonly Адрес,
+		uint16 * readonly Порт,
+		byte * readonly Датаграмма,
+		readonly uint32 Длина
+	);
+
+
+
+
+	/// <summary>
+	/// Получает локальный адрес IPv4 и порт
+	/// </summary>
+	/// 
+	/// <param name="Адрес">
+	/// Указатель на uint32, в котором будет сохранён локальный адрес IPv4.
+	/// Обычный порядок байтов.
+	/// Может быть равен null.
+	/// </param>
+	/// 
+	/// <param name="Порт">
+	/// Указатель на uint16, в котором будет сохранён локальный порт.
+	/// Обычный порядок байтов.
+	/// Может быть равен null.
+	/// </param>
+	proc
+	Получить_Локальный_Адрес_И_Порт
+	(
+		uint32 * readonly Адрес,
+		uint16 * readonly Порт
+	);
+
+
+
+
+	/// <summary>
+	/// Получает удалённый адрес IPv4 и порт соединённого сокета
+	/// </summary>
+	/// 
+	/// <param name="Адрес">
+	/// Указатель на uint32, в котором будет сохранён удалённый адрес IPv4.
+	/// Обычный порядок байтов.
+	/// Может быть равен null.
+	/// </param>
+	/// 
+	/// <param name="Порт">
+	/// Указатель на uint16, в котором будет сохранён удалённый порт.
+	/// Обычный порядок байтов.
+	/// Может быть равен null.
+	/// </param>
+	proc
+	Получить_Удалённый_Адрес_И_Порт
+	(
+		uint32 * readonly Адрес,
+		uint16 * readonly Порт
+	);
 };
 
 
 
 
 /// <summary>
-/// Сокет
+/// Строка
 /// </summary>
+namespace Строка
+{
+	/// <summary>
+	/// Преобразование строки
+	/// </summary>
+	namespace Преобразование
+	{
+		/// <summary>
+		/// Преобразует строку в адрес IPv4
+		/// </summary>
+		/// 
+		/// <param name="Строка">Строка, которая будет преобразована в адрес IPv4</param>
+		/// 
+		/// <param name="Адрес">
+		/// Указатель на uint32, в котором будет сохранён адрес IPv4.
+		/// Обычный порядок байтов.
+		/// </param>
+		proc
+		Строка_В_Адрес
+		(
+			readonly ascii8 * readonly Строка,
+			uint32 * readonly Адрес
+		);
+
+
+
+
+		/// <summary>
+		/// Преобразует строку в адрес IPv4
+		/// </summary>
+		/// 
+		/// <param name="Строка">Строка, которая будет преобразована в адрес IPv4</param>
+		/// 
+		/// <param name="Адрес">
+		/// Указатель на uint32, в котором будет сохранён адрес IPv4.
+		/// Обычный порядок байтов.
+		/// </param>
+		proc
+		Строка_В_Адрес
+		(
+			readonly uni_16_le * readonly Строка,
+			uint32 * readonly Адрес
+		);
+
+
+
+
+		/// <summary>
+		/// Преобразует адрес IPv4 в строку
+		/// </summary>
+		/// 
+		/// <param name="Адрес">Адрес IPv4, который будет преобразован в строку</param>
+		/// <param name="Буфер">Буфер, в который будет помещена строка</param>
+		/// <param name="Длина_Буфера_В_Байтах">Длина буфера в байтах. Не меньше 16 байт.</param>
+		proc
+		Адрес_В_Строка
+		(
+			readonly uint32 Адрес,
+			ascii8 * readonly Буфер,
+			readonly uint Длина_Буфера_В_Байтах
+		);
+
+
+
+
+		/// <summary>
+		/// Преобразует адрес IPv4 в строку
+		/// </summary>
+		/// 
+		/// <param name="Адрес">Адрес IPv4, который будет преобразован в строку</param>
+		/// <param name="Буфер">Буфер, в который будет помещена строка</param>
+		/// <param name="Длина_Буфера_В_Символах">Длина буфера в символах. Не меньше 16 символов.</param>
+		proc
+		Адрес_В_Строка
+		(
+			readonly uint32 Адрес,
+			uni_16_le * readonly Буфер,
+			readonly uint Длина_Буфера_В_Символах
+		);
+	}
+}
+
+
+
+
 namespace Сокет_Prev
 {
 
@@ -432,16 +601,6 @@ namespace Сокет_Prev
 	/* Following functions are for IPv4 only */
 
 
-	// Получает локальный адрес и порт
-	// Только IPv4
-	proc socket_get_local_address_and_port(Описатель_Сокета socket, uint32 * Адрес, uint16 * Порт);
-
-	// Получает удалённый адрес и порт соединённого сокета
-	// Только IPv4
-	proc socket_get_remote_address_and_port(Описатель_Сокета socket, uint32 * Адрес, uint16 * Порт);
-
-	bool socket_send_to(Описатель_Сокета socket, readonly uint32 address, readonly uint16 port, readonly byte * datagram, readonly uint32 Length);
-	bool socket_receive_from(Описатель_Сокета socket, uint32 * address, uint16 * port, byte * datagram, uint32 * Length);
 
 	bool string_to_address(readonly char * string, uint32 * address);
 	bool address_to_string(readonly uint32 address, char * string, readonly uint string_buffer_length);

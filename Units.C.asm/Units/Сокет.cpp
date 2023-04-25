@@ -25,7 +25,32 @@ namespace Framework
 		#include <ws2tcpip.h>
 
 	#endif
+
+
+
+
+	#ifndef Ip2string_H
+
+		#define Ip2string_H
+
+		#include <ip2string.h>
+
+	#endif
 }
+
+
+
+
+/// <summary>
+/// То же, что STATUS_SUCCESS
+/// </summary>
+/// 
+/// <remarks>
+/// ntstatus.h:
+/// 
+/// #define STATUS_SUCCESS ((NTSTATUS)0x00000000L)
+/// </remarks>
+#define STATUS_SUCCESS_ (0)
 
 
 
@@ -1218,77 +1243,922 @@ proc
 
 
 
-bool
+uint32
 Сокет::Принять
 (
-	uint32 * Адрес,
-	uint16 * Порт,
-	byte * Датаграмма,
-	uint32 * Длина
+	uint32 * readonly Адрес,
+	uint16 * readonly Порт,
+	byte * readonly Датаграмма,
+	readonly uint32 Длина
 )
 {
-	socket = socket_swap_handle(socket);
+	if (Описатель == Недействительный_Описатель)
+	{
+		Исключение_Сокета Исключение_Сокета;
 
-	struct Framework::sockaddr_in from;
-	int from_length = length(from);
+		Исключение_Сокета.Сообщение = L"Описатель == Недействительный_Описатель";
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+	if (Датаграмма == null)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Датаграмма == null";
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+	if (Длина > (uint32)0x7FFFFFFF)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Длина > 0x7FFFFFFF";
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+
+
+
+	struct
+	Framework::sockaddr_in
+	Sockaddr_In;
 
 
 
 
 	int
+	Длина_Sockaddr_In =
+	length(Sockaddr_In);
+
+
+
+
+	readonly
+	int
 	Результат =
 	Framework::recvfrom
 	(
-		socket,
-		(char *)Датаграмма,
-		*Длина,
-		0,
-		(struct Framework::sockaddr *)&from,
-		&from_length
+		Описатель,										// [in]                SOCKET   s
+		(char *)Датаграмма,								// [out]               char     *buf
+		Длина,											// [in]                int      len
+		0,												// [in]                int      flags
+		(struct Framework::sockaddr *)&Sockaddr_In,		// [out]               sockaddr *from
+		&Длина_Sockaddr_In								// [in, out, optional] int      *fromlen
 	);
 
 
 
 
-	if(Результат == SOCKET_ERROR){
-		int last_error = Framework::WSAGetLastError();
+	if (Результат == SOCKET_ERROR)
+	{
+		Исключение_Сокета Исключение_Сокета;
 
-		/* Usual errors - don't report */
+		Исключение_Сокета.Сообщение = L"Ошибка в recvfrom()";
 
-		/* Message was too large for buffer and was truncated */
-		if(last_error == WSAEMSGSIZE) return false;
-		/* Blocking operation was interrupted */
-		if(last_error == WSAEINTR) return false;
-		/* The network subsystem has failed */
-		//if(last_error == WSAENETDOWN) return false;
-		/* The socket has been shut down */
-		//if(last_error == WSAESHUTDOWN) return false;
-		/* Connection was forcibly closed by the remote host */
-		//if(last_error == WSAECONNRESET) return false;
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
 
-		error_wsa();
-		error("socket_receive_from() - error in Framework::recvfrom()");
-		return false;
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = Датаграмма;
+
+		Исключение_Сокета.Параметры_Указатели[2] = &Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+		Исключение_Сокета.Параметры_Uint64[1] = Длина_Sockaddr_In;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
 	}
 
-	/* Only IPv4 must arrive */
+	if (Результат < 0)
+	{
+		Исключение_Сокета Исключение_Сокета;
 
-	if(from_length != length(from)){
-		error("socket_receive_from() - strange: packet with different \"from_length\" came. from_length = ", from_length);
-		return false;
+		Исключение_Сокета.Сообщение = L"recvfrom() возвратила отрицательное количество полученных байт";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = Датаграмма;
+
+		Исключение_Сокета.Параметры_Указатели[2] = &Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+		Исключение_Сокета.Параметры_Uint64[1] = Длина_Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint64[2] = (uint64)(int64)Результат;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
 	}
 
-	if(from.sin_family != AF_INET){
-		error("socket_receive_from() - strange: packet with different Адрес family came. sin_family = ", from.sin_family);
-		return false;
+
+
+
+	// Получено больше, чем длина буфера?
+
+	if ((uint32)Результат > Длина)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"recvfrom() получила больше, чем длина буфера?";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = Датаграмма;
+
+		Исключение_Сокета.Параметры_Указатели[2] = &Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+		Исключение_Сокета.Параметры_Uint64[1] = Длина_Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint64[2] = (uint32)Результат;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
 	}
 
-	*Длина = Результат;
-	*Адрес = from.sin_addr.S_un.S_addr;
-	*Порт = from.sin_port;
-	return true;
+
+
+
+	// Принимаем датаграммы только от адресов IPv4
+
+	if (Длина_Sockaddr_In != length(Sockaddr_In))
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Получена датаграмма не от адреса IPv4";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = Датаграмма;
+
+		Исключение_Сокета.Параметры_Указатели[2] = &Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+		Исключение_Сокета.Параметры_Uint64[1] = (uint32)Результат;
+
+		Исключение_Сокета.Параметры_Uint64[2] = Длина_Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint64[3] = length(Sockaddr_In);
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+	if (Sockaddr_In.sin_family != AF_INET)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Получена датаграмма не от адреса IPv4";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = Датаграмма;
+
+		Исключение_Сокета.Параметры_Указатели[2] = &Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина;
+
+		Исключение_Сокета.Параметры_Uint64[1] = (uint32)Результат;
+
+		Исключение_Сокета.Параметры_Uint64[2] = Длина_Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint64[3] = length(Sockaddr_In);
+
+		Исключение_Сокета.Параметры_Uint64[4] = Sockaddr_In.sin_family;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+
+
+
+	if (Адрес != null)
+	{
+		*Адрес = Строка::Преобразование::Порядок_Байтов::Поменять_На_Обратный((uint32)Sockaddr_In.sin_addr.S_un.S_addr);
+	}
+
+	if (Порт != null)
+	{
+		*Порт = Строка::Преобразование::Порядок_Байтов::Поменять_На_Обратный((uint16)Sockaddr_In.sin_port);
+	}
+
+
+
+
+	return (uint32)Результат;
 }
 
+
+
+
+proc
+Сокет::Получить_Локальный_Адрес_И_Порт
+(
+	uint32 * readonly Адрес,
+	uint16 * readonly Порт
+)
+{
+	if (Описатель == Недействительный_Описатель)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Описатель == Недействительный_Описатель";
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+
+
+
+	struct
+	Framework::sockaddr_in
+	Sockaddr_In;
+
+
+
+
+	int
+	Длина_Sockaddr_In =
+	length(Sockaddr_In);
+
+
+
+
+	readonly
+	int
+	Результат =
+	Framework::getsockname
+	(
+		Описатель,											// [in]      SOCKET   s
+		(struct Framework::sockaddr *)&Sockaddr_In,			// [out]     sockaddr *name
+		&Длина_Sockaddr_In									// [in, out] int      *namelen
+	);
+
+
+
+
+	// If no error occurs, getsockname() returns zero.
+	// Otherwise, a value of SOCKET_ERROR is returned.
+
+	if (Результат == SOCKET_ERROR)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Ошибка в getsockname()";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = &Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина_Sockaddr_In;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+	if (Результат != 0)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"getsockname() вернула неизвестный результат";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = &Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина_Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint64[1] = Результат;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+
+
+
+	// getsockname() вернула 0
+
+
+
+
+	if (Sockaddr_In.sin_family != AF_INET)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Этот метод работает только с IPv4";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = &Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина_Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint64[1] = Sockaddr_In.sin_family;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+
+
+
+	// Теперь всё в порядке
+
+
+
+
+	if (Адрес != null)
+	{
+		*Адрес = Строка::Преобразование::Порядок_Байтов::Поменять_На_Обратный((uint32)Sockaddr_In.sin_addr.S_un.S_addr);
+	}
+
+	if (Порт != null)
+	{
+		*Порт = Строка::Преобразование::Порядок_Байтов::Поменять_На_Обратный((uint16)Sockaddr_In.sin_port);
+	}
+}
+
+
+
+
+proc
+Сокет::Получить_Удалённый_Адрес_И_Порт
+(
+	uint32 * readonly Адрес,
+	uint16 * readonly Порт
+)
+{
+	if (Описатель == Недействительный_Описатель)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Описатель == Недействительный_Описатель";
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+
+
+
+	struct
+	Framework::sockaddr_in
+	Sockaddr_In;
+
+
+
+
+	int
+	Длина_Sockaddr_In =
+	length(Sockaddr_In);
+
+
+
+
+	readonly
+	int
+	Результат =
+	Framework::getpeername
+	(
+		Описатель,											// [in]      SOCKET   s
+		(struct Framework::sockaddr *)&Sockaddr_In,			// [out]     sockaddr *name
+		&Длина_Sockaddr_In									// [in, out] int      *namelen
+	);
+
+
+
+
+	// If no error occurs, getpeername() returns zero.
+	// Otherwise, a value of SOCKET_ERROR is returned.
+
+	if (Результат == SOCKET_ERROR)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Ошибка в getpeername()";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = &Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина_Sockaddr_In;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+	if (Результат != 0)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"getpeername() вернула неизвестный результат";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = &Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина_Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint64[1] = Результат;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+
+
+
+	// getpeername() вернула 0
+
+
+
+
+	if (Sockaddr_In.sin_family != AF_INET)
+	{
+		Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Этот метод работает только с IPv4";
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = this;
+
+		Исключение_Сокета.Параметры_Указатели[1] = &Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint[0] = Описатель;
+
+		Исключение_Сокета.Параметры_Uint64[0] = Длина_Sockaddr_In;
+
+		Исключение_Сокета.Параметры_Uint64[1] = Sockaddr_In.sin_family;
+
+		Исключение_Сокета.Файл = __FILEW__;
+
+		Исключение_Сокета.Номер_Строки = __LINE__;
+
+		throw Исключение_Сокета;
+	}
+
+
+
+
+	// Теперь всё в порядке
+
+
+
+
+	if (Адрес != null)
+	{
+		*Адрес = Строка::Преобразование::Порядок_Байтов::Поменять_На_Обратный((uint32)Sockaddr_In.sin_addr.S_un.S_addr);
+	}
+
+	if (Порт != null)
+	{
+		*Порт = Строка::Преобразование::Порядок_Байтов::Поменять_На_Обратный((uint16)Sockaddr_In.sin_port);
+	}
+}
+
+
+
+
+namespace Строка
+{
+	namespace Преобразование
+	{
+		proc
+		Строка_В_Адрес
+		(
+			readonly ascii8 * readonly Строка,
+			uint32 * readonly Адрес
+		)
+		{
+			if (Строка == null)
+			{
+				Исключение_Строки Исключение_Строки;
+
+				Исключение_Строки.Сообщение = L"Строка == null";
+
+				Исключение_Строки.Файл = __FILEW__;
+
+				Исключение_Строки.Номер_Строки = __LINE__;
+
+				throw Исключение_Строки;
+			}
+
+			if (Адрес == null)
+			{
+				Исключение_Строки Исключение_Строки;
+
+				Исключение_Строки.Сообщение = L"Адрес == null";
+
+				Исключение_Строки.Файл = __FILEW__;
+
+				Исключение_Строки.Номер_Строки = __LINE__;
+
+				throw Исключение_Строки;
+			}
+
+
+
+
+			Framework::PCSTR
+			Указатель_На_Символ_Завершивший_Преобразование = null;
+
+			Framework::in_addr
+			In_Addr;
+
+
+
+
+			readonly
+			Framework::NTSTATUS
+			Результат =
+			Framework::RtlIpv4StringToAddressA
+			(
+				Строка,													// [in]  PCSTR   S
+				TRUE,													// [in]  BOOLEAN Strict
+				&Указатель_На_Символ_Завершивший_Преобразование,		// [out] PCSTR * Terminator
+				&In_Addr												// [out] in_addr * Addr
+			);
+
+
+
+
+			if (Результат != STATUS_SUCCESS_)
+			{
+				Исключение_Строки Исключение_Строки;
+
+				Исключение_Строки.Сообщение = L"Ошибка в RtlIpv4StringToAddressA()";
+
+				Исключение_Строки.Код_Ошибки = Результат;
+
+				Исключение_Строки.Параметры_Ascii_8[0] = Строка;
+
+				Исключение_Строки.Параметры_Указатели[0] = Строка;
+
+				Исключение_Строки.Параметры_Указатели[1] = Адрес;
+
+				Исключение_Строки.Параметры_Указатели[2] = &Указатель_На_Символ_Завершивший_Преобразование;
+
+				Исключение_Строки.Параметры_Указатели[3] = Указатель_На_Символ_Завершивший_Преобразование;
+
+				Исключение_Строки.Параметры_Указатели[4] = &In_Addr;
+
+				Исключение_Строки.Файл = __FILEW__;
+
+				Исключение_Строки.Номер_Строки = __LINE__;
+
+				throw Исключение_Строки;
+			}
+
+
+
+
+			// Вызов RtlIpv4StringToAddressA() успешен
+
+
+
+
+			*Адрес = Строка::Преобразование::Порядок_Байтов::Поменять_На_Обратный((uint32)In_Addr.S_un.S_addr);
+		}
+
+
+
+
+		proc
+		Строка_В_Адрес
+		(
+			readonly uni_16_le * readonly Строка,
+			uint32 * readonly Адрес
+		)
+		{
+			if (Строка == null)
+			{
+				Исключение_Строки Исключение_Строки;
+
+				Исключение_Строки.Сообщение = L"Строка == null";
+
+				Исключение_Строки.Файл = __FILEW__;
+
+				Исключение_Строки.Номер_Строки = __LINE__;
+
+				throw Исключение_Строки;
+			}
+
+			if (Адрес == null)
+			{
+				Исключение_Строки Исключение_Строки;
+
+				Исключение_Строки.Сообщение = L"Адрес == null";
+
+				Исключение_Строки.Файл = __FILEW__;
+
+				Исключение_Строки.Номер_Строки = __LINE__;
+
+				throw Исключение_Строки;
+			}
+
+
+
+
+			Framework::LPCWSTR
+			Указатель_На_Символ_Завершивший_Преобразование = null;
+
+			Framework::in_addr
+			In_Addr;
+
+
+
+
+			readonly
+			Framework::NTSTATUS
+			Результат =
+			Framework::RtlIpv4StringToAddressW
+			(
+				Строка,													// [in]  PCWSTR  S
+				TRUE,													// [in]  BOOLEAN Strict
+				&Указатель_На_Символ_Завершивший_Преобразование,		// [out] LPCWSTR *Terminator
+				&In_Addr												// [out] in_addr * Addr
+			);
+
+
+
+
+			if (Результат != STATUS_SUCCESS_)
+			{
+				Исключение_Строки Исключение_Строки;
+
+				Исключение_Строки.Сообщение = L"Ошибка в RtlIpv4StringToAddressW()";
+
+				Исключение_Строки.Код_Ошибки = Результат;
+
+				Исключение_Строки.Параметры_Uni_16_Le[0] = Строка;
+
+				Исключение_Строки.Параметры_Указатели[0] = Строка;
+
+				Исключение_Строки.Параметры_Указатели[1] = Адрес;
+
+				Исключение_Строки.Параметры_Указатели[2] = &Указатель_На_Символ_Завершивший_Преобразование;
+
+				Исключение_Строки.Параметры_Указатели[3] = Указатель_На_Символ_Завершивший_Преобразование;
+
+				Исключение_Строки.Параметры_Указатели[4] = &In_Addr;
+
+				Исключение_Строки.Файл = __FILEW__;
+
+				Исключение_Строки.Номер_Строки = __LINE__;
+
+				throw Исключение_Строки;
+			}
+
+
+
+
+			// Вызов RtlIpv4StringToAddressW() успешен
+
+
+
+
+			*Адрес = Строка::Преобразование::Порядок_Байтов::Поменять_На_Обратный((uint32)In_Addr.S_un.S_addr);
+		}
+
+
+
+
+		proc
+		Адрес_В_Строка
+		(
+			readonly uint32 Адрес,
+			ascii8 * readonly Буфер,
+			readonly uint Длина_Буфера_В_Байтах
+		)
+		{
+			if (Буфер == null)
+			{
+				Исключение_Строки Исключение_Строки;
+
+				Исключение_Строки.Сообщение = L"Буфер == null";
+
+				Исключение_Строки.Файл = __FILEW__;
+
+				Исключение_Строки.Номер_Строки = __LINE__;
+
+				throw Исключение_Строки;
+			}
+
+			if (Длина_Буфера_В_Байтах < 16)
+			{
+				Исключение_Строки Исключение_Строки;
+
+				Исключение_Строки.Сообщение = L"Длина_Буфера_В_Байтах < 16";
+
+				Исключение_Строки.Параметры_Uint64[0] = Длина_Буфера_В_Байтах;
+
+				Исключение_Строки.Файл = __FILEW__;
+
+				Исключение_Строки.Номер_Строки = __LINE__;
+
+				throw Исключение_Строки;
+			}
+
+
+
+
+			Framework::in_addr
+			In_Addr;
+
+			In_Addr.S_un.S_addr = Строка::Преобразование::Порядок_Байтов::Поменять_На_Обратный(Адрес);
+
+
+
+
+			// Return value:
+			// 
+			// A pointer to the NULL character inserted at the end of the string representation of the IPv4 address
+
+			Framework::RtlIpv4AddressToStringA
+			(
+				&In_Addr,		// [in]  const in_addr *Addr
+				Буфер			// [out] PSTR          S
+			);
+
+
+
+
+			// На всякий случай, завершаем буфер нулём
+
+			Буфер[Длина_Буфера_В_Байтах - 1] = 0;
+		}
+
+
+
+
+		proc
+		Адрес_В_Строка
+		(
+			readonly uint32 Адрес,
+			uni_16_le * readonly Буфер,
+			readonly uint Длина_Буфера_В_Символах
+		)
+		{
+			if (Буфер == null)
+			{
+				Исключение_Строки Исключение_Строки;
+
+				Исключение_Строки.Сообщение = L"Буфер == null";
+
+				Исключение_Строки.Файл = __FILEW__;
+
+				Исключение_Строки.Номер_Строки = __LINE__;
+
+				throw Исключение_Строки;
+			}
+
+			if (Длина_Буфера_В_Символах < 16)
+			{
+				Исключение_Строки Исключение_Строки;
+
+				Исключение_Строки.Сообщение = L"Длина_Буфера_В_Символах < 16";
+
+				Исключение_Строки.Параметры_Uint64[0] = Длина_Буфера_В_Символах;
+
+				Исключение_Строки.Файл = __FILEW__;
+
+				Исключение_Строки.Номер_Строки = __LINE__;
+
+				throw Исключение_Строки;
+			}
+
+
+
+
+			Framework::in_addr
+			In_Addr;
+
+			In_Addr.S_un.S_addr = Строка::Преобразование::Порядок_Байтов::Поменять_На_Обратный(Адрес);
+
+
+
+
+			// Return value:
+			// 
+			// A pointer to the NULL character inserted at the end of the string representation of the IPv4 address
+
+			Framework::RtlIpv4AddressToStringW
+			(
+				&In_Addr,		// [in]  const in_addr *Addr
+				Буфер			// [out] PWSTR         S
+			);
+
+
+
+
+			// На всякий случай, завершаем буфер нулём
+
+			Буфер[Длина_Буфера_В_Символах - 1] = 0;
+		}
+	}
+}
 
 
 
@@ -1297,152 +2167,28 @@ namespace Сокет_Prev
 {
 
 
-	proc
-	socket_get_local_Адрес_and_port(Описатель_Сокета socket, uint32 * Адрес, uint16 * Порт)
-	{
-		struct Framework::sockaddr_in Sockaddr_In;
-		int Длина = length(Sockaddr_In);
-
-		int Результат =
-		Framework::getsockname
-		(
-			(Framework::SOCKET)socket,
-			(struct Framework::sockaddr *)&Sockaddr_In,
-			&Длина
-		);
-
-		// If no error occurs, getsockname returns zero
-		if (Результат == 0)
-		{
-			if (Sockaddr_In.sin_family != AF_INET)
-			{
-				throw "socket_get_local_Адрес_and_port() - Реализовано только для IPv4";
-			}
-
-			*Адрес = Sockaddr_In.sin_addr.S_un.S_addr;
-			*Порт = Sockaddr_In.sin_port;
-
-			return;
-		}
-		//Otherwise, a value of SOCKET_ERROR is returned,
-		// and a specific error code can be retrieved by calling WSAGetLastError
-		else if (Результат == SOCKET_ERROR)
-		{
-			error_wsa();
-			throw "socket_get_local_Адрес_and_port() - SOCKET_ERROR";
-		}
-		else
-		{
-			throw "socket_get_local_Адрес_and_port() - неизвестный результат";
-		}
-	}
-
-
-
-
-	proc
-	socket_get_remote_Адрес_and_port(Описатель_Сокета socket, uint32 * Адрес, uint16 * Порт)
-	{
-		struct Framework::sockaddr_in Sockaddr_In;
-		int Длина = length(Sockaddr_In);
-
-		int Результат =
-		Framework::getpeername
-		(
-			(Framework::SOCKET)socket,
-			(struct Framework::sockaddr *)&Sockaddr_In,
-			&Длина
-		);
-
-		// If no error occurs, getsockname returns zero
-		if (Результат == 0)
-		{
-			if (Sockaddr_In.sin_family != AF_INET)
-			{
-				throw "socket_get_remote_Адрес_and_port() - Реализовано только для IPv4";
-			}
-
-			*Адрес = Sockaddr_In.sin_addr.S_un.S_addr;
-			*Порт = Sockaddr_In.sin_port;
-
-			return;
-		}
-		//Otherwise, a value of SOCKET_ERROR is returned,
-		// and a specific error code can be retrieved by calling WSAGetLastError
-		else if (Результат == SOCKET_ERROR)
-		{
-			error_wsa();
-			throw "socket_get_remote_Адрес_and_port() - SOCKET_ERROR";
-		}
-		else
-		{
-			throw "socket_get_remote_Адрес_and_port() - неизвестный результат";
-		}
-	}
-
-
-
-
-
 	bool
-	string_to_Адрес(readonly char * string, uint32 * Адрес){
-		readonly uint buffer_length = 5;
-		char buffer[buffer_length];
+	Адрес_to_Строка(readonly uint32 Адрес, ascii8 * Строка, readonly uint Строка_Длина_Буфера){
+		if(Строка_Длина_Буфера == 0) return false;
 
-		for(uint index = 0; index < 4; index++){
-			readonly char * dot_end;
-			if(index == 3) dot_end = Framework::strchr(string, 0);
-			else dot_end = Framework::strchr(string, '.');
+		Строка[0] = 0;
 
-			if(!dot_end) return false;
+		readonly uint Длина_Буфера = 20;
+		ascii8 Буфер[Длина_Буфера];
 
-			uint Длина = dot_end - string;
-			if(Длина == 0 || Длина > 3) return false;
+		for(uint Индекс = 0; Индекс < 4; Индекс++){
+			uint8 current = *((uint8 *)&Адрес + Индекс);
+			Framework::_itoa(current, Буфер, 10);
+			Буфер[Длина_Буфера - 1] = 0;
 
-			for(uint i = 0; i < Длина; i++){
-				char character = string[i];
-				if(!Framework::isdigit(character)) return false;
-				buffer[i] = character;
-			}
-			buffer[Длина] = 0;
-
-			int number = Framework::atoi(buffer);
-			if(number > 255) return false;
-
-			*((uint8 *)Адрес + index) = (uint8)number;
-
-			string = dot_end + 1;
-		}
-
-		return true;
-	}
-
-
-
-
-
-	bool
-	Адрес_to_string(readonly uint32 Адрес, char * string, readonly uint string_buffer_length){
-		if(string_buffer_length == 0) return false;
-
-		string[0] = 0;
-
-		readonly uint buffer_length = 20;
-		char buffer[buffer_length];
-
-		for(uint index = 0; index < 4; index++){
-			uint8 current = *((uint8 *)&Адрес + index);
-			Framework::_itoa(current, buffer, 10);
-			buffer[buffer_length - 1] = 0;
-
-			if(!char_append(string, string_buffer_length, buffer)){
-				error("Адрес_to_string(char *) - error in char_append() - 1");
+			if(!ascii8_append(Строка, Строка_Длина_Буфера, Буфер)){
+				error("Адрес_to_Строка(ascii8 *) - error in ascii8_append() - 1");
 				return false;
 			}
 
-			if(index != 3){
-				if(!char_append(string, string_buffer_length, ".")){
-					error("Адрес_to_string(char *) - error in char_append() - 2");
+			if(Индекс != 3){
+				if(!ascii8_append(Строка, Строка_Длина_Буфера, ".")){
+					error("Адрес_to_Строка(ascii8 *) - error in ascii8_append() - 2");
 					return false;
 				}
 			}
@@ -1456,13 +2202,13 @@ namespace Сокет_Prev
 
 
 	bool
-	string_to_port(readonly char * string, uint16 * Порт){
-		uint string_length = Framework::strlen(string);
+	Строка_to_port(readonly ascii8 * Строка, uint16 * Порт){
+		uint Длина_Строки = Framework::strlen(Строка);
 
-		if(string_length == 0 || string_length > 5) return false;
-		for(uint i = 0; i < string_length; i++) if(!Framework::isdigit(string[i])) return false;
+		if(Длина_Строки == 0 || Длина_Строки > 5) return false;
+		for(uint i = 0; i < Длина_Строки; i++) if(!Framework::isdigit(Строка[i])) return false;
 
-		int number = Framework::atoi(string);
+		int number = Framework::atoi(Строка);
 		if(number > 65535) return false;
 
 		*Порт = swap16((uint16)number);
@@ -1474,14 +2220,14 @@ namespace Сокет_Prev
 
 
 	bool
-	port_to_string(readonly uint16 Порт, char * string, readonly uint string_buffer_length){
-		if(string_buffer_length < 6){
-			error("port_to_string(char *) - string_buffer_length can be not enough for conversion. string_buffer_length = ", string_buffer_length);
+	port_to_Строка(readonly uint16 Порт, ascii8 * Строка, readonly uint Строка_Длина_Буфера){
+		if(Строка_Длина_Буфера < 6){
+			error("port_to_Строка(ascii8 *) - Строка_Длина_Буфера can be not enough for conversion. Строка_Длина_Буфера = ", Строка_Длина_Буфера);
 			return false;
 		}
 
-		Framework::_itoa(swap16(Порт), string, 10);
-		string[string_buffer_length - 1] = 0;
+		Framework::_itoa(swap16(Порт), Строка, 10);
+		Строка[Строка_Длина_Буфера - 1] = 0;
 
 		return true;
 	}
@@ -1489,66 +2235,28 @@ namespace Сокет_Prev
 
 
 
-
 	bool
-	string_to_Адрес(readonly wchar_t * string, uint32 * Адрес){
-		readonly uint buffer_length = 5;
-		wchar_t buffer[buffer_length];
+	Адрес_to_Строка(readonly uint32 Адрес, uni_16_le * Строка, readonly uint Строка_Длина_Буфера){
+		if(Строка_Длина_Буфера == 0) return false;
 
-		for(uint index = 0; index < 4; index++){
-			readonly wchar_t * dot_end;
-			if(index == 3) dot_end = Framework::wcschr(string, 0);
-			else dot_end = Framework::wcschr(string, L'.');
+		Строка[0] = 0;
 
-			if(!dot_end) return false;
+		readonly uint Длина_Буфера = 20;
+		uni_16_le Буфер[Длина_Буфера];
 
-			uint Длина = dot_end - string;
-			if(Длина == 0 || Длина > 3) return false;
+		for(uint Индекс = 0; Индекс < 4; Индекс++){
+			uint8 current = *((uint8 *)&Адрес + Индекс);
+			Framework::_itow(current, Буфер, 10);
+			Буфер[Длина_Буфера - 1] = 0;
 
-			for(uint i = 0; i < Длина; i++){
-				wchar_t character = string[i];
-				if(!Framework::iswdigit(character)) return false;
-				buffer[i] = character;
-			}
-			buffer[Длина] = 0;
-
-			int number = Framework::_wtoi(buffer);
-			if(number > 255) return false;
-
-			*((uint8 *)Адрес + index) = (uint8)number;
-
-			string = dot_end + 1;
-		}
-
-		return true;
-	}
-
-
-
-
-
-	bool
-	Адрес_to_string(readonly uint32 Адрес, wchar_t * string, readonly uint string_buffer_length){
-		if(string_buffer_length == 0) return false;
-
-		string[0] = 0;
-
-		readonly uint buffer_length = 20;
-		wchar_t buffer[buffer_length];
-
-		for(uint index = 0; index < 4; index++){
-			uint8 current = *((uint8 *)&Адрес + index);
-			Framework::_itow(current, buffer, 10);
-			buffer[buffer_length - 1] = 0;
-
-			if(!wchar_t_append(string, string_buffer_length, buffer)){
-				error("Адрес_to_string(wchar_t *) - error in wchar_t_append() - 1");
+			if(!uni_16_le_append(Строка, Строка_Длина_Буфера, Буфер)){
+				error("Адрес_to_Строка(uni_16_le *) - error in uni_16_le_append() - 1");
 				return false;
 			}
 
-			if(index != 3){
-				if(!wchar_t_append(string, string_buffer_length, L".")){
-					error("Адрес_to_string(wchar_t *) - error in wchar_t_append() - 2");
+			if(Индекс != 3){
+				if(!uni_16_le_append(Строка, Строка_Длина_Буфера, L".")){
+					error("Адрес_to_Строка(uni_16_le *) - error in uni_16_le_append() - 2");
 					return false;
 				}
 			}
@@ -1562,13 +2270,13 @@ namespace Сокет_Prev
 
 
 	bool
-	string_to_port(readonly wchar_t * string, uint16 * Порт){
-		uint string_length = Framework::wcslen(string);
+	Строка_to_port(readonly uni_16_le * Строка, uint16 * Порт){
+		uint Длина_Строки = Framework::wcslen(Строка);
 
-		if(string_length == 0 || string_length > 5) return false;
-		for(uint i = 0; i < string_length; i++) if(!Framework::iswdigit(string[i])) return false;
+		if(Длина_Строки == 0 || Длина_Строки > 5) return false;
+		for(uint i = 0; i < Длина_Строки; i++) if(!Framework::iswdigit(Строка[i])) return false;
 
-		int number = Framework::_wtoi(string);
+		int number = Framework::_wtoi(Строка);
 		if(number > 65535) return false;
 
 		*Порт = swap16((uint16)number);
@@ -1580,14 +2288,14 @@ namespace Сокет_Prev
 
 
 	bool
-	port_to_string(readonly uint16 Порт, wchar_t * string, readonly uint string_buffer_length){
-		if(string_buffer_length < 6){
-			error("port_to_string(wchar_t *) - string_buffer_length can be not enough for conversion. string_buffer_length = ", string_buffer_length);
+	port_to_Строка(readonly uint16 Порт, uni_16_le * Строка, readonly uint Строка_buffer_length){
+		if(Строка_buffer_length < 6){
+			error("port_to_Строка(uni_16_le *) - Строка_buffer_length can be not enough for conversion. Строка_buffer_length = ", Строка_buffer_length);
 			return false;
 		}
 
-		Framework::_itow(swap16(Порт), string, 10);
-		string[string_buffer_length - 1] = 0;
+		Framework::_itow(swap16(Порт), Строка, 10);
+		Строка[Строка_buffer_length - 1] = 0;
 
 		return true;
 	}
