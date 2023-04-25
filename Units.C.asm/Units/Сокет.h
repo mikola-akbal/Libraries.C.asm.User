@@ -50,7 +50,6 @@ class Сокет
 	/// Семья сокета
 	/// </summary>
 	public:
-	static
 	class
 	Семья
 	{
@@ -95,7 +94,6 @@ class Сокет
 	/// Тип сокета
 	/// </summary>
 	public:
-	static
 	class
 	Тип
 	{
@@ -140,7 +138,6 @@ class Сокет
 	/// Протокол сокета
 	/// </summary>
 	public:
-	static
 	class
 	Протокол
 	{
@@ -294,6 +291,15 @@ class Сокет
 	/// </summary>
 	private:
 	Сокет(readonly Сокет &);
+
+
+
+
+	/// <summary>
+	/// Деструктор
+	/// </summary>
+	public:
+	~Сокет();
 
 
 

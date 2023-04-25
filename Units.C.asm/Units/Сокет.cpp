@@ -55,17 +55,7 @@ namespace Framework
 
 
 
-#include <string.h>
-#include <ctype.h>
-#include <stdlib.h>
-#include <errno.h>
-
-
-
-
 #include "Generic.h"
-#include "errors.h"
-#include "strings.h"
 #include "Сокет.h"
 #include "Строка.h"
 #include "Память.h"
@@ -85,11 +75,59 @@ generic *
 proc
 Сокет::operator delete(generic * readonly Указатель)
 {
-	if (Указатель == null)
+	if (Указатель != null)
 	{
-		Исключение_Сокета Исключение_Сокета;
+		Память::Освободить(Указатель);
+	}
+}
 
-		Исключение_Сокета.Сообщение = L"Указатель == null";
+
+
+
+static
+bool
+WSA_Инициализирована = false;
+
+
+
+
+static
+proc
+Инициализировать_WSA_Если_Не_Инициализирована()
+{
+	if (WSA_Инициализирована == true)
+	{
+		return;
+	}
+
+
+
+
+	Framework::WSADATA
+	WSA_Data;
+
+
+
+
+	readonly
+	int
+	Результат =
+	Framework::WSAStartup(0x0202, &WSA_Data);
+
+
+
+
+	if (Результат != 0)
+	{
+		Сокет::Исключение_Сокета Исключение_Сокета;
+
+		Исключение_Сокета.Сообщение = L"Ошибка в WSAStartup()";
+
+		Исключение_Сокета.Код_Ошибки = Результат;
+
+		Исключение_Сокета.WSAGetLastError = Framework::WSAGetLastError();
+
+		Исключение_Сокета.Параметры_Указатели[0] = &WSA_Data;
 
 		Исключение_Сокета.Файл = __FILEW__;
 
@@ -101,7 +139,7 @@ proc
 
 
 
-	Память::Освободить(Указатель);
+	WSA_Инициализирована = true;
 }
 
 
@@ -114,6 +152,11 @@ proc
 	readonly int32 Протокол
 )
 {
+	Инициализировать_WSA_Если_Не_Инициализирована();
+
+
+
+
 	Описатель =
 	Framework::socket
 	(
@@ -171,6 +214,14 @@ proc
 	Исключение_Сокета.Номер_Строки = __LINE__;
 
 	throw Исключение_Сокета;
+}
+
+
+
+
+Сокет::~Сокет()
+{
+	Закрыть();
 }
 
 
@@ -2157,193 +2208,5 @@ namespace Строка
 
 			Буфер[Длина_Буфера_В_Символах - 1] = 0;
 		}
-	}
-}
-
-
-
-
-namespace Сокет_Prev
-{
-
-
-	bool
-	Адрес_to_Строка(readonly uint32 Адрес, ascii8 * Строка, readonly uint Строка_Длина_Буфера){
-		if(Строка_Длина_Буфера == 0) return false;
-
-		Строка[0] = 0;
-
-		readonly uint Длина_Буфера = 20;
-		ascii8 Буфер[Длина_Буфера];
-
-		for(uint Индекс = 0; Индекс < 4; Индекс++){
-			uint8 current = *((uint8 *)&Адрес + Индекс);
-			Framework::_itoa(current, Буфер, 10);
-			Буфер[Длина_Буфера - 1] = 0;
-
-			if(!ascii8_append(Строка, Строка_Длина_Буфера, Буфер)){
-				error("Адрес_to_Строка(ascii8 *) - error in ascii8_append() - 1");
-				return false;
-			}
-
-			if(Индекс != 3){
-				if(!ascii8_append(Строка, Строка_Длина_Буфера, ".")){
-					error("Адрес_to_Строка(ascii8 *) - error in ascii8_append() - 2");
-					return false;
-				}
-			}
-		}
-
-		return true;
-	}
-
-
-
-
-
-	bool
-	Строка_to_port(readonly ascii8 * Строка, uint16 * Порт){
-		uint Длина_Строки = Framework::strlen(Строка);
-
-		if(Длина_Строки == 0 || Длина_Строки > 5) return false;
-		for(uint i = 0; i < Длина_Строки; i++) if(!Framework::isdigit(Строка[i])) return false;
-
-		int number = Framework::atoi(Строка);
-		if(number > 65535) return false;
-
-		*Порт = swap16((uint16)number);
-		return true;
-	}
-
-
-
-
-
-	bool
-	port_to_Строка(readonly uint16 Порт, ascii8 * Строка, readonly uint Строка_Длина_Буфера){
-		if(Строка_Длина_Буфера < 6){
-			error("port_to_Строка(ascii8 *) - Строка_Длина_Буфера can be not enough for conversion. Строка_Длина_Буфера = ", Строка_Длина_Буфера);
-			return false;
-		}
-
-		Framework::_itoa(swap16(Порт), Строка, 10);
-		Строка[Строка_Длина_Буфера - 1] = 0;
-
-		return true;
-	}
-
-
-
-
-	bool
-	Адрес_to_Строка(readonly uint32 Адрес, uni_16_le * Строка, readonly uint Строка_Длина_Буфера){
-		if(Строка_Длина_Буфера == 0) return false;
-
-		Строка[0] = 0;
-
-		readonly uint Длина_Буфера = 20;
-		uni_16_le Буфер[Длина_Буфера];
-
-		for(uint Индекс = 0; Индекс < 4; Индекс++){
-			uint8 current = *((uint8 *)&Адрес + Индекс);
-			Framework::_itow(current, Буфер, 10);
-			Буфер[Длина_Буфера - 1] = 0;
-
-			if(!uni_16_le_append(Строка, Строка_Длина_Буфера, Буфер)){
-				error("Адрес_to_Строка(uni_16_le *) - error in uni_16_le_append() - 1");
-				return false;
-			}
-
-			if(Индекс != 3){
-				if(!uni_16_le_append(Строка, Строка_Длина_Буфера, L".")){
-					error("Адрес_to_Строка(uni_16_le *) - error in uni_16_le_append() - 2");
-					return false;
-				}
-			}
-		}
-
-		return true;
-	}
-
-
-
-
-
-	bool
-	Строка_to_port(readonly uni_16_le * Строка, uint16 * Порт){
-		uint Длина_Строки = Framework::wcslen(Строка);
-
-		if(Длина_Строки == 0 || Длина_Строки > 5) return false;
-		for(uint i = 0; i < Длина_Строки; i++) if(!Framework::iswdigit(Строка[i])) return false;
-
-		int number = Framework::_wtoi(Строка);
-		if(number > 65535) return false;
-
-		*Порт = swap16((uint16)number);
-		return true;
-	}
-
-
-
-
-
-	bool
-	port_to_Строка(readonly uint16 Порт, uni_16_le * Строка, readonly uint Строка_buffer_length){
-		if(Строка_buffer_length < 6){
-			error("port_to_Строка(uni_16_le *) - Строка_buffer_length can be not enough for conversion. Строка_buffer_length = ", Строка_buffer_length);
-			return false;
-		}
-
-		Framework::_itow(swap16(Порт), Строка, 10);
-		Строка[Строка_buffer_length - 1] = 0;
-
-		return true;
-	}
-
-
-
-
-	static
-	bool
-	initialized = false;
-
-
-
-
-	bool
-	sockets_initialize()
-	{
-		if(initialized) return true;
-
-		Framework::WSADATA wsadata;
-		int wsa_Результат = Framework::WSAStartup(0x0202, &wsadata);
-		if(wsa_Результат == 0){
-			initialized = true;
-			return true;
-		}
-
-		error_wsa();
-		error("sockets_initialize() - error in Framework::WSAStartup()");
-		return false;
-	}
-
-
-
-
-
-	bool
-	sockets_release()
-	{
-		if(!initialized) return true;
-
-		int wsa_Результат = Framework::WSACleanup();
-		if(wsa_Результат == 0){
-			initialized = false;
-			return true;
-		}
-
-		error_wsa();
-		error("sockets_release() - error in Framework::WSACleanup()");
-		return false;
 	}
 }
