@@ -357,11 +357,11 @@ class Сокет
 
 
 	/// <summary>
-	/// Отсоединяет соединённый сокет
+	/// Останавливает приём и передачу через сокет
 	/// </summary>
 	public:
 	proc
-	Отсоединить();
+	Остановить_Приём_И_Передачу();
 
 
 
@@ -526,16 +526,12 @@ namespace Строка
 		/// 
 		/// <param name="Строка">Строка, которая будет преобразована в адрес IPv4</param>
 		/// 
-		/// <param name="Адрес">
-		/// Указатель на uint32, в котором будет сохранён адрес IPv4.
+		/// <returns>
+		/// uint32, содержащий адрес IPv4.
 		/// Обычный порядок байтов.
-		/// </param>
-		proc
-		Строка_В_Адрес
-		(
-			readonly ascii8 * readonly Строка,
-			uint32 * readonly Адрес
-		);
+		/// </returns>
+		uint32
+		Строка_В_Адрес(readonly ascii8 * readonly Строка);
 
 
 
@@ -546,16 +542,12 @@ namespace Строка
 		/// 
 		/// <param name="Строка">Строка, которая будет преобразована в адрес IPv4</param>
 		/// 
-		/// <param name="Адрес">
-		/// Указатель на uint32, в котором будет сохранён адрес IPv4.
+		/// <returns>
+		/// uint32, содержащий адрес IPv4.
 		/// Обычный порядок байтов.
-		/// </param>
-		proc
-		Строка_В_Адрес
-		(
-			readonly uni_16_le * readonly Строка,
-			uint32 * readonly Адрес
-		);
+		/// </returns>
+		uint32
+		Строка_В_Адрес(readonly uni_16_le * readonly Строка);
 
 
 
@@ -593,35 +585,4 @@ namespace Строка
 			readonly uint Длина_Буфера_В_Символах
 		);
 	}
-}
-
-
-
-
-namespace Сокет_Prev
-{
-
-
-	/* Address and port - network byte order, everywhere */
-
-	/* Following functions are for IPv4 only */
-
-
-
-	bool string_to_address(readonly char * string, uint32 * address);
-	bool address_to_string(readonly uint32 address, char * string, readonly uint string_buffer_length);
-	bool string_to_port(readonly char * string, uint16 * port);
-	bool port_to_string(readonly uint16 port, char * string, readonly uint string_buffer_length);
-
-	bool string_to_address(readonly wchar_t * string, uint32 * address);
-	bool address_to_string(readonly uint32 address, wchar_t * string, readonly uint string_buffer_length);
-	bool string_to_port(readonly wchar_t * string, uint16 * port);
-	bool port_to_string(readonly uint16 port, wchar_t * string, readonly uint string_buffer_length);
-
-
-
-
-	bool sockets_initialize();
-
-	bool sockets_release();
 }
