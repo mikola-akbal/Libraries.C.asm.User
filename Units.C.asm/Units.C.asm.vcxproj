@@ -41,6 +41,7 @@
     <ClCompile Include="Units\prime.numbers.cpp" />
     <ClCompile Include="Units\random.big.numbers.cpp" />
     <ClCompile Include="Units\random.cpp" />
+    <ClCompile Include="Units\Байтовый_Замок.cpp" />
     <ClCompile Include="Units\Буфер_Обмена.cpp" />
     <ClCompile Include="Units\Время.cpp" />
     <ClCompile Include="Units\Единственный_Экземпляр_Процесса.cpp" />
@@ -55,7 +56,6 @@
     <ClCompile Include="Units\rds.cpp" />
     <ClCompile Include="Units\registry.cpp" />
     <ClCompile Include="Units\rsa.cpp" />
-    <ClCompile Include="Units\byte.locker.cpp" />
     <ClCompile Include="Units\Sha256.cpp" />
     <ClCompile Include="Units\sha2m.cpp" />
     <ClCompile Include="Units\sockets.cpp" />
@@ -100,6 +100,7 @@
     <ClInclude Include="Units\prime.numbers.h" />
     <ClInclude Include="Units\random.big.numbers.h" />
     <ClInclude Include="Units\random.h" />
+    <ClInclude Include="Units\Байтовый_Замок.h" />
     <ClInclude Include="Units\Буфер_Обмена.h" />
     <ClInclude Include="Units\Время.h" />
     <ClInclude Include="Units\Единственный_Экземпляр_Процесса.h" />
@@ -114,7 +115,6 @@
     <ClInclude Include="Units\rds.h" />
     <ClInclude Include="Units\registry.h" />
     <ClInclude Include="Units\rsa.h" />
-    <ClInclude Include="Units\byte.locker.h" />
     <ClInclude Include="Units\Sha256.h" />
     <ClInclude Include="Units\sha2m.h" />
     <ClInclude Include="Units\sockets.h" />
@@ -136,19 +136,11 @@
     <ClInclude Include="Units\Файл_Процесса.h" />
   </ItemGroup>
   <ItemGroup>
-    <MASM Include="Units\byte.locker.amd64\byte.lock.asm">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
-    </MASM>
-    <MASM Include="Units\byte.locker.amd64\byte.unlock.asm">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
-    </MASM>
     <MASM Include="Units\Cpuid.amd64\Cpuid_Get.asm">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </MASM>
+    <MASM Include="Units\Байтовый_Замок.amd64\Byte_Locker_Lock.asm">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
     </MASM>

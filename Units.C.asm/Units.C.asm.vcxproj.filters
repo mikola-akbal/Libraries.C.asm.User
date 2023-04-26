@@ -28,9 +28,6 @@
     <Filter Include="Units\sha2m.amd64">
       <UniqueIdentifier>{474e5c70-2eee-4fd5-aa64-71299777fc8e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Units\byte.locker.amd64">
-      <UniqueIdentifier>{6f808bd2-d6bb-48e6-8b1c-a54397934639}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Units\Sueuf.amd64">
       <UniqueIdentifier>{c11653ac-3583-47ba-9bda-f919fceeec47}</UniqueIdentifier>
     </Filter>
@@ -39,6 +36,9 @@
     </Filter>
     <Filter Include="Units\Cpuid.amd64">
       <UniqueIdentifier>{40430fb2-86cc-4002-abb0-b926f38e043f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Units\Байтовый_Замок.amd64">
+      <UniqueIdentifier>{46f7aee2-c675-48ec-9800-9be321b0a6c6}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -115,9 +115,6 @@
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\sha2m.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\byte.locker.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\packet.queues.cpp">
@@ -205,6 +202,9 @@
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Cpuid.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Байтовый_Замок.cpp">
       <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>
@@ -296,9 +296,6 @@
     <ClInclude Include="Units\sha2m.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="Units\byte.locker.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Units\packet.queues.h">
       <Filter>Units</Filter>
     </ClInclude>
@@ -381,6 +378,9 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Cpuid.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Байтовый_Замок.h">
       <Filter>Units</Filter>
     </ClInclude>
   </ItemGroup>
@@ -514,12 +514,6 @@
     <MASM Include="Units\strings.amd64\memset.wrapped.asm">
       <Filter>Units\strings.amd64</Filter>
     </MASM>
-    <MASM Include="Units\byte.locker.amd64\byte.lock.asm">
-      <Filter>Units\byte.locker.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\byte.locker.amd64\byte.unlock.asm">
-      <Filter>Units\byte.locker.amd64</Filter>
-    </MASM>
     <MASM Include="Units\Sueuf.amd64\Sueuf_Length_In_Bytes.asm">
       <Filter>Units\Sueuf.amd64</Filter>
     </MASM>
@@ -531,6 +525,9 @@
     </MASM>
     <MASM Include="Units\Cpuid.amd64\Cpuid_Get.asm">
       <Filter>Units\Cpuid.amd64</Filter>
+    </MASM>
+    <MASM Include="Units\Байтовый_Замок.amd64\Byte_Locker_Lock.asm">
+      <Filter>Units\Байтовый_Замок.amd64</Filter>
     </MASM>
   </ItemGroup>
   <ItemGroup>

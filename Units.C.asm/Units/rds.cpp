@@ -12,7 +12,7 @@
 #include "time.h"
 #include "random.h"
 #include "atomic.h"
-#include "byte.locker.h"
+#include "Байтовый_Замок.h"
 #include "rds.h"
 
 /* Maximal length of transporting UDP packet */
@@ -402,10 +402,14 @@ send_proof(rds_engine * rds, const uint32 address, const uint16 port, const uint
 	return true;
 }
 
+
+
+
 /* Must attach packet to chain or free it */
 static
 proc
-incoming_one(rds_engine * rds, incoming_packet * packet){
+incoming_one(rds_engine * rds, incoming_packet * packet)
+{
 	uint32 address = packet->address;
 	uint16 port = packet->port;
 	uint32 id = *(uint32 *)(packet->buffer + 2);
@@ -414,23 +418,27 @@ incoming_one(rds_engine * rds, incoming_packet * packet){
 	incoming_packet ** first = &rds->ready.ones.first;
 	incoming_packet ** last = &rds->ready.ones.last;
 
-	byte_lock(semaphore);
+	Байтовый_Замок::Занять(semaphore);
 
 	if(*last) (*last)->next = packet;
 	else *first = packet;
 
 	*last = packet;
 
-	byte_unlock(semaphore);
+	Байтовый_Замок::Освободить(semaphore);
 
 	if(!send_proof(rds, address, port, id)){
 		error("RDS.incoming_one() - error in socket_send_to()");
 	}
 }
 
+
+
+
 static
 proc
-incoming_segment_proof(rds_engine * rds, const uint32 address, const uint16 port, const uint32 id, const uint8 index){
+incoming_segment_proof(rds_engine * rds, const uint32 address, const uint16 port, const uint32 id, const uint8 index)
+{
 	sending_task * task = sending_task_for_id(rds, id);
 
 	critical_section_lock(&task->critical_section);

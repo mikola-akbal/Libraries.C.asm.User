@@ -1,28 +1,38 @@
 ﻿#include "memory.h"
-#include "byte.locker.h"
+#include "Байтовый_Замок.h"
 #include "threads.h"
 #include "packet.queues.h"
 
+
+
+
 proc
-packet_queue_initialize(packet_queue * queue){
-	byte_locker_initialize(&queue->semaphore);
+packet_queue_initialize(packet_queue * queue)
+{
+	queue->semaphore = Байтовый_Замок::Свободен;
+
 	queue->first = null;
+
 	queue->last = null;
+
 	queue->exit = false;
 }
+
+
+
 
 static
 proc
 packet_queue_clear(packet_queue * queue){
 	packet * current;
 
-	byte_lock(&queue->semaphore);
+	Байтовый_Замок::Занять(&queue->semaphore);
 
 	current = queue->first;
 	queue->first = null;
 	queue->last = null;
 
-	byte_unlock(&queue->semaphore);
+	Байтовый_Замок::Освободить(&queue->semaphore);
 
 	while(current){
 		packet * next = current->next;
@@ -40,14 +50,14 @@ proc
 packet_queue_append(packet_queue * queue, packet * append){
 	append->next = null;
 
-	byte_lock(&queue->semaphore);
+	Байтовый_Замок::Занять(&queue->semaphore);
 
 	if(queue->last) queue->last->next = append;
 	else queue->first = append;
 
 	queue->last = append;
 
-	byte_unlock(&queue->semaphore);
+	Байтовый_Замок::Освободить(&queue->semaphore);
 }
 
 proc
@@ -58,14 +68,14 @@ packet_queue_retreive(packet_queue * queue, packet ** incoming){
 	while(true){
 		if(queue->exit) return;
 
-		byte_lock(&queue->semaphore);
+		Байтовый_Замок::Занять(&queue->semaphore);
 
 		if(queue->first){
 			*incoming = queue->first;
 			queue->first = queue->first->next;
 		}
 
-		byte_unlock(&queue->semaphore);
+		Байтовый_Замок::Освободить(&queue->semaphore);
 
 		if(*incoming) return;
 
