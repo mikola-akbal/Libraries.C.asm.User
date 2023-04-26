@@ -29,7 +29,7 @@ EXTERN aes_multiply_by_14: BYTE
 ;AES_PERFORMANCE_PROFILING = 1
 
 IFDEF AES_PERFORMANCE_PROFILING
-	INCLUDE units\time.stamp.counter\amd64\time.stamp.counter.inc
+	INCLUDE Units\time.stamp.counter\amd64\time.stamp.counter.inc
 
 	EXTERN aes_performance_random: QWORD
 ENDIF

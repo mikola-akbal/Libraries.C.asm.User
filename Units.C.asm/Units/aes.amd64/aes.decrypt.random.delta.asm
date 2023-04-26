@@ -1,4 +1,4 @@
-INCLUDE units\cpuid.amd64\cpuid.inc
+INCLUDE Units\Cpuid.amd64\Cpuid.inc
 
 ; extern "C" proc aes_decrypt_random_delta_sse2_aes(const byte * initial, byte * message, const uint count, const byte * inverse_expansion);
 EXTERN aes_decrypt_random_delta_sse2_aes: PROC
@@ -16,8 +16,8 @@ _TEXT SEGMENT
 	PUBLIC aes_decrypt_random_delta
 	aes_decrypt_random_delta PROC
 
-		; if(cpuid_sse2_aes) jump to call_sse2_aes
-		mov al, byte ptr cpuid_sse2_aes
+		; if(Cpuid_Sse2_Aes) jump to call_sse2_aes
+		mov al, byte ptr Cpuid_Sse2_Aes
 		test al, al
 		jnz call_sse2_aes
 

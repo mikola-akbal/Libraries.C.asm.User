@@ -1,4 +1,4 @@
-INCLUDE units\cpuid.amd64\cpuid.inc
+INCLUDE Units\Cpuid.amd64\Cpuid.inc
 
 _DATA SEGMENT
 _DATA ENDS
@@ -12,7 +12,7 @@ _TEXT SEGMENT
 	time_stamp_counter PROC
 
 		; if(Time Stamp Counter is not present in this processor) goto no_rdtsc
-		mov al, byte ptr cpuid_tsc
+		mov al, byte ptr Cpuid_Tsc
 		test al, al
 		jz no_rdtsc
 

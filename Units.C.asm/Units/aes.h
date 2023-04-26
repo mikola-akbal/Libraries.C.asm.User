@@ -16,7 +16,7 @@
 
 	Inverse expansion is for "Equivalent Inverse Cipher" used in Intel architecture.
 
-	You should call cpuid_initialize() before using this module.
+	You should call Получить_Cpuid() before using this module.
 	If extensions SSE2 and AES are present in the processor, they are used for fast
 	calculations. If not - module uses common implementation.
 	random_initialize() should be called before using this module too - random() is

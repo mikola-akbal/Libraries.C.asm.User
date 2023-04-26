@@ -1,4 +1,4 @@
-INCLUDE units\cpuid.amd64\cpuid.inc
+INCLUDE Units\Cpuid.amd64\Cpuid.inc
 
 ; uint64 random_residue_wrapped();
 EXTERN random_residue_wrapped: PROC
@@ -16,8 +16,8 @@ _TEXT SEGMENT
 
 	;********** RDRAND ********************************************************************
 
-		; if(!cpuid_rdrand) jump to residue
-		mov al, byte ptr cpuid_rdrand
+		; if(!Cpuid_Rdrand) jump to residue
+		mov al, byte ptr Cpuid_Rdrand
 		test al, al
 		jz residue
 

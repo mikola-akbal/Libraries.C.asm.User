@@ -1,4 +1,4 @@
-INCLUDE units\cpuid.amd64\cpuid.inc
+INCLUDE Units\Cpuid.amd64\Cpuid.inc
 
 ; extern "C" proc sha2m_hash_sse2_sha(const byte * message, const uint Length, byte * hash);
 EXTERN sha2m_hash_sse2_sha: PROC
@@ -16,8 +16,8 @@ _TEXT SEGMENT
 	PUBLIC sha2m_hash
 	sha2m_hash PROC
 
-		; if(cpuid_sse2_sha) jump to call_sse2_sha
-		mov al, byte ptr cpuid_sse2_sha
+		; if(Cpuid_Sse2_Sha) jump to call_sse2_sha
+		mov al, byte ptr Cpuid_Sse2_Sha
 		test al, al
 		jnz call_sse2_sha
 

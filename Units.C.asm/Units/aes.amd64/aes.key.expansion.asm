@@ -1,4 +1,4 @@
-INCLUDE units\cpuid.amd64\cpuid.inc
+INCLUDE Units\Cpuid.amd64\Cpuid.inc
 
 ; proc aes_key_expansion_sse2_aes(const byte * key, byte * expansion, byte * inverse_expansion);
 EXTERN aes_key_expansion_sse2_aes: PROC
@@ -16,8 +16,8 @@ _TEXT SEGMENT
 	PUBLIC aes_key_expansion
 	aes_key_expansion PROC
 
-		; if(!cpuid_sse2_aes) jump to call_common
-		mov al, byte ptr cpuid_sse2_aes
+		; if(!Cpuid_Sse2_Aes) jump to call_common
+		mov al, byte ptr Cpuid_Sse2_Aes
 		test al, al
 		jz call_common
 
