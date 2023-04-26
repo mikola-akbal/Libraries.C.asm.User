@@ -129,9 +129,6 @@
     <ClCompile Include="Units\tables.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\unique.instance.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Units\mutex.cpp">
       <Filter>Units</Filter>
     </ClCompile>
@@ -312,9 +309,6 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\exception.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\unique.instance.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\mutex.h">
