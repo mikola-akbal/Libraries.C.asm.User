@@ -19,7 +19,7 @@
 #include "errors.h"
 #include "time.stamp.counter.h"
 #include "random.h"
-#include "cpuid.h"
+#include "Cpuid.h"
 
 
 
@@ -116,7 +116,7 @@ random()
 	//********** RDRAND ********************************************************************
 
 		// if(!cpuid_rdrand) jump to residue
-		mov al, byte ptr cpuid_rdrand
+		mov al, byte ptr Cpuid_Rdrand
 		test al, al
 		jz residue
 

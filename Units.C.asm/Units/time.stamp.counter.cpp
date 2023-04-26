@@ -1,6 +1,5 @@
 ﻿#include "Generic.h"
-
-#include "cpuid.h"
+#include "Cpuid.h"
 #include "time.stamp.counter.h"
 
 
@@ -20,7 +19,7 @@ time_stamp_counter()
 	__asm
 	{
 		// if(Time Stamp Counter is not present in this processor) goto no_rdtsc
-		mov al, byte ptr cpuid_tsc
+		mov al, byte ptr Cpuid_Tsc
 		test al, al
 		jz no_rdtsc
 
