@@ -80,33 +80,33 @@ _TEXT SEGMENT
 		mov eax, 1
 		cpuid
 
-		; if(ecx[bit 25] (AESNI) is set) set flag "Cpuid_aes"
+		; if(ecx[bit 25] (AESNI) is set) set flag "Cpuid_Aes"
 		test ecx, 02000000h
-		setnz byte ptr Cpuid_aes
+		setnz byte ptr Cpuid_Aes
 
-		; if(edx[bit 4] (TSC) is set) set flag "Cpuid_tsc"
+		; if(edx[bit 4] (TSC) is set) set flag "Cpuid_Tsc"
 		test edx, 00000010h
-		setnz byte ptr Cpuid_tsc
+		setnz byte ptr Cpuid_Tsc
 
-		; if(edx[bit 25] (SSE) is set) set flag "Cpuid_sse"
+		; if(edx[bit 25] (SSE) is set) set flag "Cpuid_Sse"
 		test edx, 02000000h
-		setnz byte ptr Cpuid_sse
+		setnz byte ptr Cpuid_Sse
 
-		; if(edx[bit 26] (SSE2) is set) set flag "Cpuid_sse2"
+		; if(edx[bit 26] (SSE2) is set) set flag "Cpuid_Sse2"
 		test edx, 04000000h
-		setnz byte ptr Cpuid_sse2
+		setnz byte ptr Cpuid_Sse2
 
-		; if(ecx[bit 30] (RDRAND) is set) set flag "Cpuid_rdrand"
+		; if(ecx[bit 30] (RDRAND) is set) set flag "Cpuid_Rdrand"
 		test ecx, 40000000h
-		setnz byte ptr Cpuid_rdrand
+		setnz byte ptr Cpuid_Rdrand
 
-		; if(ecx[bit 23] (POPCNT) is set) set flag "Cpuid_popcnt"
+		; if(ecx[bit 23] (POPCNT) is set) set flag "Cpuid_Popcnt"
 		test ecx, 00800000h
-		setnz byte ptr Cpuid_popcnt
+		setnz byte ptr Cpuid_Popcnt
 
-		; if(ecx[bit 28] (AVX) is set) set flag "Cpuid_avx"
+		; if(ecx[bit 28] (AVX) is set) set flag "Cpuid_Avx"
 		test ecx, 10000000h
-		setnz byte ptr Cpuid_avx
+		setnz byte ptr Cpuid_Avx
 
 		;*********************************************************************************
 
@@ -124,21 +124,21 @@ _TEXT SEGMENT
 		xor ecx, ecx
 		cpuid
 
-		; if(ebx[bit 29] (SHA) is set) set flag "Cpuid_sha"
+		; if(ebx[bit 29] (SHA) is set) set flag "Cpuid_Sha"
 		test ebx, 20000000h
-		setnz byte ptr Cpuid_sha
+		setnz byte ptr Cpuid_Sha
 
-		; if(ebx[bit 3] (BMI1) is set) set flag "Cpuid_bmi1"
+		; if(ebx[bit 3] (BMI1) is set) set flag "Cpuid_Bmi1"
 		test ebx, 00000008h
-		setnz byte ptr Cpuid_bmi1
+		setnz byte ptr Cpuid_Bmi1
 
-		; if(ebx[bit 8] (BMI2) is set) set flag "Cpuid_bmi2"
+		; if(ebx[bit 8] (BMI2) is set) set flag "Cpuid_Bmi2"
 		test ebx, 00000100h
-		setnz byte ptr Cpuid_bmi2
+		setnz byte ptr Cpuid_Bmi2
 
-		; if(ebx[bit 16] (AVX512F) is set) set flag "Cpuid_avx512f"
+		; if(ebx[bit 16] (AVX512F) is set) set flag "Cpuid_Avx512f"
 		test ebx, 00010000h
-		setnz byte ptr Cpuid_avx512f
+		setnz byte ptr Cpuid_Avx512f
 
 		;*********************************************************************************
 
@@ -155,9 +155,3 @@ _TEXT SEGMENT
 _TEXT ENDS
 
 END
-
-
-
-
-
-
