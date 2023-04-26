@@ -308,9 +308,6 @@
     <ClInclude Include="Units\tables.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="Units\exception.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Units\mutex.h">
       <Filter>Units</Filter>
     </ClInclude>

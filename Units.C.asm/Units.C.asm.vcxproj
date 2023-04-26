@@ -84,7 +84,6 @@
     <ClInclude Include="Units\crt.h" />
     <ClInclude Include="Units\errors.h" />
     <ClInclude Include="Units\events.h" />
-    <ClInclude Include="Units\exception.h" />
     <ClInclude Include="Units\executable.h" />
     <ClInclude Include="Units\files.h" />
     <ClInclude Include="Units\framework.h" />
