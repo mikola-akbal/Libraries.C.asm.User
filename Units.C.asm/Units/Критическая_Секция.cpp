@@ -21,24 +21,108 @@
 
 
 
-proc
-critical_section_initialize(critical_section_body * critical_section, const uint32 spin_count)
+namespace Критическая_Секция
 {
-	Framework::InitializeCriticalSection((Framework::LPCRITICAL_SECTION)critical_section);
-	Framework::SetCriticalSectionSpinCount((Framework::LPCRITICAL_SECTION)critical_section, spin_count);
-}
+	proc
+	Инициализировать
+	(
+		Тело * readonly Критическая_Секция,
+		readonly uint32 Количество_Спинов
+	)
+	{
+		if (Критическая_Секция == null)
+		{
+			Исключение_Критической_Секции Исключение_Критической_Секции;
 
-proc
-critical_section_release(critical_section_body * critical_section){
-	Framework::DeleteCriticalSection((Framework::LPCRITICAL_SECTION)critical_section);
-}
+			Исключение_Критической_Секции.Сообщение = L"Критическая_Секция == null";
 
-proc
-critical_section_lock(critical_section_body * critical_section){
-	Framework::EnterCriticalSection((Framework::LPCRITICAL_SECTION)critical_section);
-}
+			Исключение_Критической_Секции.Файл = __FILEW__;
 
-proc
-critical_section_unlock(critical_section_body * critical_section){
-	Framework::LeaveCriticalSection((Framework::LPCRITICAL_SECTION)critical_section);
+			Исключение_Критической_Секции.Номер_Строки = __LINE__;
+
+			throw Исключение_Критической_Секции;
+		}
+
+
+
+
+		Framework::InitializeCriticalSection(Критическая_Секция);
+
+		Framework::SetCriticalSectionSpinCount(Критическая_Секция, Количество_Спинов);
+	}
+
+
+
+
+	proc
+	Удалить(Тело * readonly Критическая_Секция)
+	{
+		if (Критическая_Секция == null)
+		{
+			Исключение_Критической_Секции Исключение_Критической_Секции;
+
+			Исключение_Критической_Секции.Сообщение = L"Критическая_Секция == null";
+
+			Исключение_Критической_Секции.Файл = __FILEW__;
+
+			Исключение_Критической_Секции.Номер_Строки = __LINE__;
+
+			throw Исключение_Критической_Секции;
+		}
+
+
+
+
+		Framework::DeleteCriticalSection(Критическая_Секция);
+	}
+
+
+
+
+	proc
+	Занять(Тело * readonly Критическая_Секция)
+	{
+		if (Критическая_Секция == null)
+		{
+			Исключение_Критической_Секции Исключение_Критической_Секции;
+
+			Исключение_Критической_Секции.Сообщение = L"Критическая_Секция == null";
+
+			Исключение_Критической_Секции.Файл = __FILEW__;
+
+			Исключение_Критической_Секции.Номер_Строки = __LINE__;
+
+			throw Исключение_Критической_Секции;
+		}
+
+
+
+
+		Framework::EnterCriticalSection(Критическая_Секция);
+	}
+
+
+
+
+	proc
+	Освободить(Тело * readonly Критическая_Секция)
+	{
+		if (Критическая_Секция == null)
+		{
+			Исключение_Критической_Секции Исключение_Критической_Секции;
+
+			Исключение_Критической_Секции.Сообщение = L"Критическая_Секция == null";
+
+			Исключение_Критической_Секции.Файл = __FILEW__;
+
+			Исключение_Критической_Секции.Номер_Строки = __LINE__;
+
+			throw Исключение_Критической_Секции;
+		}
+
+
+
+
+		Framework::LeaveCriticalSection(Критическая_Секция);
+	}
 }
