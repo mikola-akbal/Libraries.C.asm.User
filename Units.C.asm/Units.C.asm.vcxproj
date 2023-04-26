@@ -22,6 +22,7 @@
     <ClCompile Include="Units\aes.cpp" />
     <ClCompile Include="Units\atomic.cpp" />
     <ClCompile Include="Units\big.numbers.cpp" />
+    <ClCompile Include="Units\Cpuid.cpp" />
     <ClCompile Include="Units\critical.sections.cpp" />
     <ClCompile Include="Units\crt.cpp" />
     <ClCompile Include="Units\errors.cpp" />
@@ -79,6 +80,7 @@
     <ClInclude Include="Units\aes.h" />
     <ClInclude Include="Units\atomic.h" />
     <ClInclude Include="Units\big.numbers.h" />
+    <ClInclude Include="Units\Cpuid.h" />
     <ClInclude Include="Units\critical.sections.h" />
     <ClInclude Include="Units\crt.h" />
     <ClInclude Include="Units\errors.h" />
@@ -148,6 +150,10 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
+    </MASM>
+    <MASM Include="Units\Cpuid.amd64\Cpuid_Get.asm">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
     </MASM>
     <MASM Include="Units\Строка.amd64\memory_search.asm">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
@@ -461,6 +467,10 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <FileType>Document</FileType>
     </MASM>
+    <None Include="Units\Cpuid.amd64\Cpuid.inc">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </None>
     <None Include="Units\errors.amd64\errors.inc">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>

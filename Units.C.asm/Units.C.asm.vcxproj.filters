@@ -37,6 +37,9 @@
     <Filter Include="Units\Строка.amd64">
       <UniqueIdentifier>{edb0b28e-0653-425d-a42b-18a001effd9e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Units\Cpuid.amd64">
+      <UniqueIdentifier>{40430fb2-86cc-4002-abb0-b926f38e043f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Units\aes.cpp">
@@ -202,6 +205,9 @@
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Сокет.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
+    <ClCompile Include="Units\Cpuid.cpp">
       <Filter>Units</Filter>
     </ClCompile>
   </ItemGroup>
@@ -383,6 +389,9 @@
     <ClInclude Include="Units\Сокет.h">
       <Filter>Units</Filter>
     </ClInclude>
+    <ClInclude Include="Units\Cpuid.h">
+      <Filter>Units</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <MASM Include="Units\aes.amd64\aes.decrypt.random.delta.asm">
@@ -529,6 +538,9 @@
     <MASM Include="Units\Строка.amd64\memory_search.asm">
       <Filter>Units\Строка.amd64</Filter>
     </MASM>
+    <MASM Include="Units\Cpuid.amd64\Cpuid_Get.asm">
+      <Filter>Units\Cpuid.amd64</Filter>
+    </MASM>
   </ItemGroup>
   <ItemGroup>
     <None Include="Units\aes.amd64\aes.cpp.inc">
@@ -575,6 +587,9 @@
     </None>
     <None Include="Units\strings.amd64\strings.inc">
       <Filter>Units\strings.amd64</Filter>
+    </None>
+    <None Include="Units\Cpuid.amd64\Cpuid.inc">
+      <Filter>Units\Cpuid.amd64</Filter>
     </None>
   </ItemGroup>
 </Project>
