@@ -1,25 +1,55 @@
-﻿#include <string.h>
+﻿namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+
+
+
+
+	#ifndef String_H
+
+		#define String_H
+
+		#include <string.h>
+
+	#endif
+}
+
+
+
 
 #include "errors.h"
 #include "memory.h"
 #include "tables.h"
+#include "Критическая_Секция.h"
+
+
+
 
 static
 proc
 piece_lock(piece_structure * piece){
-	critical_section_lock(&piece->critical_section);
+	Критическая_Секция::Занять(&piece->critical_section);
 }
 
 static
 proc
 piece_unlock(piece_structure * piece){
-	critical_section_unlock(&piece->critical_section);
+	Критическая_Секция::Освободить(&piece->critical_section);
 }
 
 static
 proc
 piece_initialize(piece_structure * piece){
-	critical_section_initialize(&piece->critical_section);
+	Критическая_Секция::Инициализировать(&piece->critical_section);
 	piece->first = null;
 	piece->last = null;
 }
@@ -35,7 +65,7 @@ piece_release(piece_structure * piece){
 
 	piece_unlock(piece);
 
-	critical_section_release(&piece->critical_section);
+	Критическая_Секция::Удалить(&piece->critical_section);
 
 	while(current){
 		page_structure * next = current->next;
@@ -122,7 +152,7 @@ piece_compact(table_structure * table, const uint64 piece_index){
 												table->records_per_page * sizeof(bool) +
 												backward_index * table->record_length;
 
-						memcpy(forward_record, backward_record, (uint)table->record_length);
+						Framework::memcpy(forward_record, backward_record, (uint)table->record_length);
 						forward_page->occupied[forward_index] = true;
 						backward_page->occupied[backward_index] = false;
 						moved = true;
@@ -162,6 +192,9 @@ piece_compact(table_structure * table, const uint64 piece_index){
 	return true;
 }
 
+
+
+
 /* Creates, initializes and appends new page (in locked piece) */
 static
 bool
@@ -174,7 +207,7 @@ piece_append_page(table_structure * table, piece_structure * piece){
 		return false;
 	}
 
-	memset(page->occupied, 0, (uint)table->records_per_page * sizeof(bool));
+	Framework::memset(page->occupied, 0, (uint)table->records_per_page * sizeof(bool));
 
 	page->next = null;
 	page->previous = piece->last;
@@ -184,6 +217,9 @@ piece_append_page(table_structure * table, piece_structure * piece){
 
 	return true;
 }
+
+
+
 
 bool
 piece_enumerate_records(table_structure * table, const uint64 piece_index, record_callback occupied_callback, record_callback empty_callback){

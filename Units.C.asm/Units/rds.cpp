@@ -1,5 +1,35 @@
 ﻿#define _CRT_SECURE_NO_WARNINGS
-#include <string.h>
+
+
+
+
+namespace Framework
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+
+
+
+
+	#ifndef String_H
+
+		#define String_H
+
+		#include <string.h>
+
+	#endif
+}
+
+
+
 
 #include "Generic.h"
 #include "errors.h"
@@ -7,7 +37,7 @@
 #include "sockets.h"
 #include "strings.h"
 #include "threads.h"
-#include "critical.sections.h"
+#include "Критическая_Секция.h"
 #include "events.h"
 #include "time.h"
 #include "random.h"
@@ -15,10 +45,17 @@
 #include "Байтовый_Замок.h"
 #include "rds.h"
 
+
+
+
 /* Maximal length of transporting UDP packet */
 #define transport_maximal_length (508)
 
-typedef struct sending_packet_ {
+
+
+
+typedef struct sending_packet_
+{
 	/* Pointers to previous and next packets in a chain */
 	struct sending_packet_ * previous;
 	struct sending_packet_ * next;
@@ -34,13 +71,17 @@ typedef struct sending_packet_ {
 	byte buffer[transport_maximal_length];
 } sending_packet;
 
+
+
+
 /*	Sending task contains current list of packets for resending.
 	Packets are added to this list by rds_send().
 	Packets and removed from this list in two cases: 1) timeout; 2) receiving of confirmation.
 */
-typedef struct sending_task_ {
+typedef struct sending_task_
+{
 	/* critical_section guarding sending task */
-	critical_section_body critical_section;
+	Критическая_Секция::Тело critical_section;
 	/* Pointer to first packet in a chain */
 	sending_packet * first;
 	/* Sleeping event */
@@ -48,6 +89,9 @@ typedef struct sending_task_ {
 	/* Exit signal */
 	bool exit;
 } sending_task;
+
+
+
 
 /*	Sending thread repeats unconfirmed packets during this time, milliseconds.
 
@@ -69,10 +113,14 @@ typedef struct incoming_packet_ {
 	byte buffer[transport_maximal_length];
 } incoming_packet;
 
+
+
+
 /*	Segmented datagram.
 
 */
-typedef struct segmented_datagram_ {
+typedef struct segmented_datagram_
+{
 	/* Pointers to previous and next datagram in a chain */
 	struct segmented_datagram_ * previous;
 	struct segmented_datagram_ * next;
@@ -82,20 +130,30 @@ typedef struct segmented_datagram_ {
 	incoming_packet * first;
 } segmented_datagram;
 
+
+
+
 /*	Datagram accumulator.
 	Accumulates incomplete segmented datagrams.
 */
-typedef struct datagram_accumulator_ {
+typedef struct datagram_accumulator_
+{
 	/* critical_section, guarding accumulator */
-	critical_section_body critical_section;
+	Критическая_Секция::Тело critical_section;
 	/* Pointer to first segmented datagram in a chain */
 	segmented_datagram * first;
 } datagram_accumulator;
+
+
+
 
 /*	For avoiding duplication of datagrams, information about recent incoming datagrams is stored
 	in internal tables during this time, milliseconds.
 */
 #define recent_live (sending_live + 5 * 60 * 1000)
+
+
+
 
 /*	Recent one record.
 
@@ -311,14 +369,18 @@ sending_task_for_id(rds_engine * rds, const uint32 id){
 	return &rds->sending.tasks[id % rds->sending.count];
 }
 
+
+
+
 static
 uint32
-sending(rds_engine * rds){
+sending(rds_engine * rds)
+{
 	uint32 task_index = atomic_32_increment(&rds->sending.task_index);
 	sending_task * task = &rds->sending.tasks[task_index];
 
 	while(true){
-		critical_section_lock(&task->critical_section);
+		Критическая_Секция::Занять(&task->critical_section);
 
 		uint64 current_time;
 		if(milliseconds_since_unix_epoch(&current_time)){
@@ -350,7 +412,7 @@ sending(rds_engine * rds){
 		}
 		else { error("RDS.sending() - error in milliseconds_since_unix_epoch() - 1"); }
 
-		critical_section_unlock(&task->critical_section);
+		Критическая_Секция::Освободить(&task->critical_section);
 
 		if(!event_wait(task->event, 200)) { error("RDS.sending() - error in event_wait()"); }
 		if(task->exit) return 0;
@@ -362,7 +424,7 @@ proc
 incoming_proof(rds_engine * rds, const uint32 address, const uint16 port, const uint32 id){
 	sending_task * task = sending_task_for_id(rds, id);
 
-	critical_section_lock(&task->critical_section);
+	Критическая_Секция::Занять(&task->critical_section);
 
 	sending_packet * current_packet = task->first;
 
@@ -383,7 +445,7 @@ incoming_proof(rds_engine * rds, const uint32 address, const uint16 port, const 
 		current_packet = current_packet->next;
 	}
 
-	critical_section_unlock(&task->critical_section);
+	Критическая_Секция::Освободить(&task->critical_section);
 }
 
 static
@@ -441,7 +503,7 @@ incoming_segment_proof(rds_engine * rds, const uint32 address, const uint16 port
 {
 	sending_task * task = sending_task_for_id(rds, id);
 
-	critical_section_lock(&task->critical_section);
+	Критическая_Секция::Занять(&task->critical_section);
 
 	sending_packet * current_packet = task->first;
 
@@ -464,7 +526,7 @@ incoming_segment_proof(rds_engine * rds, const uint32 address, const uint16 port
 		current_packet = current_packet->next;
 	}
 
-	critical_section_unlock(&task->critical_section);
+	Критическая_Секция::Освободить(&task->critical_section);
 }
 
 /*	Datagram accumulator index depends certaintly from datagram's "id".
@@ -501,7 +563,7 @@ incoming_segment(rds_engine * rds, incoming_packet * packet){
 	uint32 address = packet->address;
 	uint16 port = packet->port;
 	datagram_accumulator * accumulator = datagram_accumulator_for_address_port_id(rds, address, port, id);
-	critical_section_lock(&accumulator->critical_section);
+	Критическая_Секция::Занять(&accumulator->critical_section);
 
 	do {
 		uint8 count = packet->buffer[7];
@@ -572,7 +634,7 @@ incoming_segment(rds_engine * rds, incoming_packet * packet){
 
 	} while(null);
 
-	critical_section_unlock(&accumulator->critical_section);
+	Критическая_Секция::Освободить(&accumulator->critical_section);
 }
 
 static
@@ -638,8 +700,9 @@ receiving(rds_engine * rds){
 
 inlay
 bool
-sending_task_initialize(sending_task * task){
-	critical_section_initialize(&task->critical_section);
+sending_task_initialize(sending_task * task)
+{
+	Критическая_Секция::Инициализировать(&task->critical_section);
 
 	task->first = null;
 
@@ -657,7 +720,7 @@ sending_task_initialize(sending_task * task){
 inlay
 proc
 datagram_accumulator_initialize(datagram_accumulator * accumulator){
-	critical_section_initialize(&accumulator->critical_section);
+	Критическая_Секция::Инициализировать(&accumulator->critical_section);
 	accumulator->first = null;
 }
 
@@ -685,7 +748,7 @@ rds_create(const uint32 accumulators_count, const uint32 sending_count, const ui
 			break;
 		}
 
-		memset(common, 0, (uint)common_length);
+		Framework::memset(common, 0, (uint)common_length);
 
 		uint offset = 0;
 
@@ -800,13 +863,13 @@ rds_send_one(rds_engine * rds, const uint32 address, const uint16 port, const by
 		uint32 id = atomic_32_increment(&rds->sending.id);
 		*(uint32 *)(packet->buffer + 2) = id;
 
-		memcpy(packet->buffer + 6, datagram, Length);
+		Framework::memcpy(packet->buffer + 6, datagram, Length);
 
 		packet->Length = 6 + Length;
 
 		sending_task * task = sending_task_for_id(rds, id);
 
-		critical_section_lock(&task->critical_section);
+		Критическая_Секция::Занять(&task->critical_section);
 
 		sending_packet_include(task, packet);
 
@@ -823,7 +886,7 @@ rds_send_one(rds_engine * rds, const uint32 address, const uint16 port, const by
 			packet->last_send = 0;
 		}
 
-		critical_section_unlock(&task->critical_section);
+		Критическая_Секция::Освободить(&task->critical_section);
 
 		result = true;
 	} while(null);
@@ -847,7 +910,7 @@ rds_send_segments(rds_engine * rds, const uint32 address, const uint16 port, con
 		count = (uint8)(Length / segment_maximal_length);
 		if(Length % segment_maximal_length) count++;
 
-		memset(packets, 0, sizeof(sending_packet *) * count);
+		Framework::memset(packets, 0, sizeof(sending_packet *) * count);
 
 		bool nested_break = false;
 		for(uint8 index = 0; index < count; index++){
@@ -878,14 +941,14 @@ rds_send_segments(rds_engine * rds, const uint32 address, const uint16 port, con
 			if(index != count - 1) segment_length = segment_maximal_length;
 			else segment_length = Length - index * segment_maximal_length;
 
-			memcpy(packets[index]->buffer + 8, datagram + index * segment_maximal_length, segment_length);
+			Framework::memcpy(packets[index]->buffer + 8, datagram + index * segment_maximal_length, segment_length);
 
 			packets[index]->Length = 8 + segment_length;
 		}
 
 		sending_task * task = sending_task_for_id(rds, id);
 
-		critical_section_lock(&task->critical_section);
+		Критическая_Секция::Занять(&task->critical_section);
 
 		for(uint8 index = 0; index < count; index++){
 			sending_packet_include(task, packets[index]);
@@ -904,7 +967,7 @@ rds_send_segments(rds_engine * rds, const uint32 address, const uint16 port, con
 			}
 		}
 
-		critical_section_unlock(&task->critical_section);
+		Критическая_Секция::Освободить(&task->critical_section);
 
 		result = true;
 	} while(null);

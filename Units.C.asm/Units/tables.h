@@ -4,7 +4,7 @@
 
 
 #include "Generic.h"
-#include "critical.sections.h"
+#include "Критическая_Секция.h"
 
 
 
@@ -34,7 +34,7 @@ typedef struct page_structure_ {
 
 typedef struct {
 	/* critical_section guarding piece */
-	critical_section_body critical_section;
+	Критическая_Секция::Тело critical_section;
 	/* Access to first and last page */
 	page_structure * first;
 	page_structure * last;
