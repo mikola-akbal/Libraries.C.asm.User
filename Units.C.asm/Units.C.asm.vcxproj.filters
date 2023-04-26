@@ -520,9 +520,6 @@
     <MASM Include="Units\Sueuf.amd64\Sueuf_Length_In_Symbols.asm">
       <Filter>Units\Sueuf.amd64</Filter>
     </MASM>
-    <MASM Include="Units\Строка.amd64\memory_search.asm">
-      <Filter>Units\Строка.amd64</Filter>
-    </MASM>
     <MASM Include="Units\Cpuid.amd64\Cpuid_Get.asm">
       <Filter>Units\Cpuid.amd64</Filter>
     </MASM>
