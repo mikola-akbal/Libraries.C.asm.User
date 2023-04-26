@@ -17,7 +17,7 @@
 
 #include "Generic.h"
 
-#include "memory.h"
+#include "Память.h"
 #include "errors.h"
 #include "time.h"
 
@@ -57,57 +57,57 @@ static
 uint64
 Rand_S()
 {
-	uint64 Result;
+	uint64 Результат;
 
-	uint32 Half;
-
-
+	uint32 Половина;
 
 
-	if (Framework::rand_s(&Half))
+
+
+	if (Framework::rand_s(&Половина))
 	{
 		error_errno();
 
 		error("Rand_S() - error in Framework::rand_s()");
 
-		*((uint16 *)&Half + 0) = (uint16)Framework::rand();
+		*((uint16 *)&Половина + 0) = (uint16)Framework::rand();
 
-		*((uint16 *)&Half + 1) = (uint16)Framework::rand();
+		*((uint16 *)&Половина + 1) = (uint16)Framework::rand();
 	}
 
-	Result = (uint64)Half << 32;
+	Результат = (uint64)Половина << 32;
 
 
 
 
-	if (Framework::rand_s(&Half))
+	if (Framework::rand_s(&Половина))
 	{
 		error_errno();
 
 		error("Rand_S() - error in Framework::rand_s()");
 
-		*((uint16 *)&Half + 0) = (uint16)Framework::rand();
+		*((uint16 *)&Половина + 0) = (uint16)Framework::rand();
 
-		*((uint16 *)&Half + 1) = (uint16)Framework::rand();
+		*((uint16 *)&Половина + 1) = (uint16)Framework::rand();
 	}
 
-	Result |= (uint64)Half;
+	Результат |= (uint64)Половина;
 
 
 
 
-	return Result;
+	return Результат;
 }
 
 
 
 
 byte *
-Allocate_Buffer_Of_Certain_Length_And_Fill_It_With_Random_Values(const uint Buffer_Length)
+Выделить_Буфер_Определённой_Длины_И_Заполнить_Его_Случайными_Значениями(readonly uint Длина_Буфера)
 {
-	if (Buffer_Length == 0)
+	if (Длина_Буфера == 0)
 	{
-		error(L"Allocate_Buffer_Of_Certain_Length_And_Fill_It_With_Random_Values() - Length == 0");
+		error(L"Выделить_Буфер_Определённой_Длины_И_Заполнить_Его_Случайными_Значениями() - Length == 0");
 
 		return null;
 	}
@@ -115,14 +115,10 @@ Allocate_Buffer_Of_Certain_Length_And_Fill_It_With_Random_Values(const uint Buff
 
 
 
-	byte * Buffer = memory_allocate(Buffer_Length);
-
-	if (Buffer == null)
-	{
-		error(L"Allocate_Buffer_Of_Certain_Length_And_Fill_It_With_Random_Values() - error in memory_allocate(). Buffer_Length = ", Buffer_Length);
-
-		return null;
-	}
+	byte *
+	Буфер =
+	(byte *)
+	Память::Выделить(Длина_Буфера);
 
 
 
@@ -132,14 +128,14 @@ Allocate_Buffer_Of_Certain_Length_And_Fill_It_With_Random_Values(const uint Buff
 
 
 
-	byte * Current_Pointer = Buffer;
+	byte * Текущий_Указатель = Буфер;
 
 
 
 
 	while (true)
 	{
-		if (Current_Pointer >= Buffer + Buffer_Length)
+		if (Текущий_Указатель >= Буфер + Длина_Буфера)
 		{
 			break;
 		}
@@ -147,32 +143,32 @@ Allocate_Buffer_Of_Certain_Length_And_Fill_It_With_Random_Values(const uint Buff
 
 
 
-		uint64 Random_Value = Rand_S();
+		uint64 Случайное_Значение = Rand_S();
 
 
 
 
-		uint Residue = Buffer + Buffer_Length - Current_Pointer;
+		uint Остаток = Буфер + Длина_Буфера - Текущий_Указатель;
 
 		// Whole uint64
-		if (sizeof(uint64) <= Residue)
+		if (length(uint64) <= Остаток)
 		{
-			*(uint64 *)Current_Pointer = Random_Value;
+			*(uint64 *)Текущий_Указатель = Случайное_Значение;
 
-			Current_Pointer += sizeof(uint64);
+			Текущий_Указатель += length(uint64);
 		}
 		// Less then uint64
 		else
 		{
-			for (uint Index = 0; Index < Residue; Index++)
+			for (uint Индекс = 0; Индекс < Остаток; Индекс++)
 			{
-				byte Random_Byte = (byte)Random_Value;
+				byte Random_Byte = (byte)Случайное_Значение;
 
-				*Current_Pointer = Random_Byte;
+				*Текущий_Указатель = Random_Byte;
 
-				Current_Pointer++;
+				Текущий_Указатель++;
 
-				Random_Value >>= 8;
+				Случайное_Значение >>= 8;
 			}
 		}
 	}
@@ -180,25 +176,25 @@ Allocate_Buffer_Of_Certain_Length_And_Fill_It_With_Random_Values(const uint Buff
 
 
 
-	return Buffer;
+	return Буфер;
 }
 
 
 
 
 byte *
-Allocate_Buffer_Of_Random_Length_And_Fill_It_With_Random_Values(const uint Minimal_Length, const uint Maximal_Length)
+Выделить_Буфер_Случайной_Длины_И_Заполнить_Его_Случайными_Значениями(readonly uint Минимальная_Длина, readonly uint Максимальная_Длина)
 {
-	if (Minimal_Length == 0)
+	if (Минимальная_Длина == 0)
 	{
-		error(L"Allocate_Buffer_Of_Random_Length_And_Fill_It_With_Random_Values() - Minimal_Length == 0");
+		error(L"Выделить_Буфер_Случайной_Длины_И_Заполнить_Его_Случайными_Значениями() - Минимальная_Длина == 0");
 
 		return null;
 	}
 
-	if (Minimal_Length > Maximal_Length)
+	if (Минимальная_Длина > Максимальная_Длина)
 	{
-		error(L"Allocate_Buffer_Of_Random_Length_And_Fill_It_With_Random_Values() - Minimal_Length > Maximal_Length");
+		error(L"Выделить_Буфер_Случайной_Длины_И_Заполнить_Его_Случайными_Значениями() - Минимальная_Длина > Максимальная_Длина");
 
 		return null;
 	}
@@ -206,18 +202,18 @@ Allocate_Buffer_Of_Random_Length_And_Fill_It_With_Random_Values(const uint Minim
 
 
 
-	uint Difference = Maximal_Length - Minimal_Length + 1; // Difference > 0
+	uint Difference = Максимальная_Длина - Минимальная_Длина + 1; // Difference > 0
 
 	Seed_Rand();
 
-	uint64 Random_Value = Rand_S();
+	uint64 Случайное_Значение = Rand_S();
 
-	uint Random_Offset = Random_Value % Difference;
+	uint Случайное_Смещение = Случайное_Значение % Difference;
 
-	uint Random_Length = Minimal_Length + Random_Offset;
-
-
+	uint Случайная_Длина = Минимальная_Длина + Случайное_Смещение;
 
 
-	return Allocate_Buffer_Of_Certain_Length_And_Fill_It_With_Random_Values(Random_Length);
+
+
+	return Выделить_Буфер_Определённой_Длины_И_Заполнить_Его_Случайными_Значениями(Случайная_Длина);
 }

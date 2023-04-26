@@ -20,7 +20,8 @@
 /// <param name="Length">Length of Buffer in bytes</param>
 /// 
 /// <returns>Pointer on the Buffer or null in case of error</returns>
-byte * Allocate_Buffer_Of_Certain_Length_And_Fill_It_With_Random_Values(const uint Buffer_Length);
+byte *
+Выделить_Буфер_Определённой_Длины_И_Заполнить_Его_Случайными_Значениями(readonly uint Длина_Буфера);
 
 
 
@@ -34,8 +35,9 @@ byte * Allocate_Buffer_Of_Certain_Length_And_Fill_It_With_Random_Values(const ui
 /// You must free the Buffer after using.
 /// </summary>
 /// 
-/// <param name="Minimal_Length">Minimal length of Buffer in bytes</param>
-/// <param name="Maximal_Length">Maximal length of Buffer in bytes</param>
+/// <param name="Минимальная_Длина">Minimal length of Buffer in bytes</param>
+/// <param name="Максимальная_Длина">Maximal length of Buffer in bytes</param>
 /// 
 /// <returns>Pointer on the Buffer or null in case of error</returns>
-byte * Allocate_Buffer_Of_Random_Length_And_Fill_It_With_Random_Values(const uint Minimal_Length, const uint Maximal_Length);
+byte *
+Выделить_Буфер_Случайной_Длины_И_Заполнить_Его_Случайными_Значениями(readonly uint Минимальная_Длина, readonly uint Максимальная_Длина);
