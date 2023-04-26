@@ -48,9 +48,6 @@
     <ClCompile Include="Units\errors.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\critical.sections.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Units\executable.cpp">
       <Filter>Units</Filter>
     </ClCompile>
@@ -207,6 +204,9 @@
     <ClCompile Include="Units\Байтовый_Замок.cpp">
       <Filter>Units</Filter>
     </ClCompile>
+    <ClCompile Include="Units\Критическая_Секция.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Units\aes.h">
@@ -222,9 +222,6 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\errors.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\critical.sections.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\executable.h">
@@ -381,6 +378,9 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Байтовый_Замок.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Критическая_Секция.h">
       <Filter>Units</Filter>
     </ClInclude>
   </ItemGroup>

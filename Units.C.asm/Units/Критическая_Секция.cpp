@@ -16,13 +16,14 @@
 
 
 #include "Generic.h"
-#include "critical.sections.h"
+#include "Критическая_Секция.h"
 
 
 
 
 proc
-critical_section_initialize(critical_section_body * critical_section, const uint32 spin_count){
+critical_section_initialize(critical_section_body * critical_section, const uint32 spin_count)
+{
 	Framework::InitializeCriticalSection((Framework::LPCRITICAL_SECTION)critical_section);
 	Framework::SetCriticalSectionSpinCount((Framework::LPCRITICAL_SECTION)critical_section, spin_count);
 }
