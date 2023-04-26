@@ -526,6 +526,9 @@
     <MASM Include="Units\Байтовый_Замок.amd64\Byte_Locker_Lock.asm">
       <Filter>Units\Байтовый_Замок.amd64</Filter>
     </MASM>
+    <MASM Include="Units\Строка.amd64\Memory_Search.asm">
+      <Filter>Units\Строка.amd64</Filter>
+    </MASM>
   </ItemGroup>
   <ItemGroup>
     <None Include="Units\aes.amd64\aes.cpp.inc">
