@@ -19,9 +19,6 @@
     <Filter Include="Units\time.stamp.counter.amd64">
       <UniqueIdentifier>{b31d8bf0-bd73-4c4d-8d45-5f366ee53b63}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Units\cpuid.amd64">
-      <UniqueIdentifier>{e8b29d8f-8111-44b4-9370-38ff0696fb9c}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Units\big.numbers.amd64">
       <UniqueIdentifier>{ac883035-6b5d-450b-9c28-d70ca5f8d4be}</UniqueIdentifier>
     </Filter>
@@ -79,9 +76,6 @@
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\stack.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\cpuid.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\window.functions.cpp">
@@ -261,9 +255,6 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\stack.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\cpuid.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\window.functions.h">
@@ -454,9 +445,6 @@
     <MASM Include="Units\errors.amd64\error.wsa.wrapped.asm">
       <Filter>Units\errors.amd64</Filter>
     </MASM>
-    <MASM Include="Units\cpuid.amd64\cpuid.retreive.asm">
-      <Filter>Units\cpuid.amd64</Filter>
-    </MASM>
     <MASM Include="Units\big.numbers.amd64\big.number.add.to.offset.asm">
       <Filter>Units\big.numbers.amd64</Filter>
     </MASM>
@@ -569,9 +557,6 @@
     </None>
     <None Include="Units\errors.amd64\errors.inc">
       <Filter>Units\errors.amd64</Filter>
-    </None>
-    <None Include="Units\cpuid.amd64\cpuid.inc">
-      <Filter>Units\cpuid.amd64</Filter>
     </None>
     <None Include="Units\big.numbers.amd64\big.number.squeeze.length.inc">
       <Filter>Units\big.numbers.amd64</Filter>

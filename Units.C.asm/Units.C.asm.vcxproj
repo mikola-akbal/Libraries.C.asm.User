@@ -22,7 +22,6 @@
     <ClCompile Include="Units\aes.cpp" />
     <ClCompile Include="Units\atomic.cpp" />
     <ClCompile Include="Units\big.numbers.cpp" />
-    <ClCompile Include="Units\cpuid.cpp" />
     <ClCompile Include="Units\critical.sections.cpp" />
     <ClCompile Include="Units\crt.cpp" />
     <ClCompile Include="Units\errors.cpp" />
@@ -80,7 +79,6 @@
     <ClInclude Include="Units\aes.h" />
     <ClInclude Include="Units\atomic.h" />
     <ClInclude Include="Units\big.numbers.h" />
-    <ClInclude Include="Units\cpuid.h" />
     <ClInclude Include="Units\critical.sections.h" />
     <ClInclude Include="Units\crt.h" />
     <ClInclude Include="Units\errors.h" />
@@ -442,20 +440,6 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <FileType>Document</FileType>
     </None>
-    <None Include="Units\cpuid.amd64\cpuid.inc">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <FileType>Document</FileType>
-    </None>
-    <MASM Include="Units\cpuid.amd64\cpuid.retreive.asm">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <FileType>Document</FileType>
-    </MASM>
     <MASM Include="Units\errors.amd64\error.errno.wrapped.asm">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
