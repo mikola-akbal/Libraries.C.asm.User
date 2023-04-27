@@ -8922,7 +8922,7 @@ namespace Журнал
 
 
 	proc
-	Запись_Ошибка_Общего_Диалога()
+	Запись_CommDlgExtendedError()
 	{
 		try
 		{
