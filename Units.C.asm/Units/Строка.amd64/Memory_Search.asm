@@ -27,7 +27,7 @@ _TEXT SEGMENT
 		push rsi
 		push rdi
 
-		; if(memory_length < search_length) return null;
+		; if (memory_length < search_length) return null;
 		cmp memory_length, search_length
 		jb zero
 
@@ -88,7 +88,7 @@ _TEXT SEGMENT
 			; repeat "cmpsq" segments times or until non-equal segment found
 			repe cmpsq
 
-			; if(non-equal segment found) goto continue;
+			; if (non-equal segment found) goto continue;
 			jne continue
 
 			; counter = residue
@@ -97,7 +97,7 @@ _TEXT SEGMENT
 			; repeat "cmpsb" residue times or until non-equal byte found
 			repe cmpsb
 
-			; if(non-equal byte found) goto continue;
+			; if (non-equal byte found) goto continue;
 			jne continue
 
 			; result = memory
@@ -108,7 +108,7 @@ _TEXT SEGMENT
 
 			; memory++
 			inc memory_
-			; if(memory <= last) goto search_cycle
+			; if (memory <= last) goto search_cycle
 			cmp memory_, last
 			jbe search_cycle
 
