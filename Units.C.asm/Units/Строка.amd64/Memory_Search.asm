@@ -39,17 +39,17 @@ _TEXT SEGMENT
 		sub Posledniy_Ukazatel, Dlina_Iskomogo
 		add Posledniy_Ukazatel, Oblast_Poiska
 
-				; r10 - assign for "segments"
-				segments TEXTEQU <r10>
+				; r10 - назначить для "Kolicestvo_Segmentov"
+				Kolicestvo_Segmentov TEXTEQU <r10>
 
-				; r11 - assign for "residue"
+				; r11 - назначить для "residue"
 				residue TEXTEQU <r11>
 
-		; uint segments = Dlina_Iskomogo / length(uint);
-		mov segments, Dlina_Iskomogo
-		shr segments, 3
+		; readonly uint Kolicestvo_Segmentov = Dlina_Iskomogo / length(uint);
+		mov Kolicestvo_Segmentov, Dlina_Iskomogo
+		shr Kolicestvo_Segmentov, 3
 
-		; uint residue = Dlina_Iskomogo % length(uint);
+		; readonly uint residue = Dlina_Iskomogo % length(uint);
 		mov residue, Dlina_Iskomogo
 		and residue, 7
 
@@ -67,10 +67,10 @@ _TEXT SEGMENT
 
 	Search_Cycle:
 
-					; rsi - assign for "Source"
+					; rsi - назначить для "Source"
 					Source TEXTEQU <rsi>
 
-					; rdi - assign for "Destination"
+					; rdi - назначить для "Destination"
 					Destination TEXTEQU <rdi>
 
 			; Source = Iskomoe
@@ -79,16 +79,16 @@ _TEXT SEGMENT
 			; Destination = Oblast_Poiska
 			mov Destination, Oblast_Poiska
 
-					; rcx - assign for "Counter" in REP
+					; rcx - назначить для "Counter" в REP
 					Counter TEXTEQU <rcx>
 
-			; Counter = segments
-			mov Counter, segments
+			; Counter = Kolicestvo_Segmentov
+			mov Counter, Kolicestvo_Segmentov
 
-			; set Zero Flag to 0 - for case (segments == 0) - cmpsq is not executed in this case
+			; set Zero Flag to 0 - for case (Kolicestvo_Segmentov == 0) - cmpsq is not executed in this case
 			xor rax, rax
 
-			; repeat "cmpsq" segments times or until non-equal segment found
+			; repeat "cmpsq" Kolicestvo_Segmentov times or until non-equal segment found
 			repe cmpsq
 
 			; if (non-equal segment found) goto Continue;
