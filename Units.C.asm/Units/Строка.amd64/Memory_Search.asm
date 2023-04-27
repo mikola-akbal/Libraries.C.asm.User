@@ -20,23 +20,23 @@ _TEXT SEGMENT
 				; assign aliases of arguments
 				memory_ TEXTEQU <rcx>
 				Dlina_Oblasti_Poiska TEXTEQU <rdx>
-				search TEXTEQU <r8>
-				search_length TEXTEQU <r9>
+				Iskomoe TEXTEQU <r8>
+				Dlina_Iskomogo TEXTEQU <r9>
 
 		; save non-volatile registers
 		push rsi
 		push rdi
 
-		; if (Dlina_Oblasti_Poiska < search_length) return null;
-		cmp Dlina_Oblasti_Poiska, search_length
+		; if (Dlina_Oblasti_Poiska < Dlina_Iskomogo) return null;
+		cmp Dlina_Oblasti_Poiska, Dlina_Iskomogo
 		jb Null
 
 				; rdx - переназначить для "Posledniy_Ukazatel"
 				Dlina_Oblasti_Poiska TEXTEQU <undef>
 				Posledniy_Ukazatel TEXTEQU <rdx>
 
-		; readonly byte * readonly Posledniy_Ukazatel = memory + Dlina_Oblasti_Poiska - search_length;
-		sub Posledniy_Ukazatel, search_length
+		; readonly byte * readonly Posledniy_Ukazatel = memory + Dlina_Oblasti_Poiska - Dlina_Iskomogo;
+		sub Posledniy_Ukazatel, Dlina_Iskomogo
 		add Posledniy_Ukazatel, memory_
 
 				; r10 - assign for "segments"
@@ -44,19 +44,19 @@ _TEXT SEGMENT
 				; r11 - assign for "residue"
 				residue TEXTEQU <r11>
 
-		; uint segments = search_length / sizeof(uint);
-		mov segments, search_length
+		; uint segments = Dlina_Iskomogo / length(uint);
+		mov segments, Dlina_Iskomogo
 		shr segments, 3
 
-		; uint residue = search_length % sizeof(uint);
-		mov residue, search_length
+		; uint residue = Dlina_Iskomogo % length(uint);
+		mov residue, Dlina_Iskomogo
 		and residue, 7
 
-		; search_length = memory_ (before reassign)
-		mov search_length, memory_
+		; Dlina_Iskomogo = memory_ (before reassign)
+		mov Dlina_Iskomogo, memory_
 
 				; r9 - reassign for "memory"
-				search_length TEXTEQU <undef>
+				Dlina_Iskomogo TEXTEQU <undef>
 				memory_ TEXTEQU <undef>
 				memory_ TEXTEQU <r9>
 
@@ -68,11 +68,12 @@ _TEXT SEGMENT
 
 					; rsi - assign for "source"
 					source TEXTEQU <rsi>
+
 					; rdi - assign for "destination"
 					destination TEXTEQU <rdi>
 
-			; source = search
-			mov source, search
+			; source = Iskomoe
+			mov source, Iskomoe
 			; destination = memory
 			mov destination, memory_
 
