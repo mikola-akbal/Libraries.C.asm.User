@@ -29,7 +29,7 @@ _TEXT SEGMENT
 
 		; if (memory_length < search_length) return null;
 		cmp memory_length, search_length
-		jb zero
+		jb Null
 
 				; rdx - reassign for "last"
 				memory_length TEXTEQU <undef>
@@ -64,7 +64,7 @@ _TEXT SEGMENT
 
 			; for(; memory <= last; memory++){
 
-	search_cycle:
+	Search_Cycle:
 
 					; rsi - assign for "source"
 					source TEXTEQU <rsi>
@@ -88,8 +88,8 @@ _TEXT SEGMENT
 			; repeat "cmpsq" segments times or until non-equal segment found
 			repe cmpsq
 
-			; if (non-equal segment found) goto continue;
-			jne continue
+			; if (non-equal segment found) goto Continue;
+			jne Continue
 
 			; counter = residue
 			mov counter, residue
@@ -97,29 +97,29 @@ _TEXT SEGMENT
 			; repeat "cmpsb" residue times or until non-equal byte found
 			repe cmpsb
 
-			; if (non-equal byte found) goto continue;
-			jne continue
+			; if (non-equal byte found) goto Continue;
+			jne Continue
 
-			; result = memory
+			; Result = memory
 			mov rax, memory_
-			jmp exit
+			jmp Exit
 
-	continue:
+	Continue:
 
 			; memory++
 			inc memory_
-			; if (memory <= last) goto search_cycle
+			; if (memory <= last) goto Search_Cycle
 			cmp memory_, last
-			jbe search_cycle
+			jbe Search_Cycle
 
 	;********************** search cycle - end **************************
 
-	zero:
+	Null:
 
-		; result = null
+		; Result = null
 		xor rax, rax
 
-	exit:
+	Exit:
 
 		; restore non-volatile registers
 		pop rdi
