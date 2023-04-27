@@ -18,7 +18,7 @@ _TEXT SEGMENT
 	Memory_Search PROC
 
 				; assign aliases of arguments
-				memory_ TEXTEQU <rcx>
+				Oblast_Poiska TEXTEQU <rcx>
 				Dlina_Oblasti_Poiska TEXTEQU <rdx>
 				Iskomoe TEXTEQU <r8>
 				Dlina_Iskomogo TEXTEQU <r9>
@@ -35,9 +35,9 @@ _TEXT SEGMENT
 				Dlina_Oblasti_Poiska TEXTEQU <undef>
 				Posledniy_Ukazatel TEXTEQU <rdx>
 
-		; readonly byte * readonly Posledniy_Ukazatel = memory + Dlina_Oblasti_Poiska - Dlina_Iskomogo;
+		; readonly byte * readonly Posledniy_Ukazatel = Oblast_Poiska + Dlina_Oblasti_Poiska - Dlina_Iskomogo;
 		sub Posledniy_Ukazatel, Dlina_Iskomogo
-		add Posledniy_Ukazatel, memory_
+		add Posledniy_Ukazatel, Oblast_Poiska
 
 				; r10 - assign for "segments"
 				segments TEXTEQU <r10>
@@ -53,17 +53,17 @@ _TEXT SEGMENT
 		mov residue, Dlina_Iskomogo
 		and residue, 7
 
-		; Dlina_Iskomogo = memory_ (before reassign)
-		mov Dlina_Iskomogo, memory_
+		; Dlina_Iskomogo = Oblast_Poiska (before reassign)
+		mov Dlina_Iskomogo, Oblast_Poiska
 
-				; r9 - reassign for "memory"
+				; r9 - переназначить для "Oblast_Poiska"
 				Dlina_Iskomogo TEXTEQU <undef>
-				memory_ TEXTEQU <undef>
-				memory_ TEXTEQU <r9>
+				Oblast_Poiska TEXTEQU <undef>
+				Oblast_Poiska TEXTEQU <r9>
 
 	;************************* Цикл поиска *****************************
 
-			; for(; memory <= Posledniy_Ukazatel; memory++){
+			; for(; Oblast_Poiska <= Posledniy_Ukazatel; Oblast_Poiska++){
 
 	Search_Cycle:
 
@@ -76,8 +76,8 @@ _TEXT SEGMENT
 			; Source = Iskomoe
 			mov Source, Iskomoe
 
-			; Destination = memory
-			mov Destination, memory_
+			; Destination = Oblast_Poiska
+			mov Destination, Oblast_Poiska
 
 					; rcx - assign for "Counter" in REP
 					Counter TEXTEQU <rcx>
@@ -103,17 +103,17 @@ _TEXT SEGMENT
 			; if (non-equal byte found) goto Continue;
 			jne Continue
 
-			; Результат = memory
-			mov rax, memory_
+			; Результат = Oblast_Poiska
+			mov rax, Oblast_Poiska
 			jmp Exit
 
 	Continue:
 
-			; memory++
-			inc memory_
+			; Oblast_Poiska++
+			inc Oblast_Poiska
 
-			; if (memory <= Posledniy_Ukazatel) goto Search_Cycle
-			cmp memory_, Posledniy_Ukazatel
+			; if (Oblast_Poiska <= Posledniy_Ukazatel) goto Search_Cycle
+			cmp Oblast_Poiska, Posledniy_Ukazatel
 			jbe Search_Cycle
 
 	;********************** Цикл поиска - конец **************************
