@@ -19,7 +19,7 @@ _TEXT SEGMENT
 
 				; assign aliases of arguments
 				memory_ TEXTEQU <rcx>
-				memory_length TEXTEQU <rdx>
+				Dlina_Oblasti_Poiska TEXTEQU <rdx>
 				search TEXTEQU <r8>
 				search_length TEXTEQU <r9>
 
@@ -27,15 +27,15 @@ _TEXT SEGMENT
 		push rsi
 		push rdi
 
-		; if (memory_length < search_length) return null;
-		cmp memory_length, search_length
+		; if (Dlina_Oblasti_Poiska < search_length) return null;
+		cmp Dlina_Oblasti_Poiska, search_length
 		jb Null
 
 				; rdx - reassign for "last"
-				memory_length TEXTEQU <undef>
+				Dlina_Oblasti_Poiska TEXTEQU <undef>
 				last TEXTEQU <rdx>
 
-		; const byte * last = memory + memory_length - search_length;
+		; const byte * last = memory + Dlina_Oblasti_Poiska - search_length;
 		sub last, search_length
 		add last, memory_
 
