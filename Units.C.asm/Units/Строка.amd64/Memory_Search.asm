@@ -23,7 +23,7 @@ _TEXT SEGMENT
 				Iskomoe TEXTEQU <r8>
 				Dlina_Iskomogo TEXTEQU <r9>
 
-		; save non-volatile registers
+		; Сохранить неизменяемые регистры
 		push rsi
 		push rdi
 
@@ -41,6 +41,7 @@ _TEXT SEGMENT
 
 				; r10 - assign for "segments"
 				segments TEXTEQU <r10>
+
 				; r11 - assign for "residue"
 				residue TEXTEQU <r11>
 
@@ -66,22 +67,23 @@ _TEXT SEGMENT
 
 	Search_Cycle:
 
-					; rsi - assign for "source"
-					source TEXTEQU <rsi>
+					; rsi - assign for "Source"
+					Source TEXTEQU <rsi>
 
-					; rdi - assign for "destination"
-					destination TEXTEQU <rdi>
+					; rdi - assign for "Destination"
+					Destination TEXTEQU <rdi>
 
-			; source = Iskomoe
-			mov source, Iskomoe
-			; destination = memory
-			mov destination, memory_
+			; Source = Iskomoe
+			mov Source, Iskomoe
 
-					; rcx - assign for "counter" in REP
-					counter TEXTEQU <rcx>
+			; Destination = memory
+			mov Destination, memory_
 
-			; counter = segments
-			mov counter, segments
+					; rcx - assign for "Counter" in REP
+					Counter TEXTEQU <rcx>
+
+			; Counter = segments
+			mov Counter, segments
 
 			; set Zero Flag to 0 - for case (segments == 0) - cmpsq is not executed in this case
 			xor rax, rax
@@ -92,8 +94,8 @@ _TEXT SEGMENT
 			; if (non-equal segment found) goto Continue;
 			jne Continue
 
-			; counter = residue
-			mov counter, residue
+			; Counter = residue
+			mov Counter, residue
 
 			; repeat "cmpsb" residue times or until non-equal byte found
 			repe cmpsb
@@ -101,7 +103,7 @@ _TEXT SEGMENT
 			; if (non-equal byte found) goto Continue;
 			jne Continue
 
-			; Result = memory
+			; Результат = memory
 			mov rax, memory_
 			jmp Exit
 
@@ -118,12 +120,12 @@ _TEXT SEGMENT
 
 	Null:
 
-		; Result = null
+		; Результат = null
 		xor rax, rax
 
 	Exit:
 
-		; restore non-volatile registers
+		; Восстановить неизменяемые регистры
 		pop rdi
 		pop rsi
 
