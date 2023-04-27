@@ -27,6 +27,21 @@ _TEXT SEGMENT
 		push rsi
 		push rdi
 
+		; Если длина искомого равна 0,
+		; считаем, что найдено в начале области поиска
+		; 
+		; if (Длина_Искомого == 0) return (byte *)Область_Поиска;
+		test Dlina_Iskomogo, Dlina_Iskomogo
+		jnz Sleduusaya_Proverka
+
+			; Длина_Искомого == 0
+
+			; Результат = Oblast_Poiska
+			mov rax, Oblast_Poiska
+			jmp Exit
+
+	Sleduusaya_Proverka:
+
 		; if (Dlina_Oblasti_Poiska < Dlina_Iskomogo) return null;
 		cmp Dlina_Oblasti_Poiska, Dlina_Iskomogo
 		jb Null
