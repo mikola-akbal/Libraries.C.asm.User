@@ -17,7 +17,7 @@ _TEXT SEGMENT
 	PUBLIC Memory_Search
 	Memory_Search PROC
 
-				; assign aliases of arguments
+				; Назначаем алиасы для аргументов
 				Oblast_Poiska TEXTEQU <rcx>
 				Dlina_Oblasti_Poiska TEXTEQU <rdx>
 				Iskomoe TEXTEQU <r8>
@@ -53,17 +53,17 @@ _TEXT SEGMENT
 		mov Ostatok, Dlina_Iskomogo
 		and Ostatok, 7
 
-		; Dlina_Iskomogo = Oblast_Poiska (before reassign)
+		; Dlina_Iskomogo = Oblast_Poiska (перед переназначением)
 		mov Dlina_Iskomogo, Oblast_Poiska
 
-				; r9 - переназначить для "Oblast_Poiska"
+				; r9 - переназначить для "Tekusiy_Ukazatel"
 				Dlina_Iskomogo TEXTEQU <undef>
 				Oblast_Poiska TEXTEQU <undef>
-				Oblast_Poiska TEXTEQU <r9>
+				Tekusiy_Ukazatel TEXTEQU <r9>
 
 	;************************* Цикл поиска *****************************
 
-			; for(; Oblast_Poiska <= Posledniy_Ukazatel; Oblast_Poiska++){
+			; for(; Tekusiy_Ukazatel <= Posledniy_Ukazatel; Tekusiy_Ukazatel++){
 
 	Search_Cycle:
 
@@ -76,8 +76,8 @@ _TEXT SEGMENT
 			; Source = Iskomoe
 			mov Source, Iskomoe
 
-			; Destination = Oblast_Poiska
-			mov Destination, Oblast_Poiska
+			; Destination = Tekusiy_Ukazatel
+			mov Destination, Tekusiy_Ukazatel
 
 					; rcx - назначить для "Counter" в REP
 					Counter TEXTEQU <rcx>
@@ -103,17 +103,17 @@ _TEXT SEGMENT
 			; if (найден неравный байт) goto Continue;
 			jne Continue
 
-			; Результат = Oblast_Poiska
-			mov rax, Oblast_Poiska
+			; Результат = Tekusiy_Ukazatel
+			mov rax, Tekusiy_Ukazatel
 			jmp Exit
 
 	Continue:
 
-			; Oblast_Poiska++
-			inc Oblast_Poiska
+			; Tekusiy_Ukazatel++
+			inc Tekusiy_Ukazatel
 
-			; if (Oblast_Poiska <= Posledniy_Ukazatel) goto Search_Cycle
-			cmp Oblast_Poiska, Posledniy_Ukazatel
+			; if (Tekusiy_Ukazatel <= Posledniy_Ukazatel) goto Search_Cycle
+			cmp Tekusiy_Ukazatel, Posledniy_Ukazatel
 			jbe Search_Cycle
 
 	;********************** Цикл поиска - конец **************************
