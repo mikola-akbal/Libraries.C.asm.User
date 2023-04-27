@@ -42,16 +42,16 @@ _TEXT SEGMENT
 				; r10 - назначить для "Kolicestvo_Segmentov"
 				Kolicestvo_Segmentov TEXTEQU <r10>
 
-				; r11 - назначить для "residue"
-				residue TEXTEQU <r11>
+				; r11 - назначить для "Ostatok"
+				Ostatok TEXTEQU <r11>
 
 		; readonly uint Kolicestvo_Segmentov = Dlina_Iskomogo / length(uint);
 		mov Kolicestvo_Segmentov, Dlina_Iskomogo
 		shr Kolicestvo_Segmentov, 3
 
-		; readonly uint residue = Dlina_Iskomogo % length(uint);
-		mov residue, Dlina_Iskomogo
-		and residue, 7
+		; readonly uint Ostatok = Dlina_Iskomogo % length(uint);
+		mov Ostatok, Dlina_Iskomogo
+		and Ostatok, 7
 
 		; Dlina_Iskomogo = Oblast_Poiska (before reassign)
 		mov Dlina_Iskomogo, Oblast_Poiska
@@ -85,22 +85,22 @@ _TEXT SEGMENT
 			; Counter = Kolicestvo_Segmentov
 			mov Counter, Kolicestvo_Segmentov
 
-			; set Zero Flag to 0 - for case (Kolicestvo_Segmentov == 0) - cmpsq is not executed in this case
+			; Установить Zero Flag в 0 - для случая (Kolicestvo_Segmentov == 0) - cmpsq не исполняется в этом случае
 			xor rax, rax
 
-			; repeat "cmpsq" Kolicestvo_Segmentov times or until non-equal segment found
+			; Повторить "cmpsq" Kolicestvo_Segmentov раз пока сегменты равны
 			repe cmpsq
 
-			; if (non-equal segment found) goto Continue;
+			; if (найден неравный сегмент) goto Continue;
 			jne Continue
 
-			; Counter = residue
-			mov Counter, residue
+			; Counter = Ostatok
+			mov Counter, Ostatok
 
-			; repeat "cmpsb" residue times or until non-equal byte found
+			; Повторить "cmpsb" Ostatok раз пока байты равны
 			repe cmpsb
 
-			; if (non-equal byte found) goto Continue;
+			; if (найден неравный байт) goto Continue;
 			jne Continue
 
 			; Результат = Oblast_Poiska
