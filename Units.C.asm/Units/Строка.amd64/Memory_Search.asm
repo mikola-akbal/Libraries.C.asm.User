@@ -31,13 +31,13 @@ _TEXT SEGMENT
 		cmp Dlina_Oblasti_Poiska, search_length
 		jb Null
 
-				; rdx - reassign for "last"
+				; rdx - переназначить для "Posledniy_Ukazatel"
 				Dlina_Oblasti_Poiska TEXTEQU <undef>
-				last TEXTEQU <rdx>
+				Posledniy_Ukazatel TEXTEQU <rdx>
 
-		; const byte * last = memory + Dlina_Oblasti_Poiska - search_length;
-		sub last, search_length
-		add last, memory_
+		; readonly byte * readonly Posledniy_Ukazatel = memory + Dlina_Oblasti_Poiska - search_length;
+		sub Posledniy_Ukazatel, search_length
+		add Posledniy_Ukazatel, memory_
 
 				; r10 - assign for "segments"
 				segments TEXTEQU <r10>
@@ -60,9 +60,9 @@ _TEXT SEGMENT
 				memory_ TEXTEQU <undef>
 				memory_ TEXTEQU <r9>
 
-	;************************* search cycle *****************************
+	;************************* Цикл поиска *****************************
 
-			; for(; memory <= last; memory++){
+			; for(; memory <= Posledniy_Ukazatel; memory++){
 
 	Search_Cycle:
 
@@ -108,11 +108,12 @@ _TEXT SEGMENT
 
 			; memory++
 			inc memory_
-			; if (memory <= last) goto Search_Cycle
-			cmp memory_, last
+
+			; if (memory <= Posledniy_Ukazatel) goto Search_Cycle
+			cmp memory_, Posledniy_Ukazatel
 			jbe Search_Cycle
 
-	;********************** search cycle - end **************************
+	;********************** Цикл поиска - конец **************************
 
 	Null:
 
