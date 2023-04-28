@@ -20,7 +20,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Units\aes.cpp" />
-    <ClCompile Include="Units\atomic.cpp" />
     <ClCompile Include="Units\big.numbers.cpp" />
     <ClCompile Include="Units\Cpuid.cpp" />
     <ClCompile Include="Units\crt.cpp" />
@@ -77,7 +76,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Units\aes.h" />
-    <ClInclude Include="Units\atomic.h" />
     <ClInclude Include="Units\big.numbers.h" />
     <ClInclude Include="Units\Cpuid.h" />
     <ClInclude Include="Units\crt.h" />
@@ -316,13 +314,6 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
       <FileType>Document</FileType>
     </None>
-    <MASM Include="Units\atomic.amd64\atomic.32.increment.asm">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <FileType>Document</FileType>
-    </MASM>
     <MASM Include="Units\big.numbers.amd64\big.number.add.to.offset.asm">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>

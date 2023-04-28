@@ -41,7 +41,7 @@ namespace Framework
 #include "events.h"
 #include "time.h"
 #include "random.h"
-#include "atomic.h"
+#include "Interlocked.h"
 #include "Байтовый_Замок.h"
 #include "rds.h"
 
@@ -376,7 +376,12 @@ static
 uint32
 sending(rds_engine * rds)
 {
-	uint32 task_index = atomic_32_increment(&rds->sending.task_index);
+	uint32 task_index = Interlocked::Инкремент(&rds->sending.task_index);
+
+	// После замены atomic_32_increment (возвращавшей начальное значение)
+	// на Interlocked::Инкремент (возвращающей результат инкремента)
+	task_index--;
+
 	sending_task * task = &rds->sending.tasks[task_index];
 
 	while(true){
@@ -860,7 +865,12 @@ rds_send_one(rds_engine * rds, const uint32 address, const uint16 port, const by
 		packet->buffer[0] = rds_version_0;
 		packet->buffer[1] = one;
 
-		uint32 id = atomic_32_increment(&rds->sending.id);
+		uint32 id = Interlocked::Инкремент(&rds->sending.id);
+
+		// После замены atomic_32_increment (возвращавшей начальное значение)
+		// на Interlocked::Инкремент (возвращающей результат инкремента)
+		id--;
+
 		*(uint32 *)(packet->buffer + 2) = id;
 
 		Framework::memcpy(packet->buffer + 6, datagram, Length);
@@ -923,7 +933,11 @@ rds_send_segments(rds_engine * rds, const uint32 address, const uint16 port, con
 		}
 		if(nested_break) break;
 
-		uint32 id = atomic_32_increment(&rds->sending.id);
+		uint32 id = Interlocked::Инкремент(&rds->sending.id);
+
+		// После замены atomic_32_increment (возвращавшей начальное значение)
+		// на Interlocked::Инкремент (возвращающей результат инкремента)
+		id--;
 
 		for(uint8 index = 0; index < count; index++){
 			packets[index]->address = address;

@@ -7,9 +7,6 @@
     <Filter Include="Units\aes.amd64">
       <UniqueIdentifier>{7f4eea33-9d7c-4ce2-994b-54fc957a3975}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Units\atomic.amd64">
-      <UniqueIdentifier>{e7b78f3b-e185-4bf2-bb47-754f8cce56d0}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Units\errors.amd64">
       <UniqueIdentifier>{f1f37ef3-1f3d-4891-9e2c-5c8d293e2f07}</UniqueIdentifier>
     </Filter>
@@ -129,9 +126,6 @@
     <ClCompile Include="Units\module.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\atomic.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Units\time.stamp.counter.cpp">
       <Filter>Units</Filter>
     </ClCompile>
@@ -216,9 +210,6 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\targetver.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\atomic.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\errors.h">
@@ -432,9 +423,6 @@
     </MASM>
     <MASM Include="Units\aes.amd64\aes.substitute.uint32.asm">
       <Filter>Units\aes.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\atomic.amd64\atomic.32.increment.asm">
-      <Filter>Units\atomic.amd64</Filter>
     </MASM>
     <MASM Include="Units\errors.amd64\error.errno.wrapped.asm">
       <Filter>Units\errors.amd64</Filter>
