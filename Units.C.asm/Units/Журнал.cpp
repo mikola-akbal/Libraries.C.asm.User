@@ -2556,118 +2556,6 @@ namespace Журнал
 		static
 		readonly
 		ascii8 *
-		Имена_0_42[] =
-		{
-			"",					// [ 0]
-			"EPERM",			// [ 1]
-			"ENOENT",			// [ 2]
-			"ESRCH",			// [ 3]
-			"EINTR",			// [ 4]
-			"EIO",				// [ 5]
-			"ENXIO",			// [ 6]
-			"E2BIG",			// [ 7]
-			"ENOEXEC",			// [ 8]
-			"EBADF",			// [ 9]
-			"ECHILD",			// [10]
-			"EAGAIN",			// [11]
-			"ENOMEM",			// [12]
-			"EACCES",			// [13]
-			"EFAULT",			// [14]
-			"",					// [15]
-			"EBUSY",			// [16]
-			"EEXIST",			// [17]
-			"EXDEV",			// [18]
-			"ENODEV",			// [19]
-			"ENOTDIR",			// [20]
-			"EISDIR",			// [21]
-			"EINVAL",			// [22]
-			"ENFILE",			// [23]
-			"EMFILE",			// [24]
-			"ENOTTY",			// [25]
-			"",					// [26]
-			"EFBIG",			// [27]
-			"ENOSPC",			// [28]
-			"ESPIPE",			// [29]
-			"EROFS",			// [30]
-			"EMLINK",			// [31]
-			"EPIPE",			// [32]
-			"EDOM",				// [33]
-			"ERANGE",			// [34]
-			"",					// [35]
-			"EDEADLK",			// [36]
-			"",					// [37]
-			"ENAMETOOLONG",		// [38]
-			"ENOLCK",			// [39]
-			"ENOSYS",			// [40]
-			"ENOTEMPTY",		// [41]
-			"EILSEQ"			// [42]
-		};
-
-
-
-
-		static
-		readonly
-		ascii8 *
-		Имя_80 = "STRUNCATE";
-
-
-
-
-		static
-		readonly
-		ascii8 *
-		Имена_100_140[] =
-		{
-			"EADDRINUSE",		// [100]
-			"EADDRNOTAVAIL",	// [101]
-			"EAFNOSUPPORT",		// [102]
-			"EALREADY",			// [103]
-			"EBADMSG",			// [104]
-			"ECANCELED",		// [105]
-			"ECONNABORTED",		// [106]
-			"ECONNREFUSED",		// [107]
-			"ECONNRESET",		// [108]
-			"EDESTADDRREQ",		// [109]
-			"EHOSTUNREACH",		// [110]
-			"EIDRM",			// [111]
-			"EINPROGRESS",		// [112]
-			"EISCONN",			// [113]
-			"ELOOP",			// [114]
-			"EMSGSIZE",			// [115]
-			"ENETDOWN",			// [116]
-			"ENETRESET",		// [117]
-			"ENETUNREACH",		// [118]
-			"ENOBUFS",			// [119]
-			"ENODATA",			// [120]
-			"ENOLINK",			// [121]
-			"ENOMSG",			// [122]
-			"ENOPROTOOPT",		// [123]
-			"ENOSR",			// [124]
-			"ENOSTR",			// [125]
-			"ENOTCONN",			// [126]
-			"ENOTRECOVERABLE",	// [127]
-			"ENOTSOCK",			// [128]
-			"ENOTSUP",			// [129]
-			"EOPNOTSUPP",		// [130]
-			"EOTHER",			// [131]
-			"EOVERFLOW",		// [132]
-			"EOWNERDEAD",		// [133]
-			"EPROTO",			// [134]
-			"EPROTONOSUPPORT",	// [135]
-			"EPROTOTYPE",		// [136]
-			"ETIME",			// [137]
-			"ETIMEDOUT",		// [138]
-			"ETXTBSY",			// [139]
-			"EWOULDBLOCK"		// [140]
-		};
-
-
-
-
-		static
-		readonly
-		ascii8 *
 		Сообщения[] =
 		{
 			"No error",								// [ 0]
@@ -2719,6 +2607,184 @@ namespace Журнал
 
 
 
+	/// <summary>
+	/// Если код Errno известен, возвращает указатель на мнемонику Errno.
+	/// Если код Errno не известен, возвращает null.
+	/// </summary>
+	static
+	readonly
+	ascii8 *
+	Мнемоника_Errno(readonly int Errno)
+	{
+		branch(Errno)
+		{
+			equal 1 : return "EPERM";
+
+			equal 2 : return "ENOENT";
+
+			equal 3 : return "ESRCH";
+
+			equal 4 : return "EINTR";
+
+			equal 5 : return "EIO";
+
+			equal 6 : return "ENXIO";
+
+			equal 7 : return "E2BIG";
+
+			equal 8 : return "ENOEXEC";
+
+			equal 9 : return "EBADF";
+
+			equal 10 : return "ECHILD";
+
+			equal 11 : return "EAGAIN";
+
+			equal 12 : return "ENOMEM";
+
+			equal 13 : return "EACCES";
+
+			equal 14 : return "EFAULT";
+
+			equal 16 : return "EBUSY";
+
+			equal 17 : return "EEXIST";
+
+			equal 18 : return "EXDEV";
+
+			equal 19 : return "ENODEV";
+
+			equal 20 : return "ENOTDIR";
+
+			equal 21 : return "EISDIR";
+
+			equal 22 : return "EINVAL";
+
+			equal 23 : return "ENFILE";
+
+			equal 24 : return "EMFILE";
+
+			equal 25 : return "ENOTTY";
+
+			equal 27 : return "EFBIG";
+
+			equal 28 : return "ENOSPC";
+
+			equal 29 : return "ESPIPE";
+
+			equal 30 : return "EROFS";
+
+			equal 31 : return "EMLINK";
+
+			equal 32 : return "EPIPE";
+
+			equal 33 : return "EDOM";
+
+			equal 34 : return "ERANGE";
+
+			equal 36 : return "EDEADLK";
+
+			equal 38 : return "ENAMETOOLONG";
+
+			equal 39 : return "ENOLCK";
+
+			equal 40 : return "ENOSYS";
+
+			equal 41 : return "ENOTEMPTY";
+
+			equal 42 : return "EILSEQ";
+
+			equal 80 : return "STRUNCATE";
+
+			equal 100 : return "EADDRINUSE";
+
+			equal 101 : return "EADDRNOTAVAIL";
+
+			equal 102 : return "EAFNOSUPPORT";
+
+			equal 103 : return "EALREADY";
+
+			equal 104 : return "EBADMSG";
+
+			equal 105 : return "ECANCELED";
+
+			equal 106 : return "ECONNABORTED";
+
+			equal 107 : return "ECONNREFUSED";
+
+			equal 108 : return "ECONNRESET";
+
+			equal 109 : return "EDESTADDRREQ";
+
+			equal 110 : return "EHOSTUNREACH";
+
+			equal 111 : return "EIDRM";
+
+			equal 112 : return "EINPROGRESS";
+
+			equal 113 : return "EISCONN";
+
+			equal 114 : return "ELOOP";
+
+			equal 115 : return "EMSGSIZE";
+
+			equal 116 : return "ENETDOWN";
+
+			equal 117 : return "ENETRESET";
+
+			equal 118 : return "ENETUNREACH";
+
+			equal 119 : return "ENOBUFS";
+
+			equal 120 : return "ENODATA";
+
+			equal 121 : return "ENOLINK";
+
+			equal 122 : return "ENOMSG";
+
+			equal 123 : return "ENOPROTOOPT";
+
+			equal 124 : return "ENOSR";
+
+			equal 125 : return "ENOSTR";
+
+			equal 126 : return "ENOTCONN";
+
+			equal 127 : return "ENOTRECOVERABLE";
+
+			equal 128 : return "ENOTSOCK";
+
+			equal 129 : return "ENOTSUP";
+
+			equal 130 : return "EOPNOTSUPP";
+
+			equal 131 : return "EOTHER";
+
+			equal 132 : return "EOVERFLOW";
+
+			equal 133 : return "EOWNERDEAD";
+
+			equal 134 : return "EPROTO";
+
+			equal 135 : return "EPROTONOSUPPORT";
+
+			equal 136 : return "EPROTOTYPE";
+
+			equal 137 : return "ETIME";
+
+			equal 138 : return "ETIMEDOUT";
+
+			equal 139 : return "ETXTBSY";
+
+			equal 140 : return "EWOULDBLOCK";
+
+			other: return null;
+		}
+	}
+
+
+
+
 	proc
 	Запись_Errno(readonly int Errno)
 	{
@@ -2731,29 +2797,16 @@ namespace Журнал
 
 			readonly
 			ascii8 *
-			Имя = null;
+			readonly
+			Мнемоника =
+			Мнемоника_Errno(Errno);
 
-			if (Errno >= 0 &&
-				Errno <= 42)
+
+
+
+			if (Мнемоника != null)
 			{
-				Имя = Errno::Имена_0_42[Errno];
-			}
-			else if (Errno == 80)
-			{
-				Имя = Errno::Имя_80;
-			}
-			else if (Errno >= 100 &&
-				Errno <= 140)
-			{
-				Имя = Errno::Имена_100_140[Errno - 100];
-			}
-
-
-
-
-			if (Имя != null)
-			{
-				Запись(L"Имя Errno = ", Имя);
+				Запись(L"Мнемоника Errno = ", Мнемоника);
 			}
 
 
@@ -2876,7 +2929,12 @@ namespace Журнал
 	{
 		try
 		{
-			readonly uint Длина_Буфера_В_Символах = 1024;
+			readonly
+			uint
+			Длина_Буфера_В_Символах = 2000;
+
+
+
 
 			uni_16_le Буфер[Длина_Буфера_В_Символах];
 
@@ -8704,18 +8762,25 @@ namespace Журнал
 	proc
 	Запись_Мнемоника_Ошибки(readonly uint32 Код_Ошибки)
 	{
-		readonly
-		ascii8 *
-		readonly
-		Мнемоника =
-		Мнемоника_Ошибки(Код_Ошибки);
-
-
-
-
-		if (Мнемоника != null)
+		try
 		{
-			Запись(L"Мнемоника ошибки = ", Мнемоника);
+			readonly
+			ascii8 *
+			readonly
+			Мнемоника =
+			Мнемоника_Ошибки(Код_Ошибки);
+
+
+
+
+			if (Мнемоника != null)
+			{
+				Запись(L"Мнемоника ошибки = ", Мнемоника);
+			}
+		}
+		catch (...)
+		{
+			// Съедаем исключение
 		}
 	}
 
