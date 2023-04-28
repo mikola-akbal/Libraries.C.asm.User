@@ -39,7 +39,10 @@ namespace Interlocked
 	int32
 	Инкремент(int32 * readonly Переменная)
 	{
-		Framework::LONG Результат = Framework::_InlineInterlockedAdd
+		readonly
+		Framework::LONG
+		Результат =
+		Framework::_InlineInterlockedAdd
 		(
 			(Framework::LONG *)Переменная,		// [in, out] LONG volatile * Addend
 			1									// [in]      LONG            Value
@@ -57,7 +60,10 @@ namespace Interlocked
 	int32
 	Декремент(int32 * readonly Переменная)
 	{
-		Framework::LONG Результат = Framework::_InlineInterlockedAdd
+		readonly
+		Framework::LONG
+		Результат =
+		Framework::_InlineInterlockedAdd
 		(
 			(Framework::LONG *)Переменная,		// [in, out] LONG volatile * Addend
 			(-1)								// [in]      LONG            Value
@@ -73,9 +79,16 @@ namespace Interlocked
 
 
 	int32
-	Добавить(int32 * readonly Переменная, readonly int32 Добавить)
+	Добавить
+	(
+		int32 * readonly Переменная,
+		readonly int32 Добавить
+	)
 	{
-		Framework::LONG Результат = Framework::_InlineInterlockedAdd
+		readonly
+		Framework::LONG
+		Результат =
+		Framework::_InlineInterlockedAdd
 		(
 			(Framework::LONG *)Переменная,		// [in, out] LONG volatile * Addend,
 			Добавить							// [in] LONG Value

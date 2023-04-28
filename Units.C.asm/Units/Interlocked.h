@@ -20,7 +20,8 @@ namespace Interlocked
 	/// <returns>
 	/// Результат инкремента
 	/// </returns>
-	int32 Инкремент(int32 * readonly Переменная);
+	int32
+	Инкремент(int32 * readonly Переменная);
 
 
 
@@ -32,7 +33,8 @@ namespace Interlocked
 	/// <returns>
 	/// Результат декремента
 	/// </returns>
-	int32 Декремент(int32 * readonly Переменная);
+	int32
+	Декремент(int32 * readonly Переменная);
 
 
 
@@ -44,5 +46,10 @@ namespace Interlocked
 	/// <returns>
 	/// Результат добавления
 	/// </returns>
-	int32 Добавить(int32 * readonly Переменная, readonly int32 Добавить);
+	int32
+	Добавить
+	(
+		int32 * readonly Переменная,
+		readonly int32 Добавить
+	);
 }
