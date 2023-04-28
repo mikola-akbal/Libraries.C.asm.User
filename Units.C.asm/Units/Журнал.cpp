@@ -2549,65 +2549,6 @@ namespace Журнал
 
 
 	/// <summary>
-	/// Errno
-	/// </summary>
-	namespace Errno
-	{
-		static
-		readonly
-		ascii8 *
-		Сообщения[] =
-		{
-			"No error",								// [ 0]
-			"Operation not permitted",				// [ 1]
-			"No such file or directory",			// [ 2]
-			"No such process",						// [ 3]
-			"Interrupted function call",			// [ 4]
-			"Input/output error",					// [ 5]
-			"No such device or address",			// [ 6]
-			"Arg list too long",					// [ 7]
-			"Exec format error",					// [ 8]
-			"Bad file descriptor",					// [ 9]
-			"No child processes",					// [10]
-			"Resource temporarily unavailable",		// [11]
-			"Not enough space",						// [12]
-			"Permission denied",					// [13]
-			"Bad address",							// [14]
-			"Unknown error",						// [15]
-			"Resource device",						// [16]
-			"File exists",							// [17]
-			"Improper link",						// [18]
-			"No such device",						// [19]
-			"Not a directory",						// [20]
-			"Is a directory",						// [21]
-			"Invalid argument",						// [22]
-			"Too many open files in system",		// [23]
-			"Too many open files",					// [24]
-			"Inappropriate I/O control operation",	// [25]
-			"Unknown error",						// [26]
-			"File too large",						// [27]
-			"No space left on device",				// [28]
-			"Invalid seek",							// [29]
-			"Read-only file system",				// [30]
-			"Too many links",						// [31]
-			"Broken pipe",							// [32]
-			"Domain error",							// [33]
-			"Result too large",						// [34]
-			"Unknown error",						// [35]
-			"Resource deadlock avoided",			// [36]
-			"Unknown error",						// [37]
-			"Filename too long",					// [38]
-			"No locks available",					// [39]
-			"Function not implemented",				// [40]
-			"Directory not empty",					// [41]
-			"Illegal byte sequence"					// [42]
-		};
-	}
-
-
-
-
-	/// <summary>
 	/// Если код Errno известен, возвращает указатель на мнемонику Errno.
 	/// Если код Errno не известен, возвращает null.
 	/// </summary>
@@ -2785,6 +2726,196 @@ namespace Журнал
 
 
 
+	/// <summary>
+	/// Если сообщение Errno известно, возвращает указатель на сообщение Errno.
+	/// Если сообщение Errno не известно, возвращает null.
+	/// </summary>
+	static
+	readonly
+	ascii8 *
+	Сообщение_Errno(readonly int Errno)
+	{
+		branch(Errno)
+		{
+			equal 0 : return "No error";
+
+			equal 1 : return "Operation not permitted";
+
+			equal 2 : return "No such file or directory. The specified file or directory doesn't exist or can't be found. This message can occur whenever a specified file doesn't exist or a component of a path doesn't specify an existing directory.";
+
+			equal 3 : return "No such process";
+
+			equal 4 : return "Interrupted function";
+
+			equal 5 : return "Input/output error";
+
+			equal 6 : return "No such device or address";
+
+			equal 7 : return "Argument list too long";
+
+			equal 8 : return "Exec format error. An attempt was made to execute a file that isn't executable or that has an invalid executable-file format.";
+
+			equal 9 : return "Bad file number. There are two possible causes: 1) The specified file descriptor isn't a valid value or doesn't refer to an open file. 2) An attempt was made to write to a file or device opened for read-only access.";
+
+			equal 10 : return "No spawned processes";
+
+			equal 11 : return "No more processes or not enough memory or maximum nesting level reached. An attempt to create a new process failed because there are no more process slots, or there isn't enough memory, or the maximum nesting level has been reached.";
+
+			equal 12 : return "Not enough memory is available for the attempted operator. For example, this message can occur when insufficient memory is available to execute a child process, or when the allocation request in a _getcwd call can't be satisfied.";
+
+			equal 13 : return "Permission denied. The file's permission setting doesn't allow the specified access. An attempt was made to access a file (or, in some cases, a directory) in a way that's incompatible with the file's attributes.\r\n\r\nFor example, the error can occur when an attempt is made to read from a file that isn't open. Or, on an attempt to open an existing read-only file for writing, or to open a directory instead of a file. Under MS-DOS operating system versions 3.0 and later, EACCES may also indicate a locking or sharing violation.\r\n\r\nThe error can also occur in an attempt to rename a file or directory or to remove an existing directory.";
+
+			equal 14 : return "Bad address";
+
+			equal 15 : return "Unknown error";
+
+			equal 16 : return "Device or resource busy";
+
+			equal 17 : return "Files exists. An attempt has been made to create a file that already exists. For example, the _O_CREAT and _O_EXCL flags are specified in an _open call, but the named file already exists.";
+
+			equal 18 : return "Cross-device link. An attempt was made to move a file to a different device (using the rename function).";
+
+			equal 19 : return "No such device";
+
+			equal 20 : return "Not a directory";
+
+			equal 21 : return "Is a directory";
+
+			equal 22 : return "Invalid argument. An invalid value was given for one of the arguments to a function. For example, the value given for the origin when positioning a file pointer (by a call to fseek) is before the beginning of the file.";
+
+			equal 23 : return "Too many files open in system";
+
+			equal 24 : return "Too many open files. No more file descriptors are available, so no more files can be opened.";
+
+			equal 25 : return "Inappropriate I/O control operation";
+
+			equal 26 : return "Unknown error";
+
+			equal 27 : return "File too large";
+
+			equal 28 : return "No space left on device. No more space for writing is available on the device (for example, when the disk is full).";
+
+			equal 29 : return "Invalid seek";
+
+			equal 30 : return "Read only file system";
+
+			equal 31 : return "Too many links";
+
+			equal 32 : return "Broken pipe";
+
+			equal 33 : return "Math argument. The argument to a math function isn't in the domain of the function.";
+
+			equal 34 : return "Result too large. An argument to a math function is too large, resulting in partial or total loss of significance in the result. This error can also occur in other functions when an argument is larger than expected (for example, when the buffer argument to _getcwd is longer than expected).";
+
+			equal 35 : return "Unknown error";
+
+			equal 36 : return "Resource deadlock would occur";
+
+			equal 37 : return "Unknown error";
+
+			equal 38 : return "Filename too long";
+
+			equal 39 : return "No locks available";
+
+			equal 40 : return "Function not supported";
+
+			equal 41 : return "Directory not empty";
+
+			equal 42 : return "Illegal sequence of bytes (for example, in an MBCS string)";
+
+			equal 80 : return "A string copy or concatenation resulted in a truncated string. See _TRUNCATE.";
+
+			// The following values are supported for compatibility with POSIX:
+
+			equal 100 : return "Address in use";
+
+			equal 101 : return "Address not available";
+
+			equal 102 : return "Address family not supported";
+
+			equal 103 : return "Connection already in progress";
+
+			equal 104 : return "Bad message";
+
+			equal 105 : return "Operation canceled";
+
+			equal 106 : return "Connection aborted";
+
+			equal 107 : return "Connection refused";
+
+			equal 108 : return "Connection reset";
+
+			equal 109 : return "Destination address required";
+
+			equal 110 : return "Host unreachable";
+
+			equal 111 : return "Identifier removed";
+
+			equal 112 : return "Operation in progress";
+
+			equal 113 : return "Already connected";
+
+			equal 114 : return "Too many symbolic link levels";
+
+			equal 115 : return "Message size";
+
+			equal 116 : return "Network down";
+
+			equal 117 : return "Network reset";
+
+			equal 118 : return "Network unreachable";
+
+			equal 119 : return "No buffer space";
+
+			equal 120 : return "No message available";
+
+			equal 121 : return "No link";
+
+			equal 122 : return "No message";
+
+			equal 123 : return "No protocol option";
+
+			equal 124 : return "No stream resources";
+
+			equal 125 : return "Not a stream";
+
+			equal 126 : return "Not connected";
+
+			equal 127 : return "State not recoverable";
+
+			equal 128 : return "Not a socket";
+
+			equal 129 : return "Not supported";
+
+			equal 130 : return "Operation not supported";
+
+			equal 131 : return "Other";
+
+			equal 132 : return "Value too large";
+
+			equal 133 : return "Owner dead";
+
+			equal 134 : return "Protocol error";
+
+			equal 135 : return "Protocol not supported";
+
+			equal 136 : return "Wrong protocol type";
+
+			equal 137 : return "Stream timeout";
+
+			equal 138 : return "Timed out";
+
+			equal 139 : return "Text file busy";
+
+			equal 140 : return "Operation would block";
+
+			other: return null;
+		}
+	}
+
+
+
+
 	proc
 	Запись_Errno(readonly int Errno)
 	{
@@ -2815,31 +2946,31 @@ namespace Журнал
 			readonly
 			uni_16_le *
 			readonly
-			Системное_Сообщение_Errno =
+			Системное_Сообщение =
 			Framework::_wcserror(Errno);
 
 
 
 
-			bool Использовать_Системное_Сообщение_Errno = false;
+			bool Использовать_Системное_Сообщение = false;
 
-			if (Системное_Сообщение_Errno != null)
+			if (Системное_Сообщение != null)
 			{
 				readonly
 				uint
-				Длина_Системного_Сообщения_Errno =
-				::Строка::Uni_16_Le::Длина_В_Символах(Системное_Сообщение_Errno);
+				Длина_Системного_Сообщения =
+				::Строка::Uni_16_Le::Длина_В_Символах(Системное_Сообщение);
 
-				if (Длина_Системного_Сообщения_Errno > 0)
+				if (Длина_Системного_Сообщения > 0)
 				{
-					Использовать_Системное_Сообщение_Errno = true;
+					Использовать_Системное_Сообщение = true;
 				}
 			}
 
 
 
 
-			if (Использовать_Системное_Сообщение_Errno == true)
+			if (Использовать_Системное_Сообщение == true)
 			{
 				// Копируем, потому что строка может быть перезаписана:
 				// 
@@ -2850,7 +2981,7 @@ namespace Журнал
 
 
 
-				readonly uint Длина_Буфера_В_Символах = 1000;
+				readonly uint Длина_Буфера_В_Символах = 2000;
 
 				uni_16_le Буфер[Длина_Буфера_В_Символах];
 
@@ -2863,7 +2994,7 @@ namespace Журнал
 				(
 					Буфер,							// uni_16_le * readonly Назначение
 					Длина_Буфера_В_Символах,		// readonly uint Длина_Буфера_Назначения_В_Символах
-					Системное_Сообщение_Errno		// readonly uni_16_le * readonly Добавить_В_Конец
+					Системное_Сообщение				// readonly uni_16_le * readonly Добавить_В_Конец
 				);
 
 
@@ -2874,20 +3005,18 @@ namespace Журнал
 			// Используем строку сообщения Errno из этого модуля
 			else
 			{
-				readonly ascii8 * Сообщение_Errno = null;
+				readonly
+				ascii8 *
+				readonly
+				Сообщение =
+				Сообщение_Errno(Errno);
 
-				if (Errno >= 0 &&
-					Errno <= 42)
+
+
+
+				if (Сообщение != null)
 				{
-					Сообщение_Errno = Errno::Сообщения[Errno];
-				}
-
-
-
-
-				if (Сообщение_Errno != null)
-				{
-					Запись(L"Сообщение Errno = ", Сообщение_Errno);
+					Запись(L"Сообщение Errno = ", Сообщение);
 				}
 			}
 		}
