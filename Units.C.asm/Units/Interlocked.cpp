@@ -42,6 +42,16 @@ namespace Interlocked
 
 
 
+	// Двоичная арифметика выполняется одинаково:
+	// 
+	// 1) и для знаковых значений со старшим битом, обозначающим знак;
+	// 2) и для беззнаковых значений со старшим битом в обычной роли значащего бита.
+	// 
+	// В ассемблере есть только одна инструкция и для сложения и для вычитания.
+
+
+
+
 	int32
 	Инкремент(int32 * readonly Переменная)
 	{
@@ -58,6 +68,27 @@ namespace Interlocked
 
 
 		return Результат;
+	}
+
+
+
+
+	uint32
+	Инкремент(uint32 * readonly Переменная)
+	{
+		readonly
+		Framework::LONG
+		Результат =
+		Framework::_InlineInterlockedAdd
+		(
+			(Framework::LONG *)Переменная,		// [in, out] LONG volatile * Addend
+			1									// [in]      LONG            Value
+		);
+
+
+
+
+		return (uint32)Результат;
 	}
 
 
@@ -84,6 +115,27 @@ namespace Interlocked
 
 
 
+	uint64
+	Инкремент(uint64 * readonly Переменная)
+	{
+		readonly
+		Framework::LONG64
+		Результат =
+		Framework::_InlineInterlockedAdd64
+		(
+			(Framework::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
+			1										// [in]      LONG64          Value
+		);
+
+
+
+
+		return (uint64)Результат;
+	}
+
+
+
+
 	int32
 	Декремент(int32 * readonly Переменная)
 	{
@@ -100,6 +152,27 @@ namespace Interlocked
 
 
 		return Результат;
+	}
+
+
+
+
+	uint32
+	Декремент(uint32 * readonly Переменная)
+	{
+		readonly
+		Framework::LONG
+		Результат =
+		Framework::_InlineInterlockedAdd
+		(
+			(Framework::LONG *)Переменная,		// [in, out] LONG volatile * Addend
+			(-1)								// [in]      LONG            Value
+		);
+
+
+
+
+		return (uint32)Результат;
 	}
 
 
@@ -126,6 +199,27 @@ namespace Interlocked
 
 
 
+	uint64
+	Декремент(uint64 * readonly Переменная)
+	{
+		readonly
+		Framework::LONG64
+		Результат =
+		Framework::_InlineInterlockedAdd64
+		(
+			(Framework::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
+			(-1)									// [in]      LONG64          Value
+		);
+
+
+
+
+		return (uint64)Результат;
+	}
+
+
+
+
 	int32
 	Добавить
 	(
@@ -139,13 +233,38 @@ namespace Interlocked
 		Framework::_InlineInterlockedAdd
 		(
 			(Framework::LONG *)Переменная,		// [in, out] LONG volatile * Addend,
-			Добавить							// [in] LONG Value
+			(Framework::LONG)  Добавить			// [in] LONG Value
 		);
 
 
 
 
 		return Результат;
+	}
+
+
+
+
+	uint32
+	Добавить
+	(
+		uint32 * readonly Переменная,
+		readonly uint32 Добавить
+	)
+	{
+		readonly
+		Framework::LONG
+		Результат =
+		Framework::_InlineInterlockedAdd
+		(
+			(Framework::LONG *)Переменная,		// [in, out] LONG volatile * Addend,
+			(Framework::LONG)  Добавить			// [in] LONG Value
+		);
+
+
+
+
+		return (uint32)Результат;
 	}
 
 
@@ -164,12 +283,37 @@ namespace Interlocked
 		Framework::_InlineInterlockedAdd64
 		(
 			(Framework::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
-			Добавить								// [in]      LONG64          Value
+			(Framework::LONG64)  Добавить			// [in]      LONG64          Value
 		);
 
 
 
 
 		return Результат;
+	}
+
+
+
+
+	uint64
+	Добавить
+	(
+		uint64 * readonly Переменная,
+		readonly uint64 Добавить
+	)
+	{
+		readonly
+		Framework::LONG64
+		Результат =
+		Framework::_InlineInterlockedAdd64
+		(
+			(Framework::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
+			(Framework::LONG64)  Добавить			// [in]      LONG64          Value
+		);
+
+
+
+
+		return (uint64)Результат;
 	}
 }
