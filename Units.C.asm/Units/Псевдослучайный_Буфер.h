@@ -4,40 +4,59 @@
 
 
 #include "Generic.h"
+#include "Исключение.h"
 
 
 
 
 /// <summary>
-/// Allocates Buffer of certain length and fills it with random values.
-/// 
-/// Random values are not cryptographically strong.
-/// This Buffer is for testing.
-/// 
-/// You must free the Buffer after using.
+/// Псевдослучайный буфер
 /// </summary>
-/// 
-/// <param name="Length">Length of Buffer in bytes</param>
-/// 
-/// <returns>Pointer on the Buffer or null in case of error</returns>
-byte *
-Выделить_Буфер_Определённой_Длины_И_Заполнить_Его_Случайными_Значениями(readonly uint Длина_Буфера);
+namespace Псевдослучайный_Буфер
+{
+	/// <summary>
+	/// Исключение псевдослучайного буфера
+	/// </summary>
+	class Исключение_Псевдослучайного_Буфера : public Исключение
+	{
+		public: Исключение_Псевдослучайного_Буфера() : Исключение()
+		{
+			Имя_Типа = L"Исключение_Псевдослучайного_Буфера";
+		}
+	};
 
 
 
 
-/// <summary>
-/// Allocates Buffer of random length and fills it with random values.
-/// 
-/// Random values are not cryptographically strong.
-/// This Buffer is for testing.
-/// 
-/// You must free the Buffer after using.
-/// </summary>
-/// 
-/// <param name="Минимальная_Длина">Minimal length of Buffer in bytes</param>
-/// <param name="Максимальная_Длина">Maximal length of Buffer in bytes</param>
-/// 
-/// <returns>Pointer on the Buffer or null in case of error</returns>
-byte *
-Выделить_Буфер_Случайной_Длины_И_Заполнить_Его_Случайными_Значениями(readonly uint Минимальная_Длина, readonly uint Максимальная_Длина);
+	/// <summary>
+	/// Выделяет буфер указанной длины и заполняет его псевдослучайными значениями.
+	/// 
+	/// В случае ошибки выбрасывает Исключение_Псевдослучайного_Буфера.
+	/// </summary>
+	/// 
+	/// <param name="Длина">Длина буфера в байтах</param>
+	/// 
+	/// <returns>Указатель на буфер, который гарантированно не равен null</returns>
+	byte *
+	Создать(readonly uint Длина);
+
+
+
+
+	/// <summary>
+	/// Выделяет буфер с псевдослучайной длиной в указанных пределах и заполняет его псевдослучайными значениями.
+	/// 
+	/// В случае ошибки выбрасывает Исключение_Псевдослучайного_Буфера.
+	/// </summary>
+	/// 
+	/// <param name="Минимальная_Длина">Минимальная длина буфера в байтах</param>
+	/// <param name="Максимальная_Длина">Максимальная длина буфера в байтах</param>
+	/// 
+	/// <returns>Указатель на буфер, который гарантированно не равен null</returns>
+	byte *
+	Создать
+	(
+		readonly uint Минимальная_Длина,
+		readonly uint Максимальная_Длина
+	);
+}
