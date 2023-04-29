@@ -43,6 +43,7 @@
     <ClCompile Include="Units\Буфер_Обмена.cpp" />
     <ClCompile Include="Units\Время.cpp" />
     <ClCompile Include="Units\Генератор_Криптографически_Сильных_Случайных_Чисел.cpp" />
+    <ClCompile Include="Units\Генератор_Псевдослучайных_Чисел.cpp" />
     <ClCompile Include="Units\Единственный_Экземпляр_Процесса.cpp" />
     <ClCompile Include="Units\Журнал.cpp" />
     <ClCompile Include="Units\Клавиша.cpp" />
@@ -102,6 +103,7 @@
     <ClInclude Include="Units\Буфер_Обмена.h" />
     <ClInclude Include="Units\Время.h" />
     <ClInclude Include="Units\Генератор_Криптографически_Сильных_Случайных_Чисел.h" />
+    <ClInclude Include="Units\Генератор_Псевдослучайных_Чисел.h" />
     <ClInclude Include="Units\Единственный_Экземпляр_Процесса.h" />
     <ClInclude Include="Units\Журнал.h" />
     <ClInclude Include="Units\Клавиша.h" />

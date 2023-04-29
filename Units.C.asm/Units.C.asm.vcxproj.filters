@@ -204,6 +204,9 @@
     <ClCompile Include="Units\Генератор_Криптографически_Сильных_Случайных_Чисел.cpp">
       <Filter>Units</Filter>
     </ClCompile>
+    <ClCompile Include="Units\Генератор_Псевдослучайных_Чисел.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Units\aes.h">
@@ -378,6 +381,9 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Генератор_Криптографически_Сильных_Случайных_Чисел.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Генератор_Псевдослучайных_Чисел.h">
       <Filter>Units</Filter>
     </ClInclude>
   </ItemGroup>
