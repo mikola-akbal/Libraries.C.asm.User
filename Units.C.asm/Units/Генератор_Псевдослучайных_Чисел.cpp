@@ -343,7 +343,7 @@ namespace Генератор_Псевдослучайных_Чисел
 
 		Получить_Байты
 		(
-			(byte *)&Uint8,		// byte * readonly Буфер
+			(byte *)&Uint8,			// byte * readonly Буфер
 			length(Uint8)			// readonly uint Длина
 		);
 
@@ -374,5 +374,51 @@ namespace Генератор_Псевдослучайных_Чисел
 
 
 		return Int8;
+	}
+
+
+
+
+	uint
+	Получить_Uint()
+	{
+		uint Uint;
+
+
+
+
+		Получить_Байты
+		(
+			(byte *)&Uint,			// byte * readonly Буфер
+			length(Uint)			// readonly uint Длина
+		);
+
+
+
+
+		return Uint;
+	}
+
+
+
+
+	sint
+	Получить_Sint()
+	{
+		sint Sint;
+
+
+
+
+		Получить_Байты
+		(
+			(byte *)&Sint,			// byte * readonly Буфер
+			length(Sint)			// readonly uint Длина
+		);
+
+
+
+
+		return Sint;
 	}
 }
