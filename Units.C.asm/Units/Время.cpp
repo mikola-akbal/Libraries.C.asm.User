@@ -263,14 +263,18 @@ namespace Время
 
 
 
-	proc
-	Текущее_UTC(Поля_Времени * readonly Поля_Времени)
+	static
+	uint64
+	File_Time_В_Количество_100_Наносекундных_Интервалов
+	(
+		readonly Framework::FILETIME * readonly File_Time
+	)
 	{
-		if (Поля_Времени == null)
+		if (File_Time == null)
 		{
 			Исключение_Времени Исключение_Времени;
 
-			Исключение_Времени.Сообщение = L"Поля_Времени == null";
+			Исключение_Времени.Сообщение = L"File_Time == null";
 
 			Исключение_Времени.Файл = __FILEW__;
 
@@ -282,68 +286,236 @@ namespace Время
 
 
 
-		Framework::SYSTEMTIME
-		System_Time;
+		Framework::ULARGE_INTEGER
+		Large_Integer;
 
 
 
 
-		Framework::GetSystemTime
-		(
-			&System_Time		// [out] LPSYSTEMTIME lpSystemTime
-		);
+		Large_Integer.LowPart = File_Time->dwLowDateTime;
+
+		Large_Integer.HighPart = File_Time->dwHighDateTime;
 
 
 
 
-		System_Time_В_Поля_Времени
-		(
-			&System_Time,		// readonly Framework::SYSTEMTIME * readonly System_Time
-			Поля_Времени		// Поля_Времени * readonly Поля_Времени
-		);
+		return Large_Integer.QuadPart;
 	}
 
 
 
 
-	proc
-	Текущее_Локальное(Поля_Времени * readonly Поля_Времени)
+	namespace Текущее
 	{
-		if (Поля_Времени == null)
+		proc
+		UTC(Поля_Времени * readonly Поля_Времени)
 		{
-			Исключение_Времени Исключение_Времени;
+			if (Поля_Времени == null)
+			{
+				Исключение_Времени Исключение_Времени;
 
-			Исключение_Времени.Сообщение = L"Поля_Времени == null";
+				Исключение_Времени.Сообщение = L"Поля_Времени == null";
 
-			Исключение_Времени.Файл = __FILEW__;
+				Исключение_Времени.Файл = __FILEW__;
 
-			Исключение_Времени.Номер_Строки = __LINE__;
+				Исключение_Времени.Номер_Строки = __LINE__;
 
-			throw Исключение_Времени;
+				throw Исключение_Времени;
+			}
+
+
+
+
+			Framework::SYSTEMTIME
+			System_Time;
+
+
+
+
+			Framework::GetSystemTime
+			(
+				&System_Time		// [out] LPSYSTEMTIME lpSystemTime
+			);
+
+
+
+
+			System_Time_В_Поля_Времени
+			(
+				&System_Time,		// readonly Framework::SYSTEMTIME * readonly System_Time
+				Поля_Времени		// Поля_Времени * readonly Поля_Времени
+			);
 		}
 
 
 
 
-		Framework::SYSTEMTIME
-		System_Time;
+		proc
+		Локальное(Поля_Времени * readonly Поля_Времени)
+		{
+			if (Поля_Времени == null)
+			{
+				Исключение_Времени Исключение_Времени;
+
+				Исключение_Времени.Сообщение = L"Поля_Времени == null";
+
+				Исключение_Времени.Файл = __FILEW__;
+
+				Исключение_Времени.Номер_Строки = __LINE__;
+
+				throw Исключение_Времени;
+			}
 
 
 
 
-		Framework::GetLocalTime
-		(
-			&System_Time		// [out] LPSYSTEMTIME lpSystemTime
-		);
+			Framework::SYSTEMTIME
+			System_Time;
 
 
 
 
-		System_Time_В_Поля_Времени
-		(
-			&System_Time,		// readonly Framework::SYSTEMTIME * readonly System_Time
-			Поля_Времени		// Поля_Времени * readonly Поля_Времени
-		);
+			Framework::GetLocalTime
+			(
+				&System_Time		// [out] LPSYSTEMTIME lpSystemTime
+			);
+
+
+
+
+			System_Time_В_Поля_Времени
+			(
+				&System_Time,		// readonly Framework::SYSTEMTIME * readonly System_Time
+				Поля_Времени		// Поля_Времени * readonly Поля_Времени
+			);
+		}
+
+
+
+
+		uint64
+		UTC_В_Виде_Количества_100_Наносекундных_Интервалов_С_1_Января_1601()
+		{
+			Framework::FILETIME
+			File_Time;
+
+
+
+
+			Framework::GetSystemTimeAsFileTime
+			(
+				&File_Time		// [out] LPFILETIME lpSystemTimeAsFileTime
+			);
+
+
+
+
+			readonly
+			uint64
+			Количество_100_Наносекундных_Интервалов =
+			File_Time_В_Количество_100_Наносекундных_Интервалов
+			(
+				&File_Time		// readonly Framework::FILETIME * readonly File_Time
+			);
+
+
+
+
+			return Количество_100_Наносекундных_Интервалов;
+		}
+
+
+
+
+		uint64
+		UTC_В_Виде_Количества_Микросекунд_С_1_Января_1601()
+		{
+			readonly
+			uint64
+			Количество_100_Наносекундных_Интервалов_С_1_Января_1601 =
+			UTC_В_Виде_Количества_100_Наносекундных_Интервалов_С_1_Января_1601();
+
+
+
+
+			// 10^(-3) - милли
+			// 10^(-6) - микро
+			// 10^(-9) - нано
+			// 
+			// 100*нано = 10^2 * 10^(-9) = 10^(-7)
+
+			readonly
+			uint64
+			Количество_Микросекунд =
+			Количество_100_Наносекундных_Интервалов_С_1_Января_1601 / (10);
+
+
+
+
+			return Количество_Микросекунд;
+		}
+
+
+
+
+		uint64
+		UTC_В_Виде_Количества_Миллисекунд_С_1_Января_1601()
+		{
+			readonly
+			uint64
+			Количество_100_Наносекундных_Интервалов_С_1_Января_1601 =
+			UTC_В_Виде_Количества_100_Наносекундных_Интервалов_С_1_Января_1601();
+
+
+
+
+			// 10^(-3) - милли
+			// 10^(-6) - микро
+			// 10^(-9) - нано
+			// 
+			// 100*нано = 10^2 * 10^(-9) = 10^(-7)
+
+			readonly
+			uint64
+			Количество_Миллисекунд =
+			Количество_100_Наносекундных_Интервалов_С_1_Января_1601 / (10 * 1000);
+
+
+
+
+			return Количество_Миллисекунд;
+		}
+
+
+
+
+		uint64
+		UTC_В_Виде_Количества_Секунд_С_1_Января_1601()
+		{
+			readonly
+			uint64
+			Количество_100_Наносекундных_Интервалов_С_1_Января_1601 =
+			UTC_В_Виде_Количества_100_Наносекундных_Интервалов_С_1_Января_1601();
+
+
+
+
+			// 10^(-3) - милли
+			// 10^(-6) - микро
+			// 10^(-9) - нано
+			// 
+			// 100*нано = 10^2 * 10^(-9) = 10^(-7)
+
+			readonly
+			uint64
+			Количество_Секунд =
+			Количество_100_Наносекундных_Интервалов_С_1_Января_1601 / (10 * 1000 * 1000);
+
+
+
+
+			return Количество_Секунд;
+		}
 	}
 
 
