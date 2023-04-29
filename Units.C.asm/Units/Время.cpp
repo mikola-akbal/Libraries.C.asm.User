@@ -36,9 +36,27 @@
 
 namespace Время
 {
+	static
 	proc
-	Текущее_UTC(Поля_Времени * Поля_Времени)
+	System_Time_В_Поля_Времени
+	(
+		readonly Framework::SYSTEMTIME * readonly System_Time,
+		Поля_Времени * readonly Поля_Времени
+	)
 	{
+		if (System_Time == null)
+		{
+			Исключение_Времени Исключение_Времени;
+
+			Исключение_Времени.Сообщение = L"System_Time == null";
+
+			Исключение_Времени.Файл = __FILEW__;
+
+			Исключение_Времени.Номер_Строки = __LINE__;
+
+			throw Исключение_Времени;
+		}
+
 		if (Поля_Времени == null)
 		{
 			Исключение_Времени Исключение_Времени;
@@ -55,38 +73,198 @@ namespace Время
 
 
 
-		Framework::SYSTEMTIME Системное_Время;
+		// The year. The valid values for this member are 1601 through 30827.
 
-		Framework::GetSystemTime
-		(
-			&Системное_Время		// [out] LPSYSTEMTIME lpSystemTime
-		);
+		Поля_Времени->Год = System_Time->wYear;
 
 
 
 
-		Поля_Времени->Год = Системное_Время.wYear;
+		// The month. This member can be one of the following values.
+		// 
+		// 1 - January
+		// 2 - February
+		// 3 - March
+		// 4 - April
+		// 5 - May
+		// 6 - June
+		// 7 - July
+		// 8 - August
+		// 9 - September
+		// 10 - October
+		// 11 - November
+		// 12 - December
 
-		Поля_Времени->Месяц = Системное_Время.wMonth;
+		if (System_Time->wMonth < 1 ||
+			System_Time->wMonth > 12)
+		{
+			Исключение_Времени Исключение_Времени;
 
-		Поля_Времени->День_Недели = Системное_Время.wDayOfWeek;
+			Исключение_Времени.Сообщение = L"System_Time: wMonth < 1 || wMonth > 12";
 
-		Поля_Времени->День = Системное_Время.wDay;
+			Исключение_Времени.Параметры_Uint64[0] = System_Time->wMonth;
 
-		Поля_Времени->Час = Системное_Время.wHour;
+			Исключение_Времени.Файл = __FILEW__;
 
-		Поля_Времени->Минута = Системное_Время.wMinute;
+			Исключение_Времени.Номер_Строки = __LINE__;
 
-		Поля_Времени->Секунда = Системное_Время.wSecond;
+			throw Исключение_Времени;
+		}
 
-		Поля_Времени->Миллисекунда = Системное_Время.wMilliseconds;
+		Поля_Времени->Месяц = (uint8)System_Time->wMonth;
+
+
+
+
+		// The day of the week. This member can be one of the following values.
+		// 
+		// 0 - Sunday
+		// 1 - Monday
+		// 2 - Tuesday
+		// 3 - Wednesday
+		// 4 - Thursday
+		// 5 - Friday
+		// 6 - Saturday
+
+		if (System_Time->wDayOfWeek > 6)
+		{
+			Исключение_Времени Исключение_Времени;
+
+			Исключение_Времени.Сообщение = L"System_Time: wDayOfWeek > 6";
+
+			Исключение_Времени.Параметры_Uint64[0] = System_Time->wDayOfWeek;
+
+			Исключение_Времени.Файл = __FILEW__;
+
+			Исключение_Времени.Номер_Строки = __LINE__;
+
+			throw Исключение_Времени;
+		}
+
+		Поля_Времени->День_Недели = (uint8)System_Time->wDayOfWeek;
+
+		if (Поля_Времени->День_Недели == 0)
+		{
+			Поля_Времени->День_Недели = 7;
+		}
+
+
+
+
+		// The day of the month. The valid values for this member are 1 through 31.
+
+		if (System_Time->wDay < 1 ||
+			System_Time->wDay > 31)
+		{
+			Исключение_Времени Исключение_Времени;
+
+			Исключение_Времени.Сообщение = L"System_Time: wDay < 1 || wDay > 31";
+
+			Исключение_Времени.Параметры_Uint64[0] = System_Time->wDay;
+
+			Исключение_Времени.Файл = __FILEW__;
+
+			Исключение_Времени.Номер_Строки = __LINE__;
+
+			throw Исключение_Времени;
+		}
+
+		Поля_Времени->День = (uint8)System_Time->wDay;
+
+
+
+
+		// The hour. The valid values for this member are 0 through 23.
+
+		if (System_Time->wHour > 23)
+		{
+			Исключение_Времени Исключение_Времени;
+
+			Исключение_Времени.Сообщение = L"System_Time: wHour > 23";
+
+			Исключение_Времени.Параметры_Uint64[0] = System_Time->wHour;
+
+			Исключение_Времени.Файл = __FILEW__;
+
+			Исключение_Времени.Номер_Строки = __LINE__;
+
+			throw Исключение_Времени;
+		}
+
+		Поля_Времени->Час = (uint8)System_Time->wHour;
+
+
+
+
+		// The minute. The valid values for this member are 0 through 59.
+
+		if (System_Time->wMinute > 59)
+		{
+			Исключение_Времени Исключение_Времени;
+
+			Исключение_Времени.Сообщение = L"System_Time: wMinute > 59";
+
+			Исключение_Времени.Параметры_Uint64[0] = System_Time->wMinute;
+
+			Исключение_Времени.Файл = __FILEW__;
+
+			Исключение_Времени.Номер_Строки = __LINE__;
+
+			throw Исключение_Времени;
+		}
+
+		Поля_Времени->Минута = (uint8)System_Time->wMinute;
+
+
+
+
+		// The second. The valid values for this member are 0 through 59.
+
+		if (System_Time->wSecond > 59)
+		{
+			Исключение_Времени Исключение_Времени;
+
+			Исключение_Времени.Сообщение = L"System_Time: wSecond > 59";
+
+			Исключение_Времени.Параметры_Uint64[0] = System_Time->wSecond;
+
+			Исключение_Времени.Файл = __FILEW__;
+
+			Исключение_Времени.Номер_Строки = __LINE__;
+
+			throw Исключение_Времени;
+		}
+
+		Поля_Времени->Секунда = (uint8)System_Time->wSecond;
+
+
+
+
+		// The millisecond. The valid values for this member are 0 through 999.
+
+		if (System_Time->wMilliseconds > 999)
+		{
+			Исключение_Времени Исключение_Времени;
+
+			Исключение_Времени.Сообщение = L"System_Time: wMilliseconds > 999";
+
+			Исключение_Времени.Параметры_Uint64[0] = System_Time->wMilliseconds;
+
+			Исключение_Времени.Файл = __FILEW__;
+
+			Исключение_Времени.Номер_Строки = __LINE__;
+
+			throw Исключение_Времени;
+		}
+
+		Поля_Времени->Миллисекунда = System_Time->wMilliseconds;
 	}
 
 
 
 
 	proc
-	Текущее_Локальное(Поля_Времени * Поля_Времени)
+	Текущее_UTC(Поля_Времени * readonly Поля_Времени)
 	{
 		if (Поля_Времени == null)
 		{
@@ -105,31 +283,67 @@ namespace Время
 
 
 		Framework::SYSTEMTIME
-		Системное_Время;
+		System_Time;
 
-		Framework::GetLocalTime
+
+
+
+		Framework::GetSystemTime
 		(
-			&Системное_Время		// [out] LPSYSTEMTIME lpSystemTime
+			&System_Time		// [out] LPSYSTEMTIME lpSystemTime
 		);
 
 
 
 
-		Поля_Времени->Год = Системное_Время.wYear;
+		System_Time_В_Поля_Времени
+		(
+			&System_Time,		// readonly Framework::SYSTEMTIME * readonly System_Time
+			Поля_Времени		// Поля_Времени * readonly Поля_Времени
+		);
+	}
 
-		Поля_Времени->Месяц = Системное_Время.wMonth;
 
-		Поля_Времени->День_Недели = Системное_Время.wDayOfWeek;
 
-		Поля_Времени->День = Системное_Время.wDay;
 
-		Поля_Времени->Час = Системное_Время.wHour;
+	proc
+	Текущее_Локальное(Поля_Времени * readonly Поля_Времени)
+	{
+		if (Поля_Времени == null)
+		{
+			Исключение_Времени Исключение_Времени;
 
-		Поля_Времени->Минута = Системное_Время.wMinute;
+			Исключение_Времени.Сообщение = L"Поля_Времени == null";
 
-		Поля_Времени->Секунда = Системное_Время.wSecond;
+			Исключение_Времени.Файл = __FILEW__;
 
-		Поля_Времени->Миллисекунда = Системное_Время.wMilliseconds;
+			Исключение_Времени.Номер_Строки = __LINE__;
+
+			throw Исключение_Времени;
+		}
+
+
+
+
+		Framework::SYSTEMTIME
+		System_Time;
+
+
+
+
+		Framework::GetLocalTime
+		(
+			&System_Time		// [out] LPSYSTEMTIME lpSystemTime
+		);
+
+
+
+
+		System_Time_В_Поля_Времени
+		(
+			&System_Time,		// readonly Framework::SYSTEMTIME * readonly System_Time
+			Поля_Времени		// Поля_Времени * readonly Поля_Времени
+		);
 	}
 
 
