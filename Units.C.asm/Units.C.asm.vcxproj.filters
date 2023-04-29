@@ -22,9 +22,6 @@
     <Filter Include="Units\random.amd64">
       <UniqueIdentifier>{14e49810-094a-43b3-8401-60b2cc26a086}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Units\sha2m.amd64">
-      <UniqueIdentifier>{474e5c70-2eee-4fd5-aa64-71299777fc8e}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Units\Sueuf.amd64">
       <UniqueIdentifier>{c11653ac-3583-47ba-9bda-f919fceeec47}</UniqueIdentifier>
     </Filter>
@@ -106,9 +103,6 @@
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\rsa.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\sha2m.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\packet.queues.cpp">
@@ -285,9 +279,6 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\rsa.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\sha2m.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\packet.queues.h">
@@ -483,21 +474,6 @@
     </MASM>
     <MASM Include="Units\big.numbers.amd64\big.number.zero.asm">
       <Filter>Units\big.numbers.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\sha2m.amd64\sha2m.hash.asm">
-      <Filter>Units\sha2m.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\sha2m.amd64\sha2m.hash.common.asm">
-      <Filter>Units\sha2m.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\sha2m.amd64\sha256rnds2.common.asm">
-      <Filter>Units\sha2m.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\sha2m.amd64\sha2m.hash.sse2.sha.asm">
-      <Filter>Units\sha2m.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\sha2m.amd64\sha256schedule.common.asm">
-      <Filter>Units\sha2m.amd64</Filter>
     </MASM>
     <MASM Include="Units\random.amd64\random.amd64.asm">
       <Filter>Units\random.amd64</Filter>
