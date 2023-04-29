@@ -238,7 +238,7 @@ namespace Генератор_Криптографически_Сильных_С�
 
 		Получить_Байты
 		(
-			(byte *)&Uint8,		// byte * readonly Буфер
+			(byte *)&Uint8,			// byte * readonly Буфер
 			length(Uint8)			// readonly uint32 Длина
 		);
 
@@ -269,5 +269,51 @@ namespace Генератор_Криптографически_Сильных_С�
 
 
 		return Int8;
+	}
+
+
+
+
+	uint
+	Получить_Uint()
+	{
+		uint Uint;
+
+
+
+
+		Получить_Байты
+		(
+			(byte *)&Uint,			// byte * readonly Буфер
+			length(Uint)			// readonly uint32 Длина
+		);
+
+
+
+
+		return Uint;
+	}
+
+
+
+
+	sint
+	Получить_Sint()
+	{
+		sint Sint;
+
+
+
+
+		Получить_Байты
+		(
+			(byte *)&Sint,			// byte * readonly Буфер
+			length(Sint)			// readonly uint32 Длина
+		);
+
+
+
+
+		return Sint;
 	}
 }
