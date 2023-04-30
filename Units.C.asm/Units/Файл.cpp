@@ -79,7 +79,8 @@ namespace Файл
 
 
 
-		Framework::DWORD Creation_Disposition;
+		Framework::DWORD
+		Creation_Disposition;
 
 		// Если файл открывается только для чтения - он должен существовать
 		if (Доступ == Доступ::Чтение)
@@ -95,6 +96,7 @@ namespace Файл
 
 
 
+		readonly
 		Framework::HANDLE
 		Описатель_Файла =
 		Framework::CreateFileW
@@ -121,6 +123,14 @@ namespace Файл
 
 			Исключение_Файла.GetLastError = Framework::GetLastError();
 
+			Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
+
+			Исключение_Файла.Параметры_Uint64[0] = Доступ;
+
+			Исключение_Файла.Параметры_Uint64[1] = Совместный_Доступ;
+
+			Исключение_Файла.Параметры_Uint64[2] = Creation_Disposition;
+
 			Исключение_Файла.Файл = __FILEW__;
 
 			Исключение_Файла.Номер_Строки = __LINE__;
@@ -144,6 +154,14 @@ namespace Файл
 			Исключение_Файла.Сообщение = L"CreateFileW() возвратила null - по идее, так быть не должно";
 
 			Исключение_Файла.GetLastError = Framework::GetLastError();
+
+			Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
+
+			Исключение_Файла.Параметры_Uint64[0] = Доступ;
+
+			Исключение_Файла.Параметры_Uint64[1] = Совместный_Доступ;
+
+			Исключение_Файла.Параметры_Uint64[2] = Creation_Disposition;
 
 			Исключение_Файла.Файл = __FILEW__;
 
@@ -213,9 +231,18 @@ namespace Файл
 				null						// [in, optional] HANDLE                hTemplateFile
 			);
 
+
+
+
 			if (Описатель_Файла == INVALID_HANDLE_VALUE_)
 			{
-				Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+				readonly
+				Framework::DWORD
+				Последняя_Ошибка =
+				Framework::GetLastError();
+
+
+
 
 				if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
 					Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
@@ -269,7 +296,10 @@ namespace Файл
 
 
 
-			uint64 Длина = Получить_Длину(Описатель_Файла);
+			readonly
+			uint64
+			Длина =
+			Получить_Длину(Описатель_Файла);
 
 
 
@@ -295,11 +325,13 @@ namespace Файл
 	uint64
 	Получить_Длину(readonly Описатель_Файла Описатель_Файла)
 	{
-		Framework::LARGE_INTEGER Длина_LARGE_INTEGER;
+		Framework::LARGE_INTEGER
+		Длина_LARGE_INTEGER;
 
 
 
 
+		readonly
 		Framework::BOOL
 		Результат =
 		Framework::GetFileSizeEx
@@ -307,6 +339,9 @@ namespace Файл
 			Описатель_Файла,
 			&Длина_LARGE_INTEGER
 		);
+
+
+
 
 		if (!Результат)
 		{
@@ -316,7 +351,9 @@ namespace Файл
 
 			Исключение_Файла.GetLastError = Framework::GetLastError();
 
-			Исключение_Файла.Параметры_Uint64[0] = (uint64)Описатель_Файла;
+			Исключение_Файла.Параметры_Указатели[0] = Описатель_Файла;
+
+			Исключение_Файла.Параметры_Указатели[1] = &Длина_LARGE_INTEGER;
 
 			Исключение_Файла.Файл = __FILEW__;
 
@@ -328,7 +365,13 @@ namespace Файл
 
 
 
-		uint64 Длина = (uint64)Длина_LARGE_INTEGER.QuadPart;
+		readonly
+		uint64
+		Длина =
+		(uint64)Длина_LARGE_INTEGER.QuadPart;
+
+
+
 
 		return Длина;
 	}
@@ -344,14 +387,18 @@ namespace Файл
 		readonly int64 Смещение
 	)
 	{
-		Framework::LARGE_INTEGER Смещение_LARGE_INTEGER;
+		Framework::LARGE_INTEGER
+		Смещение_LARGE_INTEGER;
 
 		Смещение_LARGE_INTEGER.QuadPart = Смещение;
 
 
 
 
-		Framework::BOOL Результат = Framework::SetFilePointerEx
+		readonly
+		Framework::BOOL
+		Результат =
+		Framework::SetFilePointerEx
 		(
 			Описатель_Файла,			// [in]            HANDLE         hFile
 			Смещение_LARGE_INTEGER,		// [in]            LARGE_INTEGER  liDistanceToMove
@@ -373,11 +420,11 @@ namespace Файл
 
 		Исключение_Файла.GetLastError = Framework::GetLastError();
 
-		Исключение_Файла.Параметры_Uint64[0] = (uint64)Описатель_Файла;
+		Исключение_Файла.Параметры_Указатели[0] = Описатель_Файла;
 
-		Исключение_Файла.Параметры_Uint64[1] = Отсчёт_Смещения;
+		Исключение_Файла.Параметры_Uint64[0] = Отсчёт_Смещения;
 
-		Исключение_Файла.Параметры_Uint64[2] = (uint64)Смещение;
+		Исключение_Файла.Параметры_Uint64[1] = (uint64)Смещение;
 
 		Исключение_Файла.Файл = __FILEW__;
 
@@ -406,7 +453,13 @@ namespace Файл
 
 
 
-		Framework::BOOL Результат = Framework::SetEndOfFile(Описатель_Файла);
+		readonly
+		Framework::BOOL
+		Результат =
+		Framework::SetEndOfFile(Описатель_Файла);
+
+
+
 
 		if (!Результат)
 		{
@@ -439,12 +492,16 @@ namespace Файл
 		readonly uint32 Длина
 	)
 	{
-		Framework::DWORD Количество_Прочитанных_Байт;
+		Framework::DWORD
+		Количество_Прочитанных_Байт;
 
 
 
 
-		Framework::BOOL Результат = Framework::ReadFile
+		readonly
+		Framework::BOOL
+		Результат =
+		Framework::ReadFile
 		(
 			Описатель_Файла,				// [in]                HANDLE       hFile
 			Буфер,							// [out]               LPVOID       lpBuffer
@@ -452,6 +509,9 @@ namespace Файл
 			&Количество_Прочитанных_Байт,	// [out, optional]     LPDWORD      lpNumberOfBytesRead
 			null							// [in, out, optional] LPOVERLAPPED lpOverlapped
 		);
+
+
+
 
 		if (!Результат)
 		{
@@ -464,6 +524,8 @@ namespace Файл
 			Исключение_Файла.Параметры_Указатели[0] = Описатель_Файла;
 
 			Исключение_Файла.Параметры_Указатели[1] = Буфер;
+
+			Исключение_Файла.Параметры_Указатели[2] = &Количество_Прочитанных_Байт;
 
 			Исключение_Файла.Параметры_Uint64[0] = Длина;
 
@@ -491,9 +553,16 @@ namespace Файл
 		readonly uint32 Длина
 	)
 	{
-		Framework::DWORD Количество_Записанных_Байт;
+		Framework::DWORD
+		Количество_Записанных_Байт;
 
-		Framework::BOOL Результат = Framework::WriteFile
+
+
+
+		readonly
+		Framework::BOOL
+		Результат =
+		Framework::WriteFile
 		(
 			Описатель_Файла,
 			Буфер,
@@ -513,11 +582,11 @@ namespace Файл
 
 			Исключение_Файла.GetLastError = Framework::GetLastError();
 
-			Исключение_Файла.Параметры_Uint64[0] = (uint64)Описатель_Файла;
+			Исключение_Файла.Параметры_Указатели[0] = Описатель_Файла;
 
-			Исключение_Файла.Параметры_Uint64[1] = (uint64)(uint)Буфер;
+			Исключение_Файла.Параметры_Указатели[1] = Буфер;
 
-			Исключение_Файла.Параметры_Uint64[2] = Длина;
+			Исключение_Файла.Параметры_Uint64[0] = Длина;
 
 			Исключение_Файла.Файл = __FILEW__;
 
@@ -537,13 +606,13 @@ namespace Файл
 
 			Исключение_Файла.GetLastError = Framework::GetLastError();
 
-			Исключение_Файла.Параметры_Uint64[0] = Количество_Записанных_Байт;
-
-			Исключение_Файла.Параметры_Uint64[1] = Длина;
-
 			Исключение_Файла.Параметры_Указатели[0] = Описатель_Файла;
 
 			Исключение_Файла.Параметры_Указатели[1] = Буфер;
+
+			Исключение_Файла.Параметры_Uint64[0] = Длина;
+
+			Исключение_Файла.Параметры_Uint64[1] = Количество_Записанных_Байт;
 
 			Исключение_Файла.Файл = __FILEW__;
 
@@ -559,7 +628,13 @@ namespace Файл
 	proc
 	Закрыть(readonly Описатель_Файла Описатель_Файла)
 	{
-		Framework::BOOL Результат = Framework::CloseHandle(Описатель_Файла);
+		readonly
+		Framework::BOOL
+		Результат =
+		Framework::CloseHandle(Описатель_Файла);
+
+
+
 
 		if (!Результат)
 		{
@@ -569,7 +644,7 @@ namespace Файл
 
 			Исключение_Файла.GetLastError = Framework::GetLastError();
 
-			Исключение_Файла.Параметры_Uint64[0] = (uint64)Описатель_Файла;
+			Исключение_Файла.Параметры_Указатели[0] = Описатель_Файла;
 
 			Исключение_Файла.Файл = __FILEW__;
 
@@ -639,7 +714,13 @@ namespace Файл
 
 			if (Описатель_Файла == INVALID_HANDLE_VALUE_)
 			{
-				Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+				readonly
+				Framework::DWORD
+				Последняя_Ошибка =
+				Framework::GetLastError();
+
+
+
 
 				if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
 					Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
@@ -690,6 +771,7 @@ namespace Файл
 
 
 
+			readonly
 			Framework::BOOL
 			Результат =
 			Framework::GetFileInformationByHandle
@@ -697,6 +779,9 @@ namespace Файл
 				Описатель_Файла,		// [in]  HANDLE                       hFile
 				&Информация_О_Файле		// [out] LPBY_HANDLE_FILE_INFORMATION lpFileInformation
 			);
+
+
+
 
 			if (Результат)
 			{
@@ -801,7 +886,13 @@ namespace Файл
 
 			if (Описатель_Файла == INVALID_HANDLE_VALUE_)
 			{
-				Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+				readonly
+				Framework::DWORD
+				Последняя_Ошибка =
+				Framework::GetLastError();
+
+
+
 
 				if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
 					Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
@@ -852,6 +943,7 @@ namespace Файл
 
 
 
+			readonly
 			Framework::BOOL
 			Результат =
 			Framework::GetFileInformationByHandle
@@ -859,6 +951,9 @@ namespace Файл
 				Описатель_Файла,		// [in]  HANDLE                       hFile
 				&Информация_О_Файле		// [out] LPBY_HANDLE_FILE_INFORMATION lpFileInformation
 			);
+
+
+
 
 			if (Результат)
 			{
@@ -909,7 +1004,10 @@ namespace Файл
 	proc
 	Удалить_Файл(readonly uni_16_le * readonly Путь)
 	{
-		Framework::BOOL Результат = Framework::DeleteFileW(Путь);
+		readonly
+		Framework::BOOL
+		Результат =
+		Framework::DeleteFileW(Путь);
 
 		if (Результат)
 		{
@@ -919,7 +1017,10 @@ namespace Файл
 
 
 
-		Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+		readonly
+		Framework::DWORD
+		Последняя_Ошибка =
+		Framework::GetLastError();
 
 		if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
 			Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
@@ -955,7 +1056,10 @@ namespace Файл
 		readonly uni_16_le * readonly Новый_Путь
 	)
 	{
-		Framework::BOOL Результат = Framework::MoveFileW
+		readonly
+		Framework::BOOL
+		Результат =
+		Framework::MoveFileW
 		(
 			Существующий_Путь,
 			Новый_Путь
@@ -992,7 +1096,9 @@ namespace Файл
 	proc
 	Создать_Папку_Если_Она_Не_Существует(readonly uni_16_le * readonly Путь)
 	{
-		bool Папка_Существует = Существует_Ли_Папка(Путь);
+		bool
+		Папка_Существует =
+		Существует_Ли_Папка(Путь);
 
 		if (Папка_Существует == true)
 		{
@@ -1002,15 +1108,24 @@ namespace Файл
 
 
 
-		Framework::BOOL Результат = Framework::CreateDirectoryW
+		readonly
+		Framework::BOOL
+		Результат =
+		Framework::CreateDirectoryW
 		(
 			Путь,		// [in]           LPCWSTR               lpPathName
 			null		// [in, optional] LPSECURITY_ATTRIBUTES lpSecurityAttributes
 		);
 
+
+
+
 		if (!Результат)
 		{
-			Framework::DWORD Последняя_Ошибка = Framework::GetLastError();
+			readonly
+			Framework::DWORD
+			Последняя_Ошибка =
+			Framework::GetLastError();
 
 
 
@@ -1035,9 +1150,9 @@ namespace Файл
 
 					Исключение_Файла.Сообщение = L"Такой путь существует, но это не папка, а файл";
 
-					Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
-
 					Исключение_Файла.GetLastError = Последняя_Ошибка;
+
+					Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
 
 					Исключение_Файла.Файл = __FILEW__;
 
@@ -1054,11 +1169,9 @@ namespace Файл
 
 			Исключение_Файла.Сообщение = L"Ошибка в CreateDirectoryW()";
 
-			Исключение_Файла.GetLastError = Framework::GetLastError();
+			Исключение_Файла.GetLastError = Последняя_Ошибка;
 
 			Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
-
-			Исключение_Файла.GetLastError = Последняя_Ошибка;
 
 			Исключение_Файла.Файл = __FILEW__;
 
@@ -1074,7 +1187,13 @@ namespace Файл
 	proc
 	Установить_Текущую_Папку(readonly uni_16_le * readonly Путь)
 	{
-		Framework::BOOL Результат = Framework::SetCurrentDirectoryW(Путь);
+		readonly
+		Framework::BOOL
+		Результат =
+		Framework::SetCurrentDirectoryW(Путь);
+
+
+
 
 		if (!Результат)
 		{
@@ -1105,6 +1224,9 @@ namespace Файл
 		uni_16_le * Буфер = null;
 
 		Framework::HANDLE Описатель_Поиска = INVALID_HANDLE_VALUE_;
+
+
+
 
 		do
 		{
