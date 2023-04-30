@@ -177,9 +177,14 @@ namespace Файл
 
 
 
-	uint64 Получить_Длину(readonly uni_16_le * readonly Путь);
+	uint64
+	Получить_Длину(readonly uni_16_le * readonly Путь);
 
-	uint64 Получить_Длину(readonly Описатель_Файла Описатель_Файла);
+
+
+
+	uint64
+	Получить_Длину(readonly Описатель_Файла Описатель_Файла);
 
 
 
@@ -292,20 +297,26 @@ namespace Файл
 	(
 		readonly Описатель_Файла Описатель_Файла,
 		readonly byte * readonly Буфер,
-		readonly uint32 Длина
+		readonly uint Длина
 	);
 
 
 
 
-	proc Закрыть(readonly Описатель_Файла Описатель_Файла);
+	proc
+	Закрыть(readonly Описатель_Файла Описатель_Файла);
 
 
 
 
-	bool Существует_Ли_Файл(readonly uni_16_le * readonly Путь);
+	bool
+	Существует_Ли_Файл(readonly uni_16_le * readonly Путь);
 
-	bool Существует_Ли_Папка(readonly uni_16_le * readonly Путь);
+
+
+
+	bool
+	Существует_Ли_Папка(readonly uni_16_le * readonly Путь);
 
 
 
@@ -325,9 +336,14 @@ namespace Файл
 
 
 
-	proc Создать_Папку_Если_Она_Не_Существует(readonly uni_16_le * readonly Путь);
+	proc
+	Создать_Папку_Если_Она_Не_Существует(readonly uni_16_le * readonly Путь);
 
-	proc Установить_Текущую_Папку(readonly uni_16_le * readonly Путь);
+
+
+
+	proc
+	Установить_Текущую_Папку(readonly uni_16_le * readonly Путь);
 
 
 

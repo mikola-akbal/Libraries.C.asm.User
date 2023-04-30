@@ -503,11 +503,11 @@ namespace Файл
 		Результат =
 		Framework::ReadFile
 		(
-			Описатель_Файла,				// [in]                HANDLE       hFile
-			Буфер,							// [out]               LPVOID       lpBuffer
-			Длина,							// [in]                DWORD        nNumberOfBytesToRead
-			&Количество_Прочитанных_Байт,	// [out, optional]     LPDWORD      lpNumberOfBytesRead
-			null							// [in, out, optional] LPOVERLAPPED lpOverlapped
+			Описатель_Файла,					// [in]                HANDLE       hFile
+			Буфер,								// [out]               LPVOID       lpBuffer
+			Длина,								// [in]                DWORD        nNumberOfBytesToRead
+			&Количество_Прочитанных_Байт,		// [out, optional]     LPDWORD      lpNumberOfBytesRead
+			null								// [in, out, optional] LPOVERLAPPED lpOverlapped
 		);
 
 
@@ -545,8 +545,9 @@ namespace Файл
 
 
 
+	static
 	proc
-	Записать
+	Записать_Длина_Uint32
 	(
 		readonly Описатель_Файла Описатель_Файла,
 		readonly byte * readonly Буфер,
@@ -619,6 +620,95 @@ namespace Файл
 			Исключение_Файла.Номер_Строки = __LINE__;
 
 			throw Исключение_Файла;
+		}
+	}
+
+
+
+
+	proc
+	Записать
+	(
+		readonly Описатель_Файла Описатель_Файла,
+		readonly byte * readonly Буфер,
+		readonly uint Длина
+	)
+	{
+		uint
+		Смещение = 0;
+
+
+
+
+		while (true)
+		{
+			readonly
+			uint
+			Остаток =
+			Длина - Смещение;
+
+
+
+
+			uint32
+			Длина_Сегмента;
+
+			if (Остаток <= Максимальное_Значение_Uint32)
+			{
+				Длина_Сегмента = (uint32)Остаток;
+			}
+			else
+			{
+				Длина_Сегмента = Максимальное_Значение_Uint32;
+			}
+
+
+
+
+			Записать_Длина_Uint32
+			(
+				Описатель_Файла,		// readonly Описатель_Файла Описатель_Файла
+				Буфер + Смещение,		// readonly byte * readonly Буфер
+				Длина_Сегмента			// readonly uint32 Длина
+			);
+
+
+
+
+			Смещение += Длина_Сегмента;
+
+
+
+
+			// После окончания записи всех сегментов
+			// смещение должно указывать точно на границу буфера
+
+			if (Смещение == Длина)
+			{
+				break;
+			}
+
+
+
+
+			// Так быть не должно - но, на всякий случай, проверяем
+
+			if (Смещение > Длина)
+			{
+				Исключение_Файла Исключение_Файла;
+
+				Исключение_Файла.Сообщение = L"Смещение > Длина";
+
+				Исключение_Файла.Параметры_Uint[0] = Смещение;
+
+				Исключение_Файла.Параметры_Uint[1] = Длина;
+
+				Исключение_Файла.Файл = __FILEW__;
+
+				Исключение_Файла.Номер_Строки = __LINE__;
+
+				throw Исключение_Файла;
+			}
 		}
 	}
 
