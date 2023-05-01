@@ -9,12 +9,18 @@
 
 
 
-namespace Файл
+/// <summary>
+/// Файл
+/// </summary>
+class
+Файл
 {
 	/// <summary>
 	/// Исключение файла
 	/// </summary>
-	class Исключение_Файла : public Исключение
+	public:
+	class
+	Исключение_Файла : public Исключение
 	{
 		public: Исключение_Файла() : Исключение()
 		{
@@ -28,7 +34,9 @@ namespace Файл
 	/// <summary>
 	/// Исключение, выбрасываемое в случае если файл не существует
 	/// </summary>
-	class Файл_Не_Существует : public Исключение_Файла
+	public:
+	class
+	Файл_Не_Существует : public Исключение_Файла
 	{
 		public: Файл_Не_Существует() : Исключение_Файла()
 		{
@@ -42,23 +50,11 @@ namespace Файл
 
 
 	/// <summary>
-	/// Описатель файла
-	/// </summary>
-	/// 
-	/// <remarks>
-	/// WinNT.h:
-	/// 
-	/// typedef PVOID HANDLE;
-	/// </remarks>
-	typedef generic * Описатель_Файла;
-
-
-
-
-	/// <summary>
 	/// Доступ к файлу
 	/// </summary>
-	namespace Доступ
+	public:
+	class
+	Доступ
 	{
 		/// <summary>
 		/// Доступ на чтение файла
@@ -69,7 +65,12 @@ namespace Файл
 		/// 
 		/// #define GENERIC_READ  (0x80000000L)
 		/// </remarks>
-		readonly uint32 Чтение = 0x80000000;
+		public:
+		static
+		readonly
+		uint32
+		Чтение =
+		0x80000000;
 
 
 
@@ -83,7 +84,12 @@ namespace Файл
 		/// 
 		/// #define GENERIC_WRITE (0x40000000L)
 		/// </remarks>
-		readonly uint32 Запись = 0x40000000;
+		public:
+		static
+		readonly
+		uint32
+		Запись =
+		0x40000000;
 
 
 
@@ -91,8 +97,30 @@ namespace Файл
 		/// <summary>
 		/// Доступ на чтение и запись в файл
 		/// </summary>
-		readonly uint32 Чтение_И_Запись = Чтение | Запись;
-	}
+		public:
+		static
+		readonly
+		uint32
+		Чтение_И_Запись =
+		Чтение | Запись;
+
+
+
+
+		/// <summary>
+		/// Доступ на чтение атрибутов файла
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// FILE_READ_ATTRIBUTES - 128 (0x80)
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Чтение_Атрибутов =
+		0x00000080;
+	};
 
 
 
@@ -100,12 +128,18 @@ namespace Файл
 	/// <summary>
 	/// Совместный доступ к файлу
 	/// </summary>
-	namespace Совместный_Доступ
+	public:
+	class
+	Совместный_Доступ
 	{
 		/// <summary>
 		/// Совместный доступ к файлу отсутствует
 		/// </summary>
-		readonly uint32 Отсутствует = 0x00000000;
+		public:
+		static
+		readonly
+		uint32
+		Отсутствует = 0x00000000;
 
 
 
@@ -119,7 +153,11 @@ namespace Файл
 		/// 
 		/// #define FILE_SHARE_READ   0x00000001
 		/// </remarks>
-		readonly uint32 Чтение = 0x00000001;
+		public:
+		static
+		readonly
+		uint32
+		Чтение = 0x00000001;
 
 
 
@@ -133,7 +171,11 @@ namespace Файл
 		/// 
 		/// #define FILE_SHARE_WRITE  0x00000002
 		/// </remarks>
-		readonly uint32 Запись = 0x00000002;
+		public:
+		static
+		readonly
+		uint32
+		Запись = 0x00000002;
 
 
 
@@ -147,14 +189,112 @@ namespace Файл
 		/// 
 		/// #define FILE_SHARE_DELETE 0x00000004
 		/// </remarks>
-		readonly uint32 Удаление = 0x00000004;
-	}
+		public:
+		static
+		readonly
+		uint32
+		Удаление = 0x00000004;
+	};
 
 
 
 
 	/// <summary>
-	/// Открывает файл и возвращает его описатель.
+	/// 
+	/// </summary>
+	public:
+	class
+	Создание_И_Размещение
+	{
+		/// <summary>
+		/// 
+		/// </summary>
+		public:
+		static
+		readonly
+		uint32
+		Создать_Новый = 0x00000000;
+	};
+
+
+
+
+	/// <summary>
+	/// Недействительный описатель файла
+	/// </summary>
+	/// 
+	/// <remarks>
+	/// То же, что INVALID_HANDLE_VALUE
+	/// </remarks>
+	private: 
+	static
+	generic *
+	readonly
+	Недействительный_Описатель =
+	((generic *)(sint)(-1));
+
+
+
+
+	/// <summary>
+	/// Описатель файла
+	/// </summary>
+	/// 
+	/// <remarks>
+	/// WinNT.h:
+	/// 
+	/// typedef PVOID HANDLE;
+	/// </remarks>
+	private:
+	generic *
+	Описатель =
+	Недействительный_Описатель;
+
+
+
+
+	public:
+	static
+	generic *
+	operator new(readonly uint Длина_В_Байтах);
+
+
+
+
+	public:
+	static
+	proc
+	operator delete(generic * readonly Указатель);
+
+
+
+
+	/// <summary>
+	/// Пустой конструктор
+	/// </summary>
+	/// 
+	/// <remarks>
+	/// Не делает ничего, предназначен для внутреннего использования
+	/// <remarks>
+	private:
+	Файл();
+
+
+
+
+	/// <summary>
+	/// Недействительный конструктор.
+	/// 
+	/// Выбрасывает Исключение_Файла.
+	/// </summary>
+	private:
+	Файл(readonly Файл &);
+
+
+
+
+	/// <summary>
+	/// Открывает файл.
 	/// 
 	/// В случае ошибки выбрасывает Исключение_Файла.
 	/// </summary>
@@ -164,9 +304,11 @@ namespace Файл
 	/// <param name="Разделение_Доступа">Разделение доступа к файлу</param>
 	/// 
 	/// <returns>
-	/// Описатель файла, который гарантированно не равен null
+	/// Указатель на файл, который гарантированно не равен null
 	/// </returns>
-	Описатель_Файла
+	public:
+	static
+	Файл *
 	Открыть
 	(
 		readonly uni_16_le * readonly Путь,
@@ -177,17 +319,30 @@ namespace Файл
 
 
 
+	/// <summary>
+	/// Возвращает длину файла
+	/// </summary>
+	public:
+	uint64
+	Получить_Длину();
+
+
+
+
+	/// <summary>
+	/// Возвращает длину файла
+	/// </summary>
+	public:
+	static
 	uint64
 	Получить_Длину(readonly uni_16_le * readonly Путь);
+};
 
 
 
 
-	uint64
-	Получить_Длину(readonly Описатель_Файла Описатель_Файла);
-
-
-
+namespace Файл_Prev
+{
 
 	proc
 	Установить_Длину

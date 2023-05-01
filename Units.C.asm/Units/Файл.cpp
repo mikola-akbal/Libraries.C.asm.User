@@ -23,58 +23,114 @@
 
 
 
-namespace Файл
+generic *
+Файл::operator new(readonly uint Длина_В_Байтах)
 {
-	/*	Windows: "_stat" functions in STATIC CRT have problems on Windows XP. Visual Studio Team sais: "This is not a bug".
-		But they sets errno to EINVAL when file exists and arguments are correct. So, in fact, they don't work.
-		Don't use it more. Use Windows functions instead.
-	*/
+	return Память::Выделить(Длина_В_Байтах);
+}
 
 
 
 
-	/*	Функция GetFileAttributesExW() имеет похожие проблемы.
-		В частности, когда файл не существует, иногда возвращает ERROR_ALREADY_EXISTS.
-		Видимо, неустраняемый баг Windows.
-		От использования этой функции отказываемся.
-	*/
-
-
-
-
-	/// <summary>
-	/// INVALID_HANDLE_VALUE
-	/// </summary>
-	/// 
-	/// <remarks>
-	/// The same with Framework::INVALID_HANDLE_VALUE
-	/// that can not be used because of type HANDLE inside macro
-	/// </remarks>
-	#define INVALID_HANDLE_VALUE_ ((Framework::HANDLE)(sint)(-1))
-
-
-
-
-	Описатель_Файла
-	Открыть
-	(
-		readonly uni_16_le * readonly Путь,
-		readonly uint32 Доступ,
-		readonly uint32 Совместный_Доступ
-	)
+proc
+Файл::operator delete(generic * readonly Указатель)
+{
+	if (Указатель != null)
 	{
-		if (Путь == null)
-		{
-			Исключение_Файла Исключение_Файла;
+		Память::Освободить(Указатель);
+	}
+}
 
-			Исключение_Файла.Сообщение = L"Путь == null";
 
-			Исключение_Файла.Файл = __FILEW__;
 
-			Исключение_Файла.Номер_Строки = __LINE__;
 
-			throw Исключение_Файла;
-		}
+/*	Windows: "_stat" functions in STATIC CRT have problems on Windows XP. Visual Studio Team sais: "This is not a bug".
+	But they sets errno to EINVAL when file exists and arguments are correct. So, in fact, they don't work.
+	Don't use it more. Use Windows functions instead.
+*/
+
+
+
+
+/*	Функция GetFileAttributesExW() имеет похожие проблемы.
+	В частности, когда файл не существует, иногда возвращает ERROR_ALREADY_EXISTS.
+	Видимо, неустраняемый баг Windows.
+	От использования этой функции отказываемся.
+*/
+
+
+
+
+Файл::Файл()
+{
+	// Пустой конструктор
+	// 
+	// Не делает ничего, предназначен для внутреннего использования
+}
+
+
+
+
+Файл::Файл(readonly Файл &)
+{
+	Исключение_Файла Исключение_Файла;
+
+	Исключение_Файла.Сообщение = L"Недействительный конструктор";
+
+	Исключение_Файла.Файл = __FILEW__;
+
+	Исключение_Файла.Номер_Строки = __LINE__;
+
+	throw Исключение_Файла;
+}
+
+
+
+
+Файл *
+Файл::Открыть
+(
+	readonly uni_16_le * readonly Путь,
+	readonly uint32 Доступ,
+	readonly uint32 Совместный_Доступ
+)
+{
+	if (Путь == null)
+	{
+		Исключение_Файла Исключение_Файла;
+
+		Исключение_Файла.Сообщение = L"Путь == null";
+
+		Исключение_Файла.Файл = __FILEW__;
+
+		Исключение_Файла.Номер_Строки = __LINE__;
+
+		throw Исключение_Файла;
+	}
+
+
+
+
+	::Файл *
+	Файл =
+	null;
+
+
+
+
+	#define Освободить_Файл()		\
+		if (Файл != null)			\
+		{							\
+			delete Файл;			\
+		}							\
+
+
+
+
+	try
+	{
+		Файл =
+		new ::Файл();
 
 
 
@@ -96,9 +152,7 @@ namespace Файл
 
 
 
-		readonly
-		Framework::HANDLE
-		Описатель_Файла =
+		Файл->Описатель =
 		Framework::CreateFileW
 		(
 			Путь,						// [in]           LPCWSTR               lpFileName
@@ -113,10 +167,251 @@ namespace Файл
 
 
 
-		// В случае неудачи функция возвращает INVALID_HANDLE_VALUE
+		// If the function succeeds,
+		// the return value is an open handle to the specified file, device, named pipe, or mail slot.
+		// 
+		// If the function fails, the return value is INVALID_HANDLE_VALUE.
+
+		if (Файл->Описатель == Недействительный_Описатель)
+		{
+			readonly
+			Framework::DWORD
+			Последняя_Ошибка =
+			Framework::GetLastError();
+
+
+
+
+			if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
+				Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
+			{
+				Файл_Не_Существует Файл_Не_Существует;
+
+				Файл_Не_Существует.Параметры_Uni_16_Le[0] = Путь;
+
+				Файл_Не_Существует.Параметры_Uint64[0] = Доступ;
+
+				Файл_Не_Существует.Параметры_Uint64[1] = Совместный_Доступ;
+
+				Файл_Не_Существует.Параметры_Uint64[2] = Creation_Disposition;
+
+				Файл_Не_Существует.Файл = __FILEW__;
+
+				Файл_Не_Существует.Номер_Строки = __LINE__;
+
+				throw Файл_Не_Существует;
+			}
+
+
+
+
+			Исключение_Файла Исключение_Файла;
+
+			Исключение_Файла.Сообщение = L"Ошибка в CreateFileW()";
+
+			Исключение_Файла.GetLastError = Последняя_Ошибка;
+
+			Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
+
+			Исключение_Файла.Параметры_Uint64[0] = Доступ;
+
+			Исключение_Файла.Параметры_Uint64[1] = Совместный_Доступ;
+
+			Исключение_Файла.Параметры_Uint64[2] = Creation_Disposition;
+
+			Исключение_Файла.Файл = __FILEW__;
+
+			Исключение_Файла.Номер_Строки = __LINE__;
+
+			throw Исключение_Файла;
+		}
+
+
+
+
+		return Файл;
+	}
+	catch (...)
+	{
+		Освободить_Файл();
+
+		throw;
+	}
+}
+
+
+
+
+uint64
+Файл::Получить_Длину()
+{
+	if (Описатель == Недействительный_Описатель)
+	{
+		Исключение_Файла Исключение_Файла;
+
+		Исключение_Файла.Сообщение = L"Описатель == Недействительный_Описатель";
+
+		Исключение_Файла.Файл = __FILEW__;
+
+		Исключение_Файла.Номер_Строки = __LINE__;
+
+		throw Исключение_Файла;
+	}
+
+
+
+
+	Framework::LARGE_INTEGER
+	Длина_LARGE_INTEGER;
+
+
+
+
+	readonly
+	Framework::BOOL
+	Результат =
+	Framework::GetFileSizeEx
+	(
+		Описатель,
+		&Длина_LARGE_INTEGER
+	);
+
+
+
+
+	if (!Результат)
+	{
+		Исключение_Файла Исключение_Файла;
+
+		Исключение_Файла.Сообщение = L"Ошибка в GetFileSizeEx()";
+
+		Исключение_Файла.GetLastError = Framework::GetLastError();
+
+		Исключение_Файла.Параметры_Указатели[0] = Описатель;
+
+		Исключение_Файла.Параметры_Указатели[1] = &Длина_LARGE_INTEGER;
+
+		Исключение_Файла.Файл = __FILEW__;
+
+		Исключение_Файла.Номер_Строки = __LINE__;
+
+		throw Исключение_Файла;
+	}
+
+
+
+
+	readonly
+	uint64
+	Длина =
+	(uint64)Длина_LARGE_INTEGER.QuadPart;
+
+
+
+
+	return Длина;
+}
+
+
+
+
+uint64
+Файл::Получить_Длину(readonly uni_16_le * readonly Путь)
+{
+	if (Путь == null)
+	{
+		Исключение_Файла Исключение_Файла;
+
+		Исключение_Файла.Сообщение = L"Путь == null";
+
+		Исключение_Файла.Файл = __FILEW__;
+
+		Исключение_Файла.Номер_Строки = __LINE__;
+
+		throw Исключение_Файла;
+	}
+
+
+
+
+	Framework::HANDLE
+	Описатель_Файла =
+	Недействительный_Описатель;
+
+
+
+
+	#define Закрыть_Файл()										\
+		if (Описатель_Файла != Недействительный_Описатель &&	\
+			Описатель_Файла != null)							\
+		{														\
+			Закрыть(Описатель_Файла);							\
+		}														\
+
+
+
+
+	try
+	{
+		Файл::Открыть
+		(
+			Путь,								// readonly uni_16_le * readonly Путь
+			Доступ::Чтение_Атрибутов,			// readonly uint32 Доступ
+
+			Совместный_Доступ::Чтение |			// readonly uint32 Совместный_Доступ
+			Совместный_Доступ::Запись |
+			Совместный_Доступ::Удаление
+		);
+
+
+
+
+		Описатель_Файла =
+		Framework::CreateFileW
+		(
+			Путь,						// [in]           LPCWSTR               lpFileName
+			FILE_READ_ATTRIBUTES,		// [in]           DWORD                 dwDesiredAccess
+
+			FILE_SHARE_READ ||			// [in]           DWORD                 dwShareMode
+			FILE_SHARE_WRITE ||
+			FILE_SHARE_DELETE,
+
+			null,						// [in, optional] LPSECURITY_ATTRIBUTES lpSecurityAttributes
+			OPEN_EXISTING,				// [in]           DWORD                 dwCreationDisposition
+			0,							// [in]           DWORD                 dwFlagsAndAttributes
+			null						// [in, optional] HANDLE                hTemplateFile
+		);
+
+
+
 
 		if (Описатель_Файла == INVALID_HANDLE_VALUE_)
 		{
+			readonly
+			Framework::DWORD
+			Последняя_Ошибка =
+			Framework::GetLastError();
+
+
+
+
+			if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
+				Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
+			{
+				Файл_Не_Существует Файл_Не_Существует;
+
+				Файл_Не_Существует.Параметры_Uni_16_Le[0] = Путь;
+
+				Файл_Не_Существует.Файл = __FILEW__;
+
+				Файл_Не_Существует.Номер_Строки = __LINE__;
+
+				throw Файл_Не_Существует;
+			}
+
+
+
+
 			Исключение_Файла Исключение_Файла;
 
 			Исключение_Файла.Сообщение = L"Ошибка в CreateFileW()";
@@ -125,235 +420,22 @@ namespace Файл
 
 			Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
 
-			Исключение_Файла.Параметры_Uint64[0] = Доступ;
-
-			Исключение_Файла.Параметры_Uint64[1] = Совместный_Доступ;
-
-			Исключение_Файла.Параметры_Uint64[2] = Creation_Disposition;
-
 			Исключение_Файла.Файл = __FILEW__;
 
 			Исключение_Файла.Номер_Строки = __LINE__;
 
 			throw Исключение_Файла;
 		}
-
-
-
-
-		// CreateFileW() не должна возвращать null по той причине, что это указатель.
-		// 
-		// Для гарантии, исключаем этот случай.
-		// 
-		// Использующему коду удобно, чтобы null говорил о том, что файл ещё не открыт.
 
 		if (Описатель_Файла == null)
 		{
 			Исключение_Файла Исключение_Файла;
 
-			Исключение_Файла.Сообщение = L"CreateFileW() возвратила null - по идее, так быть не должно";
+			Исключение_Файла.Сообщение = L"CreateFileW() вернула null - по идее, так быть не должно";
 
 			Исключение_Файла.GetLastError = Framework::GetLastError();
 
 			Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
-
-			Исключение_Файла.Параметры_Uint64[0] = Доступ;
-
-			Исключение_Файла.Параметры_Uint64[1] = Совместный_Доступ;
-
-			Исключение_Файла.Параметры_Uint64[2] = Creation_Disposition;
-
-			Исключение_Файла.Файл = __FILEW__;
-
-			Исключение_Файла.Номер_Строки = __LINE__;
-
-			throw Исключение_Файла;
-		}
-
-
-
-
-		return Описатель_Файла;
-	}
-
-
-
-
-	uint64
-	Получить_Длину(readonly uni_16_le * readonly Путь)
-	{
-		if (Путь == null)
-		{
-			Исключение_Файла Исключение_Файла;
-
-			Исключение_Файла.Сообщение = L"Путь == null";
-
-			Исключение_Файла.Файл = __FILEW__;
-
-			Исключение_Файла.Номер_Строки = __LINE__;
-
-			throw Исключение_Файла;
-		}
-
-
-
-
-		Framework::HANDLE Описатель_Файла = INVALID_HANDLE_VALUE_;
-
-
-
-
-		#define Закрыть_Файл()										\
-			if (Описатель_Файла != INVALID_HANDLE_VALUE_ &&			\
-				Описатель_Файла != null)							\
-			{														\
-				Закрыть(Описатель_Файла);							\
-			}														\
-
-
-
-
-		try
-		{
-			Описатель_Файла =
-			Framework::CreateFileW
-			(
-				Путь,						// [in]           LPCWSTR               lpFileName
-				FILE_READ_ATTRIBUTES,		// [in]           DWORD                 dwDesiredAccess
-
-				FILE_SHARE_READ ||			// [in]           DWORD                 dwShareMode
-				FILE_SHARE_WRITE ||
-				FILE_SHARE_DELETE,
-
-				null,						// [in, optional] LPSECURITY_ATTRIBUTES lpSecurityAttributes
-				OPEN_EXISTING,				// [in]           DWORD                 dwCreationDisposition
-				0,							// [in]           DWORD                 dwFlagsAndAttributes
-				null						// [in, optional] HANDLE                hTemplateFile
-			);
-
-
-
-
-			if (Описатель_Файла == INVALID_HANDLE_VALUE_)
-			{
-				readonly
-				Framework::DWORD
-				Последняя_Ошибка =
-				Framework::GetLastError();
-
-
-
-
-				if (Последняя_Ошибка == ERROR_FILE_NOT_FOUND ||
-					Последняя_Ошибка == ERROR_PATH_NOT_FOUND)
-				{
-					Файл_Не_Существует Файл_Не_Существует;
-
-					Файл_Не_Существует.Параметры_Uni_16_Le[0] = Путь;
-
-					Файл_Не_Существует.Файл = __FILEW__;
-
-					Файл_Не_Существует.Номер_Строки = __LINE__;
-
-					throw Файл_Не_Существует;
-				}
-
-
-
-
-				Исключение_Файла Исключение_Файла;
-
-				Исключение_Файла.Сообщение = L"Ошибка в CreateFileW()";
-
-				Исключение_Файла.GetLastError = Framework::GetLastError();
-
-				Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
-
-				Исключение_Файла.Файл = __FILEW__;
-
-				Исключение_Файла.Номер_Строки = __LINE__;
-
-				throw Исключение_Файла;
-			}
-
-			if (Описатель_Файла == null)
-			{
-				Исключение_Файла Исключение_Файла;
-
-				Исключение_Файла.Сообщение = L"CreateFileW() вернула null - по идее, так быть не должно";
-
-				Исключение_Файла.GetLastError = Framework::GetLastError();
-
-				Исключение_Файла.Параметры_Uni_16_Le[0] = Путь;
-
-				Исключение_Файла.Файл = __FILEW__;
-
-				Исключение_Файла.Номер_Строки = __LINE__;
-
-				throw Исключение_Файла;
-			}
-
-
-
-
-			readonly
-			uint64
-			Длина =
-			Получить_Длину(Описатель_Файла);
-
-
-
-
-			Закрыть_Файл();
-
-
-
-
-			return Длина;
-		}
-		catch (...)
-		{
-			Закрыть_Файл();
-
-			throw;
-		}
-	}
-
-
-
-
-	uint64
-	Получить_Длину(readonly Описатель_Файла Описатель_Файла)
-	{
-		Framework::LARGE_INTEGER
-		Длина_LARGE_INTEGER;
-
-
-
-
-		readonly
-		Framework::BOOL
-		Результат =
-		Framework::GetFileSizeEx
-		(
-			Описатель_Файла,
-			&Длина_LARGE_INTEGER
-		);
-
-
-
-
-		if (!Результат)
-		{
-			Исключение_Файла Исключение_Файла;
-
-			Исключение_Файла.Сообщение = L"Ошибка в GetFileSizeEx()";
-
-			Исключение_Файла.GetLastError = Framework::GetLastError();
-
-			Исключение_Файла.Параметры_Указатели[0] = Описатель_Файла;
-
-			Исключение_Файла.Параметры_Указатели[1] = &Длина_LARGE_INTEGER;
 
 			Исключение_Файла.Файл = __FILEW__;
 
@@ -368,16 +450,31 @@ namespace Файл
 		readonly
 		uint64
 		Длина =
-		(uint64)Длина_LARGE_INTEGER.QuadPart;
+		Получить_Длину(Описатель_Файла);
+
+
+
+
+		Закрыть_Файл();
 
 
 
 
 		return Длина;
 	}
+	catch (...)
+	{
+		Закрыть_Файл();
+
+		throw;
+	}
+}
 
 
 
+
+namespace Файл_Prev
+{
 
 	proc
 	Установить_Позицию
