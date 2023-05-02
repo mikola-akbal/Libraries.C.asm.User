@@ -665,12 +665,11 @@ class
 	/// <remarks>
 	/// То же, что INVALID_HANDLE_VALUE
 	/// </remarks>
-	private: 
+	private:
 	static
 	generic *
 	readonly
-	Недействительный_Описатель =
-	((generic *)(sint)(-1));
+	Недействительный_Описатель;
 
 
 
@@ -1112,16 +1111,6 @@ class
 		readonly uni_16_le * Фильтр,
 		readonly Обработчик_Найденного_Файла Обработчик_Найденного_Файла
 	);
-};
-
-
-
-
-namespace Файл_Prev
-{
-
-
-
 
 
 
@@ -1139,7 +1128,9 @@ namespace Файл_Prev
 	*/
 
 	/* The DTR (data-terminal-ready) flow control */
-	enum enum_dtr_control
+	public:
+	enum
+	enum_dtr_control
 	{
 		/* Disables the DTR line when the device is opened and leaves it disabled */
 		dtr_control_disable = 0x00,
@@ -1164,7 +1155,9 @@ namespace Файл_Prev
 	*/
 
 	/* The RTS (request-to-send) flow control */
-	enum enum_rts_control
+	public:
+	enum
+	enum_rts_control
 	{
 		/* Disables the RTS line when the device is opened and leaves it disabled */
 		rts_control_disable = 0x00,
@@ -1196,7 +1189,9 @@ namespace Файл_Prev
 	*/
 
 	/* The parity scheme to be used */
-	enum enum_parity
+	public:
+	enum
+	enum_parity
 	{
 		no_parity = 0,
 		odd_parity = 1,
@@ -1214,7 +1209,9 @@ namespace Файл_Prev
 	*/
 
 	/* The number of stop bits to be used */
-	enum enum_stop_bits
+	public:
+	enum
+	enum_stop_bits
 	{
 		one_stop_bit = 0,
 		one_and_half_stop_bits = 1,
@@ -1224,6 +1221,7 @@ namespace Файл_Prev
 
 
 
+	public:
 	typedef struct
 	{
 		/* The baud rate at which the communications device operates.
@@ -1336,11 +1334,34 @@ namespace Файл_Prev
 
 
 
-	bool comm_set_state(Описатель_Файла comm, readonly comm_control_block * control_block);
+	public:
+	bool
+	comm_set_state(readonly comm_control_block * control_block);
 
-	bool comm_set_timeouts(Описатель_Файла comm, readonly uint32 read_interval, readonly uint32 read_total_multiplier, readonly uint32 read_total_readonlyant, readonly uint32 write_total_multiplier, readonly uint32 write_total_readonlyant);
 
-	bool comm_setup_buffers(Описатель_Файла comm, readonly uint32 input, readonly uint32 output);
+
+
+	public:
+	bool
+	comm_set_timeouts
+	(
+		readonly uint32 read_interval,
+		readonly uint32 read_total_multiplier,
+		readonly uint32 read_total_readonlyant,
+		readonly uint32 write_total_multiplier,
+		readonly uint32 write_total_readonlyant
+	);
+
+
+
+
+	public:
+	bool
+	comm_setup_buffers
+	(
+		readonly uint32 input,
+		readonly uint32 output
+	);
 
 
 
@@ -1367,5 +1388,7 @@ namespace Файл_Prev
 
 
 
-	bool comm_purge(Описатель_Файла comm, readonly uint32 flags);
-}
+	public:
+	bool
+	comm_purge(readonly uint32 flags);
+};

@@ -32,6 +32,14 @@
 
 
 generic *
+readonly
+Файл::Недействительный_Описатель =
+((generic *)(sint)(-1));
+
+
+
+
+generic *
 Файл::operator new(readonly uint Длина_В_Байтах)
 {
 	return Память::Выделить(Длина_В_Байтах);
@@ -1923,166 +1931,282 @@ proc
 
 
 
-namespace Файл_Prev
+bool
+Файл::comm_set_state(readonly comm_control_block * control_block)
 {
-
-
-
-
-	
-
-
-
-
-	bool
-	comm_set_state(Описатель_Файла comm, readonly comm_control_block * control_block)
+	if (Описатель == Недействительный_Описатель)
 	{
-		Framework::DCB windows_control_block;
+		Исключение_Файла Исключение_Файла;
 
-		Память::Обнулить(&windows_control_block, length(windows_control_block));
+		Исключение_Файла.Сообщение = L"Описатель == Недействительный_Описатель";
 
-		windows_control_block.DCBlength = length(windows_control_block);
-		windows_control_block.BaudRate = control_block->baud_rate;
+		Исключение_Файла.Файл = __FILEW__;
 
-		if (control_block->binary) windows_control_block.fBinary = TRUE;
-		if (control_block->check_parity) windows_control_block.fParity = TRUE;
-		if (control_block->outx_cts_flow) windows_control_block.fOutxCtsFlow = TRUE;
-		if (control_block->outx_dsr_flow) windows_control_block.fOutxDsrFlow = TRUE;
+		Исключение_Файла.Номер_Строки = __LINE__;
 
-		windows_control_block.fDtrControl = control_block->dtr_control;
+		throw Исключение_Файла;
+	}
 
-		if (control_block->dsr_sensitivity) windows_control_block.fDsrSensitivity = TRUE;
-		if (control_block->tx_continue_on_x_off) windows_control_block.fTXContinueOnXoff = TRUE;
-		if (control_block->out_x) windows_control_block.fOutX = TRUE;
-		if (control_block->in_x) windows_control_block.fInX = TRUE;
-		if (control_block->use_error_char) windows_control_block.fErrorChar = TRUE;
-		if (control_block->discard_null_bytes) windows_control_block.fNull = TRUE;
+	if (control_block == null)
+	{
+		Исключение_Файла Исключение_Файла;
 
-		windows_control_block.fRtsControl = control_block->rts_control;
+		Исключение_Файла.Сообщение = L"control_block == null";
 
-		if (control_block->abort_on_error) windows_control_block.fAbortOnError = TRUE;
+		Исключение_Файла.Файл = __FILEW__;
 
-		windows_control_block.fDummy2 = 0;
-		windows_control_block.wReserved = 0;
+		Исключение_Файла.Номер_Строки = __LINE__;
 
-		windows_control_block.XonLim = control_block->x_on_limit;
-		windows_control_block.XoffLim = control_block->x_off_limit;
-		windows_control_block.ByteSize = control_block->byte_length;
-		windows_control_block.Parity = control_block->parity;
-		windows_control_block.StopBits = control_block->stop_bits;
-		windows_control_block.XonChar = control_block->x_on_char;
-		windows_control_block.XoffChar = control_block->x_off_char;
-		windows_control_block.ErrorChar = control_block->error_char;
-		windows_control_block.EofChar = control_block->end_char;
-		windows_control_block.EvtChar = control_block->event_char;
-
-		windows_control_block.wReserved1 = 0;
-
-		Framework::BOOL Результат = Framework::SetCommState(comm, &windows_control_block);
-
-		if (!Результат)
-		{
-			Исключение_Файла Исключение_Файла;
-
-			Исключение_Файла.Сообщение = L"Ошибка в SetCommState()";
-
-			Исключение_Файла.GetLastError = Framework::GetLastError();
-
-			Исключение_Файла.Файл = __FILEW__;
-
-			Исключение_Файла.Номер_Строки = __LINE__;
-
-			throw Исключение_Файла;
-		}
-
-		return true;
+		throw Исключение_Файла;
 	}
 
 
 
 
-	bool
-	comm_set_timeouts(Описатель_Файла comm, readonly uint32 read_interval, readonly uint32 read_total_multiplier, readonly uint32 read_total_readonlyant, readonly uint32 write_total_multiplier, readonly uint32 write_total_readonlyant)
+	Framework::DCB windows_control_block;
+
+	Память::Обнулить(&windows_control_block, length(windows_control_block));
+
+	windows_control_block.DCBlength = length(windows_control_block);
+	windows_control_block.BaudRate = control_block->baud_rate;
+
+	if (control_block->binary) windows_control_block.fBinary = TRUE;
+	if (control_block->check_parity) windows_control_block.fParity = TRUE;
+	if (control_block->outx_cts_flow) windows_control_block.fOutxCtsFlow = TRUE;
+	if (control_block->outx_dsr_flow) windows_control_block.fOutxDsrFlow = TRUE;
+
+	windows_control_block.fDtrControl = control_block->dtr_control;
+
+	if (control_block->dsr_sensitivity) windows_control_block.fDsrSensitivity = TRUE;
+	if (control_block->tx_continue_on_x_off) windows_control_block.fTXContinueOnXoff = TRUE;
+	if (control_block->out_x) windows_control_block.fOutX = TRUE;
+	if (control_block->in_x) windows_control_block.fInX = TRUE;
+	if (control_block->use_error_char) windows_control_block.fErrorChar = TRUE;
+	if (control_block->discard_null_bytes) windows_control_block.fNull = TRUE;
+
+	windows_control_block.fRtsControl = control_block->rts_control;
+
+	if (control_block->abort_on_error) windows_control_block.fAbortOnError = TRUE;
+
+	windows_control_block.fDummy2 = 0;
+	windows_control_block.wReserved = 0;
+
+	windows_control_block.XonLim = control_block->x_on_limit;
+	windows_control_block.XoffLim = control_block->x_off_limit;
+	windows_control_block.ByteSize = control_block->byte_length;
+	windows_control_block.Parity = control_block->parity;
+	windows_control_block.StopBits = control_block->stop_bits;
+	windows_control_block.XonChar = control_block->x_on_char;
+	windows_control_block.XoffChar = control_block->x_off_char;
+	windows_control_block.ErrorChar = control_block->error_char;
+	windows_control_block.EofChar = control_block->end_char;
+	windows_control_block.EvtChar = control_block->event_char;
+
+	windows_control_block.wReserved1 = 0;
+
+
+
+
+	readonly
+	Framework::BOOL
+	Результат =
+	Framework::SetCommState
+	(
+		Описатель,
+		&windows_control_block
+	);
+
+
+
+
+	if (!Результат)
 	{
-		Framework::COMMTIMEOUTS timeouts;
-		timeouts.ReadIntervalTimeout = read_interval;
-		timeouts.ReadTotalTimeoutMultiplier = read_total_multiplier;
-		timeouts.ReadTotalTimeoutConstant = read_total_readonlyant;
-		timeouts.WriteTotalTimeoutMultiplier = write_total_multiplier;
-		timeouts.WriteTotalTimeoutConstant = write_total_readonlyant;
+		Исключение_Файла Исключение_Файла;
+
+		Исключение_Файла.Сообщение = L"Ошибка в SetCommState()";
+
+		Исключение_Файла.GetLastError = Framework::GetLastError();
+
+		Исключение_Файла.Файл = __FILEW__;
+
+		Исключение_Файла.Номер_Строки = __LINE__;
+
+		throw Исключение_Файла;
+	}
+
+	return true;
+}
 
 
 
 
-		Framework::BOOL Результат = Framework::SetCommTimeouts(comm, &timeouts);
+bool
+Файл::comm_set_timeouts
+(
+	readonly uint32 read_interval,
+	readonly uint32 read_total_multiplier,
+	readonly uint32 read_total_readonlyant,
+	readonly uint32 write_total_multiplier,
+	readonly uint32 write_total_readonlyant
+)
+{
+	if (Описатель == Недействительный_Описатель)
+	{
+		Исключение_Файла Исключение_Файла;
 
-		if (!Результат)
-		{
-			Исключение_Файла Исключение_Файла;
+		Исключение_Файла.Сообщение = L"Описатель == Недействительный_Описатель";
 
-			Исключение_Файла.Сообщение = L"Ошибка в SetCommTimeouts()";
+		Исключение_Файла.Файл = __FILEW__;
 
-			Исключение_Файла.GetLastError = Framework::GetLastError();
+		Исключение_Файла.Номер_Строки = __LINE__;
 
-			Исключение_Файла.Файл = __FILEW__;
-
-			Исключение_Файла.Номер_Строки = __LINE__;
-
-			throw Исключение_Файла;
-		}
-
-		return true;
+		throw Исключение_Файла;
 	}
 
 
 
 
-	bool
-	comm_setup_buffers(Описатель_Файла comm, readonly uint32 input, readonly uint32 output)
+	Framework::COMMTIMEOUTS timeouts;
+	timeouts.ReadIntervalTimeout = read_interval;
+	timeouts.ReadTotalTimeoutMultiplier = read_total_multiplier;
+	timeouts.ReadTotalTimeoutConstant = read_total_readonlyant;
+	timeouts.WriteTotalTimeoutMultiplier = write_total_multiplier;
+	timeouts.WriteTotalTimeoutConstant = write_total_readonlyant;
+
+
+
+
+	readonly
+	Framework::BOOL
+	Результат =
+	Framework::SetCommTimeouts
+	(
+		Описатель,
+		&timeouts
+	);
+
+
+
+
+	if (!Результат)
 	{
-		Framework::BOOL Результат = Framework::SetupComm(comm, input, output);
+		Исключение_Файла Исключение_Файла;
 
-		if (!Результат)
-		{
-			Исключение_Файла Исключение_Файла;
+		Исключение_Файла.Сообщение = L"Ошибка в SetCommTimeouts()";
 
-			Исключение_Файла.Сообщение = L"Ошибка в SetupComm()";
+		Исключение_Файла.GetLastError = Framework::GetLastError();
 
-			Исключение_Файла.GetLastError = Framework::GetLastError();
+		Исключение_Файла.Файл = __FILEW__;
 
-			Исключение_Файла.Файл = __FILEW__;
+		Исключение_Файла.Номер_Строки = __LINE__;
 
-			Исключение_Файла.Номер_Строки = __LINE__;
+		throw Исключение_Файла;
+	}
 
-			throw Исключение_Файла;
-		}
+	return true;
+}
 
-		return true;
+
+
+
+bool
+Файл::comm_setup_buffers
+(
+	readonly uint32 input,
+	readonly uint32 output
+)
+{
+	if (Описатель == Недействительный_Описатель)
+	{
+		Исключение_Файла Исключение_Файла;
+
+		Исключение_Файла.Сообщение = L"Описатель == Недействительный_Описатель";
+
+		Исключение_Файла.Файл = __FILEW__;
+
+		Исключение_Файла.Номер_Строки = __LINE__;
+
+		throw Исключение_Файла;
 	}
 
 
 
 
-	bool
-	comm_purge(Описатель_Файла comm, readonly uint32 flags)
+	readonly
+	Framework::BOOL
+	Результат =
+	Framework::SetupComm
+	(
+		Описатель,
+		input,
+		output
+	);
+
+
+
+
+	if (!Результат)
 	{
-		Framework::BOOL Результат = Framework::PurgeComm(comm, flags);
+		Исключение_Файла Исключение_Файла;
 
-		if (!Результат)
-		{
-			Исключение_Файла Исключение_Файла;
+		Исключение_Файла.Сообщение = L"Ошибка в SetupComm()";
 
-			Исключение_Файла.Сообщение = L"Ошибка в PurgeComm()";
+		Исключение_Файла.GetLastError = Framework::GetLastError();
 
-			Исключение_Файла.GetLastError = Framework::GetLastError();
+		Исключение_Файла.Файл = __FILEW__;
 
-			Исключение_Файла.Файл = __FILEW__;
+		Исключение_Файла.Номер_Строки = __LINE__;
 
-			Исключение_Файла.Номер_Строки = __LINE__;
-
-			throw Исключение_Файла;
-		}
-
-		return true;
+		throw Исключение_Файла;
 	}
+
+	return true;
+}
+
+
+
+
+bool
+Файл::comm_purge(readonly uint32 flags)
+{
+	if (Описатель == Недействительный_Описатель)
+	{
+		Исключение_Файла Исключение_Файла;
+
+		Исключение_Файла.Сообщение = L"Описатель == Недействительный_Описатель";
+
+		Исключение_Файла.Файл = __FILEW__;
+
+		Исключение_Файла.Номер_Строки = __LINE__;
+
+		throw Исключение_Файла;
+	}
+
+
+
+
+	readonly
+	Framework::BOOL
+	Результат =
+	Framework::PurgeComm(Описатель, flags);
+
+
+
+
+	if (!Результат)
+	{
+		Исключение_Файла Исключение_Файла;
+
+		Исключение_Файла.Сообщение = L"Ошибка в PurgeComm()";
+
+		Исключение_Файла.GetLastError = Framework::GetLastError();
+
+		Исключение_Файла.Файл = __FILEW__;
+
+		Исключение_Файла.Номер_Строки = __LINE__;
+
+		throw Исключение_Файла;
+	}
+
+	return true;
 }
