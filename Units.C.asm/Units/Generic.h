@@ -185,6 +185,14 @@ typedef Framework::int8_t int8;
 
 
 /// <summary>
+/// Максимальное положительное значение, которое может содержать тип int8
+/// </summary>
+#define Максимальное_Значение_Int8 ((int8)0x7F)
+
+
+
+
+/// <summary>
 /// Беззнаковое целое длиной 8 бит
 /// </summary>
 typedef Framework::uint8_t uint8;
@@ -204,6 +212,14 @@ typedef Framework::uint8_t uint8;
 /// Знаковое целое длиной 16 бит
 /// </summary>
 typedef Framework::int16_t int16;
+
+
+
+
+/// <summary>
+/// Максимальное положительное значение, которое может содержать тип int16
+/// </summary>
+#define Максимальное_Значение_Int16 ((int16)0x7FFF)
 
 
 
@@ -233,6 +249,14 @@ typedef Framework::int32_t int32;
 
 
 /// <summary>
+/// Максимальное положительное значение, которое может содержать тип int32
+/// </summary>
+#define Максимальное_Значение_Int32 ((int32)0x7FFFFFFF)
+
+
+
+
+/// <summary>
 /// Беззнаковое целое длиной 32 бита
 /// </summary>
 typedef Framework::uint32_t uint32;
@@ -252,6 +276,14 @@ typedef Framework::uint32_t uint32;
 /// Знаковое целое длиной 64 бита
 /// </summary>
 typedef Framework::int64_t int64;
+
+
+
+
+/// <summary>
+/// Максимальное положительное значение, которое может содержать тип int64
+/// </summary>
+#define Максимальное_Значение_Int64 ((int64)0x7FFFFFFFFFFFFFFF)
 
 
 

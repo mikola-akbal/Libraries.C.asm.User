@@ -1,6 +1,9 @@
 ﻿#include "sockets.h"
 #include "errors.h"
 
+
+
+
 namespace Канал_Сообщений
 {
 	void Отправить(socket_handle Сокет, const byte * Сообщение, const int32 Длина)

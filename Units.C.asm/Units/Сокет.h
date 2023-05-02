@@ -396,7 +396,7 @@ class
 	Отправить
 	(
 		readonly byte * readonly Буфер,
-		readonly uint32 Длина
+		readonly uint Длина
 	);
 
 
@@ -413,11 +413,11 @@ class
 	/// Количество принятых байт
 	/// </returns>
 	public:
-	uint32
+	uint
 	Принять
 	(
 		byte * readonly Буфер,
-		readonly uint32 Длина
+		readonly uint Длина
 	);
 
 
@@ -430,7 +430,11 @@ class
 	/// <param name="Адрес">Адрес IPv4, обычный порядок байтов</param>
 	/// <param name="Порт">Порт, обычный порядок байтов</param>
 	/// <param name="Датаграмма">Указатель на буфер, содержащий датаграмму</param>
-	/// <param name="Длина">Длина датаграммы в байтах</param>
+	/// 
+	/// <param name="Длина">
+	/// Длина датаграммы в байтах.
+	/// Максимальная длина - 0x7FFFFFFF байт.
+	/// </param>
 	public:
 	proc
 	Отправить
@@ -438,7 +442,7 @@ class
 		readonly uint32 Адрес,
 		readonly uint16 Порт,
 		readonly byte * readonly Датаграмма,
-		readonly uint32 Длина
+		readonly uint Длина
 	);
 
 
@@ -461,19 +465,23 @@ class
 	/// </param>
 	/// 
 	/// <param name="Датаграмма">Указатель на буфер, принимающий датаграмму</param>
-	/// <param name="Длина">Длина буфера датаграммы в байтах</param>
+	/// 
+	/// <param name="Длина">
+	/// Длина буфера датаграммы в байтах.
+	/// Максимальная длина - 0x7FFFFFFF байт.
+	/// </param>
 	/// 
 	/// <returns>
 	/// Длина полученной датаграммы
 	/// </returns>
 	public:
-	uint32
+	uint
 	Принять
 	(
 		uint32 * readonly Адрес,
 		uint16 * readonly Порт,
 		byte * readonly Датаграмма,
-		readonly uint32 Длина
+		readonly uint Длина
 	);
 
 
