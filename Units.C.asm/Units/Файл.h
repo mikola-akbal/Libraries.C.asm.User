@@ -200,20 +200,459 @@ class
 
 
 	/// <summary>
-	/// 
+	/// Способ открытия файла
 	/// </summary>
 	public:
 	class
-	Создание_И_Размещение
+	Способ_Открытия
 	{
 		/// <summary>
-		/// 
+		/// Создать новый файл и открыть его, перезаписав его если он существует
 		/// </summary>
+		/// 
+		/// <remarks>
+		/// CREATE_ALWAYS.
+		/// 
+		/// Creates a new file, always.
+		/// 
+		/// If the specified file existsand is writable, the function overwrites the file,
+		/// the function succeeds, and last - error code is set to ERROR_ALREADY_EXISTS(183).
+		/// 
+		/// If the specified file does not exist and is a valid path, a new file is created,
+		/// the function succeeds, and the last - error code is set to zero.
+		/// </remarks>
 		public:
 		static
 		readonly
 		uint32
-		Создать_Новый = 0x00000000;
+		Создать_Новый_Файл_И_Открыть_Его_Перезаписав_Его_Если_Он_Существует = 2;
+
+
+
+
+		/// <summary>
+		/// Создать новый файл и открыть его только в том случае, если он не существует.
+		/// 
+		/// Если файл существует - открытие файла завершится неудачей.
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// CREATE_NEW.
+		/// 
+		/// Creates a new file, only if it does not already exist.
+		/// 
+		/// If the specified file exists, the function fails
+		/// and the last-error code is set to ERROR_FILE_EXISTS(80).
+		/// 
+		/// If the specified file does not exist and is a valid path to a writable location,
+		/// a new file is created.
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Создать_Новый_Файл_И_Открыть_Его_Только_Если_Он_Не_Существует = 1;
+
+
+
+
+		/// <summary>
+		/// Открыть файл если он существует или создать и открыть если он не существует
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// OPEN_ALWAYS.
+		/// 
+		/// Opens a file, always.
+		/// 
+		/// If the specified file exists,
+		/// the function succeeds and the last-error code is set to ERROR_ALREADY_EXISTS (183).
+		/// 
+		/// If the specified file does not exist and is a valid path to a writable location,
+		/// the function creates a file and the last-error code is set to zero.
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Открыть_Файл_Если_Он_Существует_Или_Создать_И_Открыть_Если_Он_Не_Существует = 4;
+
+
+
+
+		/// <summary>
+		/// Открыть файл только если он существует.
+		/// 
+		/// Если файл не существует - открытие файла завершится неудачей.
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// OPEN_EXISTING.
+		/// 
+		/// Opens a file or device, only if it exists.
+		/// 
+		/// If the specified file or device does not exist,
+		/// the function fails and the last-error code is set to ERROR_FILE_NOT_FOUND (2).
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Открыть_Файл_Только_Если_Он_Существует = 3;
+
+
+
+
+		/// <summary>
+		/// Открыть файл и установить его длину в ноль только если он существует.
+		/// 
+		/// Если файл не существует - открытие файла завершится неудачей.
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// TRUNCATE_EXISTING.
+		/// 
+		/// Opens a file and truncates it so that its size is zero bytes, only if it exists.
+		/// 
+		/// If the specified file does not exist,
+		/// the function fails and the last-error code is set to ERROR_FILE_NOT_FOUND (2).
+		/// 
+		/// The calling process must open the file with the GENERIC_WRITE bit set
+		/// as part of the dwDesiredAccess parameter.
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Открыть_Файл_И_Установить_Его_Длину_В_Ноль_Только_Если_Он_Существует = 5;
+	};
+
+
+
+
+	/// <summary>
+	/// Атрибуты файла
+	/// </summary>
+	public:
+	class
+	Атрибуты
+	{
+		/// <summary>
+		/// Архивный файл
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// FILE_ATTRIBUTE_ARCHIVE
+		/// 
+		/// 32 (0x20).
+		/// 
+		/// The file should be archived.
+		/// Applications use this attribute to mark files for backup or removal.
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Архивный = 0x20;
+
+
+
+
+		/// <summary>
+		/// Зашифрованный файл
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// FILE_ATTRIBUTE_ENCRYPTED.
+		/// 
+		/// 16384 (0x4000).
+		/// 
+		/// The file or directory is encrypted.
+		/// 
+		/// For a file, this means that all data in the file is encrypted.
+		/// For a directory, this means that encryption is the default for newly created files and subdirectories.
+		/// For more information, see File Encryption.
+		/// 
+		/// This flag has no effect if FILE_ATTRIBUTE_SYSTEM is also specified.
+		/// 
+		/// This flag is not supported on Home, Home Premium, Starter, or ARM editions of Windows.
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Зашифрованный = 0x4000;
+
+
+
+
+		/// <summary>
+		/// Скрытый файл
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// FILE_ATTRIBUTE_HIDDEN.
+		/// 
+		/// 2 (0x2).
+		/// 
+		/// The file is hidden.
+		/// Do not include it in an ordinary directory listing.
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Скрытый = 0x2;
+
+
+
+
+		/// <summary>
+		/// Нормальный файл.
+		/// 
+		/// Свойство действительно только если указано только оно.
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// FILE_ATTRIBUTE_NORMAL.
+		/// 
+		/// 128 (0x80).
+		/// 
+		/// The file does not have other attributes set.
+		/// This attribute is valid only if used alone.
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Нормальный = 0x80;
+
+
+
+
+		/// <summary>
+		/// Файл только для чтения
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// FILE_ATTRIBUTE_READONLY.
+		/// 
+		/// 1 (0x1).
+		/// 
+		/// The file is read only.
+		/// Applications can read the file, but cannot write to or delete it.
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Только_Чтение = 0x1;
+
+
+
+
+		/// <summary>
+		/// Системный файл
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// FILE_ATTRIBUTE_SYSTEM.
+		/// 
+		/// 4 (0x4).
+		/// 
+		/// The file is part of or used exclusively by an operating system.
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Системный = 0x4;
+
+
+
+
+		/// <summary>
+		/// Временный файл
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// FILE_ATTRIBUTE_TEMPORARY.
+		/// 
+		/// 256 (0x100).
+		/// 
+		/// The file is being used for temporary storage.
+		/// For more information, see the Caching Behavior section of this topic.
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Временный = 0x100;
+	};
+
+
+
+
+	/// <summary>
+	/// Флаги файла
+	/// </summary>
+	public:
+	class
+	Флаги
+	{
+		/// <summary>
+		/// Семантика бэкапа.
+		/// 
+		/// Необходимо указывать этот флаг при открытии папки.
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// FILE_FLAG_BACKUP_SEMANTICS.
+		/// 
+		/// 0x02000000.
+		/// 
+		/// The file is being opened or created for a backup or restore operation.
+		/// The system ensures that the calling process overrides file security checks
+		/// when the process has SE_BACKUP_NAME and SE_RESTORE_NAME privileges.
+		/// For more information, see Changing Privileges in a Token.
+		/// 
+		/// You must set this flag to obtain a handle to a directory.
+		/// A directory handle can be passed to some functions instead of a file handle.
+		/// For more information, see the Remarks section.
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Семантика_Бэкапа = 0x02000000;
+
+
+
+
+		/// <summary>
+		/// Удалить файл при закрытии.
+		/// 
+		/// Для совместного доступа требуется указывать Удаление.
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// FILE_FLAG_DELETE_ON_CLOSE.
+		/// 
+		/// 0x04000000.
+		/// 
+		/// The file is to be deleted immediately after all of its handles are closed,
+		/// which includes the specified handle and any other open or duplicated handles.
+		/// 
+		/// If there are existing open handles to a file,
+		/// the call fails unless they were all opened with the FILE_SHARE_DELETE share mode.
+		/// 
+		/// Subsequent open requests for the file fail, unless the FILE_SHARE_DELETE share mode is specified.
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Удалить_При_Закрытии = 0x04000000;
+
+
+
+
+		/// <summary>
+		/// Без кэширования на уровне операционной системы
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// FILE_FLAG_NO_BUFFERING.
+		/// 
+		/// 0x20000000.
+		/// 
+		/// The file or device is being opened with no system caching for data reads and writes.
+		/// This flag does not affect hard disk caching or memory mapped files.
+		/// 
+		/// There are strict requirements for successfully working with files
+		/// opened with CreateFile using the FILE_FLAG_NO_BUFFERING flag, for details see File Buffering.
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Без_Кэширования = 0x20000000;
+
+
+
+
+		/// <summary>
+		/// Случайный доступ к файлу.
+		/// 
+		/// Может использоваться для оптимизации кэширования.
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// FILE_FLAG_RANDOM_ACCESS.
+		/// 
+		/// 0x10000000.
+		/// 
+		/// Access is intended to be random. The system can use this as a hint to optimize file caching.
+		/// This flag has no effect if the file system does not support cached I/O and FILE_FLAG_NO_BUFFERING.
+		/// 
+		/// For more information, see the Caching Behavior section of this topic.
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Случайный_Доступ = 0x10000000;
+
+
+
+
+		/// <summary>
+		/// Файл будет читаться от начала до конца.
+		/// 
+		/// Может использоваться для оптимизации кэширования.
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// FILE_FLAG_SEQUENTIAL_SCAN.
+		/// 
+		/// 0x08000000.
+		/// 
+		/// Access is intended to be sequential from beginning to end.
+		/// The system can use this as a hint to optimize file caching.
+		/// 
+		/// This flag should not be used if read-behind (that is, reverse scans) will be used.
+		/// 
+		/// This flag has no effect if the file system does not support cached I/O and FILE_FLAG_NO_BUFFERING.
+		/// 
+		/// For more information, see the Caching Behavior section of this topic.
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Последовательное_Сканирование = 0x08000000;
+
+
+
+
+		/// <summary>
+		/// Запись прямо на диск без кэширования
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// FILE_FLAG_WRITE_THROUGH.
+		/// 
+		/// 0x80000000.
+		/// 
+		/// Write operations will not go through any intermediate cache, they will go directly to disk.
+		/// 
+		/// For additional information, see the Caching Behavior section of this topic.
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Запись_Прямо_На_Диск = 0x80000000;
 	};
 
 
@@ -253,7 +692,7 @@ class
 
 
 
-	public:
+	private:
 	static
 	generic *
 	operator new(readonly uint Длина_В_Байтах);
@@ -261,7 +700,7 @@ class
 
 
 
-	public:
+	private:
 	static
 	proc
 	operator delete(generic * readonly Указатель);
@@ -302,6 +741,8 @@ class
 	/// <param name="Путь">Путь файла</param>
 	/// <param name="Доступ">Требуемый доступ к файлу</param>
 	/// <param name="Разделение_Доступа">Разделение доступа к файлу</param>
+	/// <param name="Способ_Открытия">Способ открытия файла</param>
+	/// <param name="Флаги_И_Атрибуты">Флаги и атрибуты файла</param>
 	/// 
 	/// <returns>
 	/// Указатель на файл, который гарантированно не равен null
@@ -313,8 +754,53 @@ class
 	(
 		readonly uni_16_le * readonly Путь,
 		readonly uint32 Доступ,
-		readonly uint32 Совместный_Доступ
+		readonly uint32 Совместный_Доступ,
+		readonly uint32 Способ_Открытия,
+		readonly uint32 Флаги_И_Атрибуты
 	);
+
+
+
+
+	/// <summary>
+	/// Открывает файл.
+	/// 
+	/// В случае ошибки выбрасывает Исключение_Файла.
+	/// </summary>
+	/// 
+	/// <param name="Путь">Путь файла</param>
+	/// <param name="Доступ">Требуемый доступ к файлу</param>
+	/// <param name="Разделение_Доступа">Разделение доступа к файлу</param>
+	/// <param name="Способ_Открытия">Способ открытия файла</param>
+	/// 
+	/// <returns>
+	/// Указатель на файл, который гарантированно не равен null
+	/// </returns>
+	public:
+	static
+	Файл *
+	Открыть
+	(
+		readonly uni_16_le * readonly Путь,
+		readonly uint32 Доступ,
+		readonly uint32 Совместный_Доступ,
+		readonly uint32 Способ_Открытия
+	);
+
+
+
+
+	/// <summary>
+	/// Закрывает файл
+	/// </summary>
+	/// 
+	/// <remarks>
+	/// Закрывает описатель файла и освобождает экземпляр класса Файл
+	/// </remarks>
+	public:
+	static
+	proc
+	Закрыть(::Файл * readonly Файл);
 
 
 
@@ -336,20 +822,6 @@ class
 	static
 	uint64
 	Получить_Длину(readonly uni_16_le * readonly Путь);
-};
-
-
-
-
-namespace Файл_Prev
-{
-
-	proc
-	Установить_Длину
-	(
-		readonly Описатель_Файла Описатель_Файла,
-		readonly uint64 Длина
-	);
 
 
 
@@ -363,7 +835,9 @@ namespace Файл_Prev
 	/// 
 	/// DWORD dwMoveMethod - значения передаются в функции Windows API.
 	/// <remarks>
-	namespace Отсчёт_Смещения
+	public:
+	class
+	Отсчёт_Смещения
 	{
 		/// <summary>
 		/// Отсчёт смещения от начала файла
@@ -374,7 +848,11 @@ namespace Файл_Prev
 		/// 
 		/// #define FILE_BEGIN   0
 		/// </remarks>
-		readonly uint32 От_Начала = 0;
+		public:
+		static
+		readonly
+		uint32
+		От_Начала = 0;
 
 
 
@@ -388,7 +866,11 @@ namespace Файл_Prev
 		/// 
 		/// #define FILE_CURRENT 1
 		/// </remarks>
-		readonly uint32 От_Текущей_Позиции = 1;
+		public:
+		static
+		readonly
+		uint32
+		От_Текущей_Позиции = 1;
 
 
 
@@ -402,18 +884,46 @@ namespace Файл_Prev
 		/// 
 		/// #define FILE_END     2
 		/// </remarks>
-		readonly uint32 От_Конца = 2;
-	}
+		public:
+		static
+		readonly
+		uint32
+		От_Конца = 2;
+	};
 
 
 
 
+	/// <summary>
+	/// Устанавливает позицию в файле
+	/// </summary>
+	public:
 	proc
 	Установить_Позицию
 	(
-		readonly Описатель_Файла Описатель_Файла,
 		readonly uint32 Отсчёт_Смещения,
 		readonly int64 Смещение
+	);
+
+
+
+
+	/// <summary>
+	/// Устанавливает длину файла
+	/// </summary>
+	public:
+	proc
+	Установить_Длину(readonly uint64 Длина);
+
+
+
+
+	private:
+	uint32
+	Прочитать_Длина_Uint32
+	(
+		byte * readonly Буфер,
+		readonly uint32 Длина
 	);
 
 
@@ -425,18 +935,17 @@ namespace Файл_Prev
 	/// В случае ошибки выбрасывает Исключение_Файла.
 	/// </summary>
 	/// 
-	/// <param name="Описатель_Файла">Описатель файла</param>
 	/// <param name="Буфер">Указатель на буфер</param>
 	/// <param name="Длина">Длина чтения в байтах</param>
 	/// 
 	/// <returns>
 	/// Фактическое количество прочитанных байт,
-	/// которое может быть меньше запрошенного (например, в случае труб).
+	/// которое может быть меньше запрошенного
 	/// </returns>
+	public:
 	uint
 	Прочитать
 	(
-		readonly Описатель_Файла Описатель_Файла,
 		byte * readonly Буфер,
 		readonly uint Длина
 	);
@@ -444,10 +953,24 @@ namespace Файл_Prev
 
 
 
+	private:
+	proc
+	Записать_Длина_Uint32
+	(
+		readonly byte * readonly Буфер,
+		readonly uint32 Длина
+	);
+
+
+
+
+	/// <summary>
+	/// Записывает в файл
+	/// </summary>
+	public:
 	proc
 	Записать
 	(
-		readonly Описатель_Файла Описатель_Файла,
 		readonly byte * readonly Буфер,
 		readonly uint Длина
 	);
@@ -455,29 +978,44 @@ namespace Файл_Prev
 
 
 
-	proc
-	Закрыть(readonly Описатель_Файла Описатель_Файла);
-
-
-
-
+	/// <summary>
+	/// Возвращает bool - существует ли файл
+	/// </summary>
+	public:
+	static
 	bool
 	Существует_Ли_Файл(readonly uni_16_le * readonly Путь);
 
 
 
 
+	/// <summary>
+	/// Возвращает bool - существует ли папка
+	/// </summary>
+	public:
+	static
 	bool
 	Существует_Ли_Папка(readonly uni_16_le * readonly Путь);
 
 
 
 
-	proc Удалить_Файл(readonly uni_16_le * readonly Путь);
+	/// <summary>
+	/// Удаляет файл
+	/// </summary>
+	public:
+	static
+	proc
+	Удалить_Файл(readonly uni_16_le * readonly Путь);
 
 
 
 
+	/// <summary>
+	/// Перемещает файл или папку вместе с содержимым
+	/// </summary>
+	public:
+	static
 	proc
 	Переместить_Файл_Или_Папку_Вместе_С_Содержимым
 	(
@@ -488,28 +1026,102 @@ namespace Файл_Prev
 
 
 
+	/// <summary>
+	/// Создаёт папку, если она не существует
+	/// </summary>
+	public:
+	static
 	proc
 	Создать_Папку_Если_Она_Не_Существует(readonly uni_16_le * readonly Путь);
 
 
 
 
+	/// <summary>
+	/// Устанавливает текущую папку
+	/// </summary>
+	public:
+	static
 	proc
 	Установить_Текущую_Папку(readonly uni_16_le * readonly Путь);
 
 
 
 
-	typedef struct
+	/// <summary>
+	/// Информация о найденном файле
+	/// </summary>
+	public:
+	class
+	Информация_О_Найденном_Файле
 	{
-		uni_16_le * file_name;
-		bool is_folder;
-	} file_information_structure;
+		/// <summary>
+		/// Имя найденного файла
+		/// </summary>
+		public:
+		readonly
+		uni_16_le *
+		Имя;
 
-	typedef bool (*file_information_callback)(readonly file_information_structure * file_information);
 
-	/* folder - with terminating slash, filter - "*" or another, callback is called for every matching file in the folder */
-	bool files_find(readonly uni_16_le * folder, readonly uni_16_le * filter, readonly file_information_callback callback);
+
+
+		/// <summary>
+		/// Флаг, показывающий, что это папка
+		/// </summary>
+		public:
+		bool
+		Папка;
+	};
+
+
+
+
+	/// <summary>
+	/// Обработчик найденного файла
+	/// </summary>
+	/// 
+	/// <returns>
+	/// true - если нужно продолжить поиск.
+	/// false - если поиск нужно остановить.
+	/// </returns>
+	public:
+	typedef
+	bool
+	(*Обработчик_Найденного_Файла)(readonly Файл::Информация_О_Найденном_Файле * readonly Информация_О_Найденном_Файле);
+
+
+
+
+	/// <summary>
+	/// Находит файлы, соответствующие фильтру, и вызывает для каждого из них обработчик
+	/// </summary>
+	/// 
+	/// <param name="Фильтр">
+	/// Фильтр.
+	/// 
+	/// Например: L"C:\\Folder\\*"
+	/// </param>
+	/// 
+	/// <param name="Обработчик_Найденного_Файла">Обработчик найденного файла</param>
+	public:
+	static
+	proc
+	Найти
+	(
+		readonly uni_16_le * Фильтр,
+		readonly Обработчик_Найденного_Файла Обработчик_Найденного_Файла
+	);
+};
+
+
+
+
+namespace Файл_Prev
+{
+
+
+
 
 
 
