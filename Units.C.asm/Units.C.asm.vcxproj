@@ -33,7 +33,6 @@
     <ClCompile Include="Units\Interlocked.cpp" />
     <ClCompile Include="Units\memory.cpp" />
     <ClCompile Include="Units\message.channel.cpp" />
-    <ClCompile Include="Units\module.cpp" />
     <ClCompile Include="Units\mutex.cpp" />
     <ClCompile Include="Units\packet.queues.cpp" />
     <ClCompile Include="Units\prime.numbers.cpp" />
@@ -92,7 +91,6 @@
     <ClInclude Include="Units\Interlocked.h" />
     <ClInclude Include="Units\memory.h" />
     <ClInclude Include="Units\message.channel.h" />
-    <ClInclude Include="Units\module.h" />
     <ClInclude Include="Units\mutex.h" />
     <ClInclude Include="Units\packet.queues.h" />
     <ClInclude Include="Units\prime.numbers.h" />

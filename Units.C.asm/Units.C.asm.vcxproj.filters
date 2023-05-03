@@ -117,9 +117,6 @@
     <ClCompile Include="Units\mutex.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\module.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Units\time.stamp.counter.cpp">
       <Filter>Units</Filter>
     </ClCompile>
@@ -291,9 +288,6 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\mutex.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\module.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Псевдослучайный_Буфер.h">
