@@ -157,7 +157,7 @@ class
 
 	private:
 	proc
-	Отправить_Заголовок_С_Длиной_Сообщения(readonly uint Длина_Сообщения);
+	Отправить_Длину_Сообщения(readonly uint Длина_Сообщения);
 
 
 
@@ -172,6 +172,24 @@ class
 	Отправить
 	(
 		readonly byte * readonly Сообщение,
+		readonly uint Длина
+	);
+
+
+
+
+	private:
+	uint
+	Принять_Длину_Сообщения();
+
+
+
+
+	private:
+	proc
+	Принять_Тело_Сообщения
+	(
+		byte * readonly Буфер,
 		readonly uint Длина
 	);
 
