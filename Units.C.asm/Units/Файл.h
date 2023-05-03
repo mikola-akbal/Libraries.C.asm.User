@@ -1122,228 +1122,560 @@ class
 
 
 
-	/*	WinBase.h:	#define DTR_CONTROL_DISABLE   0x00
-					#define DTR_CONTROL_ENABLE    0x01
-					#define DTR_CONTROL_HANDSHAKE 0x02
-	*/
-
-	/* The DTR (data-terminal-ready) flow control */
+	/// <summary>
+	/// The DTR (data-terminal-ready) flow control
+	/// </summary>
+	/// 
+	/// <remarks>
+	/// WinBase.h:
+	/// 
+	/// #define DTR_CONTROL_DISABLE   0x00
+	/// #define DTR_CONTROL_ENABLE    0x01
+	/// #define DTR_CONTROL_HANDSHAKE 0x02
+	/// </remarks>
 	public:
-	enum
-	enum_dtr_control
+	class
+	Dtr_Control
 	{
-		/* Disables the DTR line when the device is opened and leaves it disabled */
-		dtr_control_disable = 0x00,
+		/// <summary>
+		/// Disables the DTR line when the device is opened and leaves it disabled
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// 
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Disable = 0x00;
 
-		/* Enables the DTR line when the device is opened and leaves it on */
-		dtr_control_enable = 0x01,
 
-		/* Enables DTR handshaking.
-		   If handshaking is enabled, it is an error for the application to adjust
-		   the line by using the EscapeCommFunction function.
-		*/
-		dtr_control_handshake = 0x02
+
+
+		/// <summary>
+		/// Enables the DTR line when the device is opened and leaves it on
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// 
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Enable = 0x01;
+
+
+
+
+		/// <summary>
+		/// Enables DTR handshaking.
+		/// If handshaking is enabled, it is an error for the application to adjust
+		/// the line by using the EscapeCommFunction function.
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// 
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Handshake = 0x02;
 	};
 
 
 
 
-	/*	WinBase.h:	#define RTS_CONTROL_DISABLE    0x00
-					#define RTS_CONTROL_ENABLE     0x01
-					#define RTS_CONTROL_HANDSHAKE  0x02
-					#define RTS_CONTROL_TOGGLE     0x03
-	*/
-
-	/* The RTS (request-to-send) flow control */
+	/// <summary>
+	/// The RTS (request-to-send) flow control
+	/// </summary>
+	/// 
+	/// <remarks>
+	/// WinBase.h:
+	/// 
+	/// #define RTS_CONTROL_DISABLE    0x00
+	/// #define RTS_CONTROL_ENABLE     0x01
+	/// #define RTS_CONTROL_HANDSHAKE  0x02
+	/// #define RTS_CONTROL_TOGGLE     0x03
+	/// </remarks>
 	public:
-	enum
-	enum_rts_control
+	class
+	Rts_Control
 	{
-		/* Disables the RTS line when the device is opened and leaves it disabled */
-		rts_control_disable = 0x00,
+		/// <summary>
+		/// Disables the RTS line when the device is opened and leaves it disabled
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// 
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Disable = 0x00;
 
-		/* Enables the RTS line when the device is opened and leaves it on */
-		rts_control_enable = 0x01,
 
-		/* Enables RTS handshaking. The driver raises the RTS line when the "type-ahead" (input) buffer
-		   is less than one-half full and lowers the RTS line when the buffer is more than three-quarters full.
-		   If handshaking is enabled, it is an error for the application to adjust the line by using the
-		   EscapeCommFunction function.
-		*/
-		rts_control_handshake = 0x02,
 
-		/* Specifies that the RTS line will be high if bytes are available for transmission.
-		   After all buffered bytes have been sent, the RTS line will be low.
-		*/
-		rts_control_toggle = 0x03
+
+		/// <summary>
+		/// Enables the RTS line when the device is opened and leaves it on
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// 
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Enable = 0x01;
+
+
+
+
+		/// <summary>
+		/// Enables RTS handshaking. The driver raises the RTS line when the "type-ahead" (input) buffer
+		/// is less than one-half full and lowers the RTS line when the buffer is more than three-quarters full.
+		/// If handshaking is enabled, it is an error for the application to adjust the line by using the
+		/// EscapeCommFunction function.
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// 
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Handshake = 0x02;
+
+
+
+
+		/// <summary>
+		/// Specifies that the RTS line will be high if bytes are available for transmission.
+		/// After all buffered bytes have been sent, the RTS line will be low.
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// 
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint32
+		Toggle = 0x03;
 	};
 
 
 
 
-	/*	WinBase.h:	#define NOPARITY    0
-					#define ODDPARITY   1
-					#define EVENPARITY  2
-					#define MARKPARITY  3
-					#define SPACEPARITY 4
-	*/
-
-	/* The parity scheme to be used */
+	/// <summary>
+	/// The parity scheme to be used
+	/// </summary>
+	/// 
+	/// <remarks>
+	/// WinBase.h:
+	/// 
+	/// #define NOPARITY    0
+	/// #define ODDPARITY   1
+	/// #define EVENPARITY  2
+	/// #define MARKPARITY  3
+	/// #define SPACEPARITY 4
+	/// </remarks>
 	public:
-	enum
-	enum_parity
+	class
+	Parity
 	{
-		no_parity = 0,
-		odd_parity = 1,
-		even_parity = 2,
-		mark_parity = 3,
-		space_parity = 4
+		/// <summary>
+		/// 
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// 
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint8
+		No = 0;
+
+
+
+
+		/// <summary>
+		/// 
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// 
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint8
+		Odd = 1;
+
+
+
+
+		/// <summary>
+		/// 
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// 
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint8
+		Even = 2;
+
+
+
+
+		/// <summary>
+		/// 
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// 
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint8
+		Mark = 3;
+
+
+
+
+		/// <summary>
+		/// 
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// 
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint8
+		Space = 4;
 	};
 
 
 
 
-	/*	WinBase.h:	#define ONESTOPBIT   0
-					#define ONE5STOPBITS 1
-					#define TWOSTOPBITS  2
-	*/
-
-	/* The number of stop bits to be used */
+	/// <summary>
+	/// The number of stop bits to be used
+	/// </summary>
+	/// 
+	/// <remarks>
+	/// WinBase.h:
+	/// 
+	/// #define ONESTOPBIT   0
+	/// #define ONE5STOPBITS 1
+	/// #define TWOSTOPBITS  2
+	/// </remarks>
 	public:
-	enum
-	enum_stop_bits
+	class
+	Stop_Bits
 	{
-		one_stop_bit = 0,
-		one_and_half_stop_bits = 1,
-		two_stop_bits = 2
+		/// <summary>
+		/// 
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// 
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint8
+		One = 0;
+
+
+
+
+		/// <summary>
+		/// 
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// 
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint8
+		One_And_Half = 1;
+
+
+
+
+		/// <summary>
+		/// 
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// 
+		/// </remarks>
+		public:
+		static
+		readonly
+		uint8
+		Two = 2;
 	};
 
 
 
 
 	public:
-	typedef struct
+	class
+	Comm_Control_Block
 	{
 		/* The baud rate at which the communications device operates.
 		   This member can be an actual baud rate value, or one of the standard values: 110, 300, 600, 1200 etc.
 		*/
-		uint32 baud_rate;
+		public:
+		uint32
+		baud_rate;
+
+
+
 
 		/* If this member is "true", binary mode is enabled. Windows does not support non-binary mode transfers,
 		   so this member must be "true".
 		*/
-		bool binary;
+		public:
+		bool
+		binary;
+
+
+
 
 		/* If this member is "true", parity checking is performed and errors are reported */
-		bool check_parity;
+		public:
+		bool
+		check_parity;
+
+
+
 
 		/* If this member is "true", the CTS (clear-to-send) signal is monitored for output flow control.
 		   If this member is "true" and CTS is turned off, output is suspended until CTS is sent again.
 		*/
-		bool outx_cts_flow;
+		public:
+		bool
+		outx_cts_flow;
+
+
+
 
 		/* If this member is "true", the DSR (data-set-ready) signal is monitored for output flow control.
 		   If this member is "true" and DSR is turned off, output is suspended until DSR is sent again.
 		*/
-		bool outx_dsr_flow;
+		public:
+		bool
+		outx_dsr_flow;
+
+
+
 
 		/* The DTR (data-terminal-ready) flow control */
-		enum_dtr_control dtr_control;
+		public:
+		uint32
+		Dtr_Control;
+
+
+
 
 		/* If this member is "true", the communications driver is sensitive to the state of the DSR signal.
 		   The driver ignores any bytes received, unless the DSR modem input line is high.
 		*/
-		bool dsr_sensitivity;
+		public:
+		bool
+		dsr_sensitivity;
+
+
+
 
 		/* If this member is "true", transmission continues after the input buffer has come within "x_off_limit"
 		   bytes of being full and the driver has transmitted the "x_off_char" character to stop receiving bytes.
 		   If this member is "false", transmission does not continue until the input buffer is within "x_on_limit"
 		   bytes of being empty and the driver has transmitted the "x_on_char" character to resume reception.
 		*/
-		bool tx_continue_on_x_off;
+		public:
+		bool
+		tx_continue_on_x_off;
+
+
+
 
 		/* Indicates whether XON/XOFF flow control is used during transmission.
 		   If this member is "true", transmission stops when the "x_off_char" character is received and starts
 		   again when the "x_on_char" character is received.
 		*/
-		bool out_x;
+		public:
+		bool
+		out_x;
+
+
+
 
 		/* Indicates whether XON/XOFF flow control is used during reception.
 		   If this member is "true", the "x_off_char" character is sent when the input buffer comes within
 		   "x_off_limit" bytes of being full, and the "x_on_char" character is sent when the input buffer comes
 		   within "x_on_limit" bytes of being empty.
 		*/
-		bool in_x;
+		public:
+		bool
+		in_x;
+
+
+
 
 		/* Indicates whether bytes received with parity errors are replaced with the character specified
 		   by the "error_char" member. If this member is "true" and the fParity member is "true", replacement occurs.
 		*/
-		bool use_error_char;
+		public:
+		bool
+		use_error_char;
+
+
+
 
 		/* If this member is "true", null bytes are discarded when received */
-		bool discard_null_bytes;
+		public:
+		bool
+		discard_null_bytes;
+
+
+
 
 		/* The RTS (request-to-send) flow control */
-		enum_rts_control rts_control;
+		public:
+		uint32
+		Rts_Control;
+
+
+
 
 		/* If this member is "true", the driver terminates all read and write operations with an error status
 		   if an error occurs. The driver will not accept any further communications operations until the
 		   application has acknowledged the error by calling the ClearCommError function.
 		*/
-		bool abort_on_error;
+		public:
+		bool
+		abort_on_error;
+
+
+
 
 		/* The minimum number of bytes allowed in the input buffer before flow control is activated to
 		   inhibit the sender. Note that the sender may transmit characters after the flow control signal
 		   has been activated, so this value should never be zero. This assumes that either XON/XOFF, RTS,
 		   or DTR input flow control is specified in "in_x", "rts_control", or "dtr_control".
 		*/
-		uint16 x_on_limit;
+		public:
+		uint16
+		x_on_limit;
+
+
+
 
 		/* The maximum number of bytes allowed in the input buffer before flow control is activated to allow
 		   transmission by the sender. This assumes that either XON/XOFF, RTS, or DTR input flow control is
 		   specified in "in_x", "rts_control", or "dtr_control". The maximum number of bytes allowed is calculated
 		   by subtracting this value from the size, in bytes, of the input buffer.
 		*/
-		uint16 x_off_limit;
+		public:
+		uint16
+		x_off_limit;
+
+
+
 
 		/* The number of bits in the bytes transmitted and received: 4-8 bits */
-		uint8 byte_length;
+		public:
+		uint8
+		byte_length;
+
+
+
 
 		/* The parity scheme to be used */
-		enum_parity parity;
+		public:
+		uint8
+		Parity;
+
+
+
 
 		/* The number of stop bits to be used */
-		enum_stop_bits stop_bits;
+		public:
+		uint8
+		Stop_Bits;
+
+
+
 
 		/* The value of the XON character for both transmission and reception */
-		char x_on_char;
+		public:
+		char
+		x_on_char;
+
+
+
 
 		/* The value of the XOFF character for both transmission and reception */
-		char x_off_char;
+		public:
+		char
+		x_off_char;
+
+
+
 
 		/* The value of the character used to replace bytes received with a parity error */
-		char error_char;
+		public:
+		char
+		error_char;
+
+
+
 
 		/* The value of the character used to signal the end of data */
-		char end_char;
+		public:
+		char
+		end_char;
+
+
+
 
 		/* The value of the character used to signal an event */
-		char event_char;
-	} comm_control_block;
+		public:
+		char
+		event_char;
+	};
 
 
 
 
 	public:
-	bool
-	comm_set_state(readonly comm_control_block * control_block);
+	proc
+	Comm_Set_State(readonly Comm_Control_Block * readonly Control_Block);
 
 
 
 
 	public:
-	bool
-	comm_set_timeouts
+	proc
+	Comm_Set_Timeouts
 	(
 		readonly uint32 read_interval,
 		readonly uint32 read_total_multiplier,
@@ -1356,8 +1688,8 @@ class
 
 
 	public:
-	bool
-	comm_setup_buffers
+	proc
+	Comm_Setup_Buffers
 	(
 		readonly uint32 input,
 		readonly uint32 output
@@ -1389,6 +1721,6 @@ class
 
 
 	public:
-	bool
-	comm_purge(readonly uint32 flags);
+	proc
+	Comm_Purge(readonly uint32 flags);
 };

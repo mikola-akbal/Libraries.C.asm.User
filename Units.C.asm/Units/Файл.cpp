@@ -23,14 +23,6 @@
 
 
 
-/// <summary>
-/// То же, что INVALID_HANDLE_VALUE
-/// </summary>
-#define INVALID_HANDLE_VALUE_ ((generic *)(sint)(-1))
-
-
-
-
 generic *
 readonly
 Файл::Недействительный_Описатель =
@@ -1738,13 +1730,13 @@ proc
 
 	Framework::HANDLE
 	Описатель_Поиска =
-	INVALID_HANDLE_VALUE_;
+	Недействительный_Описатель;
 
 
 
 
 	#define Освободить_Описатель_Поиска()										\
-		if (Описатель_Поиска != INVALID_HANDLE_VALUE_)							\
+		if (Описатель_Поиска != Недействительный_Описатель)						\
 		{																		\
 			readonly															\
 			Framework::BOOL														\
@@ -1790,7 +1782,7 @@ proc
 
 
 
-		if (Описатель_Поиска == INVALID_HANDLE_VALUE_)
+		if (Описатель_Поиска == Недействительный_Описатель)
 		{
 			readonly
 			Framework::DWORD
@@ -1929,8 +1921,8 @@ proc
 
 
 
-bool
-Файл::comm_set_state(readonly comm_control_block * control_block)
+proc
+Файл::Comm_Set_State(readonly Comm_Control_Block * readonly Control_Block)
 {
 	if (Описатель == Недействительный_Описатель)
 	{
@@ -1945,11 +1937,11 @@ bool
 		throw Исключение_Файла;
 	}
 
-	if (control_block == null)
+	if (Control_Block == null)
 	{
 		Исключение_Файла Исключение_Файла;
 
-		Исключение_Файла.Сообщение = L"control_block == null";
+		Исключение_Файла.Сообщение = L"Control_Block == null";
 
 		Исключение_Файла.Файл = __FILEW__;
 
@@ -1961,46 +1953,50 @@ bool
 
 
 
-	Framework::DCB windows_control_block;
+	Framework::DCB
+	Framework_Control_Block;
 
-	Память::Обнулить(&windows_control_block, length(windows_control_block));
+	Память::Обнулить(&Framework_Control_Block, length(Framework_Control_Block));
 
-	windows_control_block.DCBlength = length(windows_control_block);
-	windows_control_block.BaudRate = control_block->baud_rate;
 
-	if (control_block->binary) windows_control_block.fBinary = TRUE;
-	if (control_block->check_parity) windows_control_block.fParity = TRUE;
-	if (control_block->outx_cts_flow) windows_control_block.fOutxCtsFlow = TRUE;
-	if (control_block->outx_dsr_flow) windows_control_block.fOutxDsrFlow = TRUE;
 
-	windows_control_block.fDtrControl = control_block->dtr_control;
 
-	if (control_block->dsr_sensitivity) windows_control_block.fDsrSensitivity = TRUE;
-	if (control_block->tx_continue_on_x_off) windows_control_block.fTXContinueOnXoff = TRUE;
-	if (control_block->out_x) windows_control_block.fOutX = TRUE;
-	if (control_block->in_x) windows_control_block.fInX = TRUE;
-	if (control_block->use_error_char) windows_control_block.fErrorChar = TRUE;
-	if (control_block->discard_null_bytes) windows_control_block.fNull = TRUE;
+	Framework_Control_Block.DCBlength = length(Framework_Control_Block);
+	Framework_Control_Block.BaudRate = Control_Block->baud_rate;
 
-	windows_control_block.fRtsControl = control_block->rts_control;
+	if (Control_Block->binary) Framework_Control_Block.fBinary = TRUE;
+	if (Control_Block->check_parity) Framework_Control_Block.fParity = TRUE;
+	if (Control_Block->outx_cts_flow) Framework_Control_Block.fOutxCtsFlow = TRUE;
+	if (Control_Block->outx_dsr_flow) Framework_Control_Block.fOutxDsrFlow = TRUE;
 
-	if (control_block->abort_on_error) windows_control_block.fAbortOnError = TRUE;
+	Framework_Control_Block.fDtrControl = Control_Block->Dtr_Control;
 
-	windows_control_block.fDummy2 = 0;
-	windows_control_block.wReserved = 0;
+	if (Control_Block->dsr_sensitivity) Framework_Control_Block.fDsrSensitivity = TRUE;
+	if (Control_Block->tx_continue_on_x_off) Framework_Control_Block.fTXContinueOnXoff = TRUE;
+	if (Control_Block->out_x) Framework_Control_Block.fOutX = TRUE;
+	if (Control_Block->in_x) Framework_Control_Block.fInX = TRUE;
+	if (Control_Block->use_error_char) Framework_Control_Block.fErrorChar = TRUE;
+	if (Control_Block->discard_null_bytes) Framework_Control_Block.fNull = TRUE;
 
-	windows_control_block.XonLim = control_block->x_on_limit;
-	windows_control_block.XoffLim = control_block->x_off_limit;
-	windows_control_block.ByteSize = control_block->byte_length;
-	windows_control_block.Parity = control_block->parity;
-	windows_control_block.StopBits = control_block->stop_bits;
-	windows_control_block.XonChar = control_block->x_on_char;
-	windows_control_block.XoffChar = control_block->x_off_char;
-	windows_control_block.ErrorChar = control_block->error_char;
-	windows_control_block.EofChar = control_block->end_char;
-	windows_control_block.EvtChar = control_block->event_char;
+	Framework_Control_Block.fRtsControl = Control_Block->Rts_Control;
 
-	windows_control_block.wReserved1 = 0;
+	if (Control_Block->abort_on_error) Framework_Control_Block.fAbortOnError = TRUE;
+
+	Framework_Control_Block.fDummy2 = 0;
+	Framework_Control_Block.wReserved = 0;
+
+	Framework_Control_Block.XonLim = Control_Block->x_on_limit;
+	Framework_Control_Block.XoffLim = Control_Block->x_off_limit;
+	Framework_Control_Block.ByteSize = Control_Block->byte_length;
+	Framework_Control_Block.Parity = Control_Block->Parity;
+	Framework_Control_Block.StopBits = Control_Block->Stop_Bits;
+	Framework_Control_Block.XonChar = Control_Block->x_on_char;
+	Framework_Control_Block.XoffChar = Control_Block->x_off_char;
+	Framework_Control_Block.ErrorChar = Control_Block->error_char;
+	Framework_Control_Block.EofChar = Control_Block->end_char;
+	Framework_Control_Block.EvtChar = Control_Block->event_char;
+
+	Framework_Control_Block.wReserved1 = 0;
 
 
 
@@ -2011,7 +2007,7 @@ bool
 	Framework::SetCommState
 	(
 		Описатель,
-		&windows_control_block
+		&Framework_Control_Block
 	);
 
 
@@ -2031,15 +2027,13 @@ bool
 
 		throw Исключение_Файла;
 	}
-
-	return true;
 }
 
 
 
 
-bool
-Файл::comm_set_timeouts
+proc
+Файл::Comm_Set_Timeouts
 (
 	readonly uint32 read_interval,
 	readonly uint32 read_total_multiplier,
@@ -2100,15 +2094,13 @@ bool
 
 		throw Исключение_Файла;
 	}
-
-	return true;
 }
 
 
 
 
-bool
-Файл::comm_setup_buffers
+proc
+Файл::Comm_Setup_Buffers
 (
 	readonly uint32 input,
 	readonly uint32 output
@@ -2157,15 +2149,13 @@ bool
 
 		throw Исключение_Файла;
 	}
-
-	return true;
 }
 
 
 
 
-bool
-Файл::comm_purge(readonly uint32 flags)
+proc
+Файл::Comm_Purge(readonly uint32 flags)
 {
 	if (Описатель == Недействительный_Описатель)
 	{
@@ -2205,6 +2195,4 @@ bool
 
 		throw Исключение_Файла;
 	}
-
-	return true;
 }
