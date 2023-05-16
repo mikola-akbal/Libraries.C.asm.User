@@ -22,7 +22,6 @@
     <ClCompile Include="Units\aes.cpp" />
     <ClCompile Include="Units\big.numbers.cpp" />
     <ClCompile Include="Units\Cpuid.cpp" />
-    <ClCompile Include="Units\crt.cpp" />
     <ClCompile Include="Units\errors.cpp" />
     <ClCompile Include="Units\events.cpp" />
     <ClCompile Include="Units\executable.cpp" />
@@ -78,7 +77,6 @@
     <ClInclude Include="Units\aes.h" />
     <ClInclude Include="Units\big.numbers.h" />
     <ClInclude Include="Units\Cpuid.h" />
-    <ClInclude Include="Units\crt.h" />
     <ClInclude Include="Units\errors.h" />
     <ClInclude Include="Units\events.h" />
     <ClInclude Include="Units\executable.h" />

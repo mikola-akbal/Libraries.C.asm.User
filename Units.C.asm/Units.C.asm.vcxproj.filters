@@ -87,9 +87,6 @@
     <ClCompile Include="Units\big.numbers.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\crt.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Units\interface.cpp">
       <Filter>Units</Filter>
     </ClCompile>
@@ -258,9 +255,6 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\big.numbers.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\crt.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\interface.h">
