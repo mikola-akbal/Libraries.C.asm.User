@@ -78,9 +78,6 @@
     <ClCompile Include="Units\random.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\packet.queues.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Units\rds.cpp">
       <Filter>Units</Filter>
     </ClCompile>
@@ -222,9 +219,6 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\random.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\packet.queues.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\rds.h">
