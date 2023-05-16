@@ -4,9 +4,6 @@
     <Filter Include="Units">
       <UniqueIdentifier>{d066ebb7-72e3-402c-bf2a-58db6fba2011}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Units\errors.amd64">
-      <UniqueIdentifier>{f1f37ef3-1f3d-4891-9e2c-5c8d293e2f07}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Units\strings.amd64">
       <UniqueIdentifier>{77ae15f3-3ff0-4528-af32-4f9c026254d4}</UniqueIdentifier>
     </Filter>
@@ -313,15 +310,6 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <MASM Include="Units\errors.amd64\error.errno.wrapped.asm">
-      <Filter>Units\errors.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\errors.amd64\error.wrapped.asm">
-      <Filter>Units\errors.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\errors.amd64\error.wsa.wrapped.asm">
-      <Filter>Units\errors.amd64</Filter>
-    </MASM>
     <MASM Include="Units\random.amd64\random.amd64.asm">
       <Filter>Units\random.amd64</Filter>
     </MASM>
@@ -354,9 +342,6 @@
     </MASM>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Units\errors.amd64\errors.inc">
-      <Filter>Units\errors.amd64</Filter>
-    </None>
     <None Include="Units\random.amd64\random.inc">
       <Filter>Units\random.amd64</Filter>
     </None>
