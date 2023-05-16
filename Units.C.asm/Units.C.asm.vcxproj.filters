@@ -4,9 +4,6 @@
     <Filter Include="Units">
       <UniqueIdentifier>{d066ebb7-72e3-402c-bf2a-58db6fba2011}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Units\aes.amd64">
-      <UniqueIdentifier>{7f4eea33-9d7c-4ce2-994b-54fc957a3975}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Units\errors.amd64">
       <UniqueIdentifier>{f1f37ef3-1f3d-4891-9e2c-5c8d293e2f07}</UniqueIdentifier>
     </Filter>
@@ -36,9 +33,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Units\aes.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Units\errors.cpp">
       <Filter>Units</Filter>
     </ClCompile>
@@ -194,9 +188,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Units\aes.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Units\errors.h">
       <Filter>Units</Filter>
     </ClInclude>
@@ -355,54 +346,6 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <MASM Include="Units\aes.amd64\aes.decrypt.random.delta.asm">
-      <Filter>Units\aes.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\aes.amd64\aes.decrypt.random.delta.common.asm">
-      <Filter>Units\aes.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\aes.amd64\aes.decrypt.random.delta.sse2.aes.asm">
-      <Filter>Units\aes.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\aes.amd64\aes.encrypt.random.delta.asm">
-      <Filter>Units\aes.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\aes.amd64\aes.encrypt.random.delta.common.asm">
-      <Filter>Units\aes.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\aes.amd64\aes.encrypt.random.delta.sse2.aes.asm">
-      <Filter>Units\aes.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\aes.amd64\aes.inverse.mix.columns.asm">
-      <Filter>Units\aes.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\aes.amd64\aes.inverse.shift.rows.asm">
-      <Filter>Units\aes.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\aes.amd64\aes.inverse.substitute.state.asm">
-      <Filter>Units\aes.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\aes.amd64\aes.key.expansion.asm">
-      <Filter>Units\aes.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\aes.amd64\aes.key.expansion.common.asm">
-      <Filter>Units\aes.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\aes.amd64\aes.key.expansion.sse2.aes.asm">
-      <Filter>Units\aes.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\aes.amd64\aes.mix.columns.asm">
-      <Filter>Units\aes.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\aes.amd64\aes.shift.rows.asm">
-      <Filter>Units\aes.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\aes.amd64\aes.substitute.state.asm">
-      <Filter>Units\aes.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\aes.amd64\aes.substitute.uint32.asm">
-      <Filter>Units\aes.amd64</Filter>
-    </MASM>
     <MASM Include="Units\errors.amd64\error.errno.wrapped.asm">
       <Filter>Units\errors.amd64</Filter>
     </MASM>
@@ -483,30 +426,6 @@
     </MASM>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Units\aes.amd64\aes.cpp.inc">
-      <Filter>Units\aes.amd64</Filter>
-    </None>
-    <None Include="Units\aes.amd64\aes.inverse.mix.columns.inc">
-      <Filter>Units\aes.amd64</Filter>
-    </None>
-    <None Include="Units\aes.amd64\aes.inverse.shift.rows.inc">
-      <Filter>Units\aes.amd64</Filter>
-    </None>
-    <None Include="Units\aes.amd64\aes.inverse.substitute.state.inc">
-      <Filter>Units\aes.amd64</Filter>
-    </None>
-    <None Include="Units\aes.amd64\aes.mix.columns.inc">
-      <Filter>Units\aes.amd64</Filter>
-    </None>
-    <None Include="Units\aes.amd64\aes.shift.rows.inc">
-      <Filter>Units\aes.amd64</Filter>
-    </None>
-    <None Include="Units\aes.amd64\aes.substitute.state.inc">
-      <Filter>Units\aes.amd64</Filter>
-    </None>
-    <None Include="Units\aes.amd64\aes.substitute.uint32.inc">
-      <Filter>Units\aes.amd64</Filter>
-    </None>
     <None Include="Units\errors.amd64\errors.inc">
       <Filter>Units\errors.amd64</Filter>
     </None>
