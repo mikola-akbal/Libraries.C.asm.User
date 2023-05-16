@@ -13,9 +13,6 @@
     <Filter Include="Units\time.stamp.counter.amd64">
       <UniqueIdentifier>{b31d8bf0-bd73-4c4d-8d45-5f366ee53b63}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Units\big.numbers.amd64">
-      <UniqueIdentifier>{ac883035-6b5d-450b-9c28-d70ca5f8d4be}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Units\random.amd64">
       <UniqueIdentifier>{14e49810-094a-43b3-8401-60b2cc26a086}</UniqueIdentifier>
     </Filter>
@@ -75,19 +72,10 @@
     <ClCompile Include="Units\events.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\big.numbers.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Units\interface.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\random.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\prime.numbers.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\random.big.numbers.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\packet.queues.cpp">
@@ -230,19 +218,10 @@
     <ClInclude Include="Units\events.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="Units\big.numbers.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Units\interface.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\random.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\prime.numbers.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\random.big.numbers.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\packet.queues.h">
@@ -349,45 +328,6 @@
     <MASM Include="Units\errors.amd64\error.wsa.wrapped.asm">
       <Filter>Units\errors.amd64</Filter>
     </MASM>
-    <MASM Include="Units\big.numbers.amd64\big.number.add.to.offset.asm">
-      <Filter>Units\big.numbers.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\big.numbers.amd64\big.number.bit.length.asm">
-      <Filter>Units\big.numbers.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\big.numbers.amd64\big.number.compare.asm">
-      <Filter>Units\big.numbers.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\big.numbers.amd64\big.number.decrement.asm">
-      <Filter>Units\big.numbers.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\big.numbers.amd64\big.number.increment.asm">
-      <Filter>Units\big.numbers.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\big.numbers.amd64\big.number.lowest.zero.bits.length.asm">
-      <Filter>Units\big.numbers.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\big.numbers.amd64\big.number.multiplicate.simple.asm">
-      <Filter>Units\big.numbers.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\big.numbers.amd64\big.number.shift.left.asm">
-      <Filter>Units\big.numbers.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\big.numbers.amd64\big.number.shift.right.asm">
-      <Filter>Units\big.numbers.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\big.numbers.amd64\big.number.square.asm">
-      <Filter>Units\big.numbers.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\big.numbers.amd64\big.number.squeeze.length.asm">
-      <Filter>Units\big.numbers.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\big.numbers.amd64\big.number.subtract.asm">
-      <Filter>Units\big.numbers.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\big.numbers.amd64\big.number.zero.asm">
-      <Filter>Units\big.numbers.amd64</Filter>
-    </MASM>
     <MASM Include="Units\random.amd64\random.amd64.asm">
       <Filter>Units\random.amd64</Filter>
     </MASM>
@@ -422,15 +362,6 @@
   <ItemGroup>
     <None Include="Units\errors.amd64\errors.inc">
       <Filter>Units\errors.amd64</Filter>
-    </None>
-    <None Include="Units\big.numbers.amd64\big.number.squeeze.length.inc">
-      <Filter>Units\big.numbers.amd64</Filter>
-    </None>
-    <None Include="Units\big.numbers.amd64\big.number.zero.inc">
-      <Filter>Units\big.numbers.amd64</Filter>
-    </None>
-    <None Include="Units\big.numbers.amd64\big.numbers.inc">
-      <Filter>Units\big.numbers.amd64</Filter>
     </None>
     <None Include="Units\random.amd64\random.inc">
       <Filter>Units\random.amd64</Filter>
