@@ -52,7 +52,6 @@
     <ClCompile Include="Units\Псевдослучайный_Буфер.cpp" />
     <ClCompile Include="Units\rds.cpp" />
     <ClCompile Include="Units\registry.cpp" />
-    <ClCompile Include="Units\rsa.cpp" />
     <ClCompile Include="Units\Sha256.cpp" />
     <ClCompile Include="Units\sockets.cpp" />
     <ClCompile Include="Units\stack.cpp" />
@@ -106,7 +105,6 @@
     <ClInclude Include="Units\Псевдослучайный_Буфер.h" />
     <ClInclude Include="Units\rds.h" />
     <ClInclude Include="Units\registry.h" />
-    <ClInclude Include="Units\rsa.h" />
     <ClInclude Include="Units\Sha256.h" />
     <ClInclude Include="Units\sockets.h" />
     <ClInclude Include="Units\stack.h" />

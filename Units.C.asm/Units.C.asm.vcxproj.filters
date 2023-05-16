@@ -90,9 +90,6 @@
     <ClCompile Include="Units\random.big.numbers.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\rsa.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Units\packet.queues.cpp">
       <Filter>Units</Filter>
     </ClCompile>
@@ -246,9 +243,6 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\random.big.numbers.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\rsa.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\packet.queues.h">
