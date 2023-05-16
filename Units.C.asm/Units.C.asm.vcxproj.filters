@@ -75,9 +75,6 @@
     <ClCompile Include="Units\window.functions.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\heap.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Units\ini.cpp">
       <Filter>Units</Filter>
     </ClCompile>
@@ -243,9 +240,6 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\window.functions.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\heap.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\ini.h">

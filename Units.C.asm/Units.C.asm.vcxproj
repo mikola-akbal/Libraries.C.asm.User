@@ -26,7 +26,6 @@
     <ClCompile Include="Units\events.cpp" />
     <ClCompile Include="Units\executable.cpp" />
     <ClCompile Include="Units\files.cpp" />
-    <ClCompile Include="Units\heap.cpp" />
     <ClCompile Include="Units\ini.cpp" />
     <ClCompile Include="Units\interface.cpp" />
     <ClCompile Include="Units\Interlocked.cpp" />
@@ -83,7 +82,6 @@
     <ClInclude Include="Units\files.h" />
     <ClInclude Include="Units\framework.h" />
     <ClInclude Include="Units\Generic.h" />
-    <ClInclude Include="Units\heap.h" />
     <ClInclude Include="Units\ini.h" />
     <ClInclude Include="Units\interface.h" />
     <ClInclude Include="Units\Interlocked.h" />
