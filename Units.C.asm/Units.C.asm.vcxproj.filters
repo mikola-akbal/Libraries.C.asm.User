@@ -197,9 +197,6 @@
     <ClInclude Include="Units\aes.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="Units\targetver.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Units\errors.h">
       <Filter>Units</Filter>
     </ClInclude>

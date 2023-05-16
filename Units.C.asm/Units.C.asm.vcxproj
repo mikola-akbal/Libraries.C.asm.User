@@ -115,7 +115,6 @@
     <ClInclude Include="Units\strings.h" />
     <ClInclude Include="Units\Sueuf.h" />
     <ClInclude Include="Units\tables.h" />
-    <ClInclude Include="Units\targetver.h" />
     <ClInclude Include="Units\threads.h" />
     <ClInclude Include="Units\time.h" />
     <ClInclude Include="Units\time.stamp.counter.h" />

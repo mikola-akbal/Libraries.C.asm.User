@@ -4,7 +4,6 @@
 
 namespace Windows
 {
-	#include "targetver.h"
 	#include <windows.h>
 }
 

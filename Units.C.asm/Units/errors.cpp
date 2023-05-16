@@ -9,7 +9,6 @@
 
 namespace Windows
 {
-	#include "targetver.h"
 	#include <windows.h>
 	#include <commdlg.h>
 	#include <winsock2.h>
