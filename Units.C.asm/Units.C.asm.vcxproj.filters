@@ -4,9 +4,6 @@
     <Filter Include="Units">
       <UniqueIdentifier>{d066ebb7-72e3-402c-bf2a-58db6fba2011}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Units\strings.amd64">
-      <UniqueIdentifier>{77ae15f3-3ff0-4528-af32-4f9c026254d4}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Units\time.stamp.counter.amd64">
       <UniqueIdentifier>{b31d8bf0-bd73-4c4d-8d45-5f366ee53b63}</UniqueIdentifier>
     </Filter>
@@ -313,12 +310,6 @@
     <MASM Include="Units\time.stamp.counter.amd64\time.stamp.counter.amd64.asm">
       <Filter>Units\time.stamp.counter.amd64</Filter>
     </MASM>
-    <MASM Include="Units\strings.amd64\memcpy.wrapped.asm">
-      <Filter>Units\strings.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\strings.amd64\memset.wrapped.asm">
-      <Filter>Units\strings.amd64</Filter>
-    </MASM>
     <MASM Include="Units\Sueuf.amd64\Sueuf_Length_In_Bytes.asm">
       <Filter>Units\Sueuf.amd64</Filter>
     </MASM>
@@ -341,9 +332,6 @@
     </None>
     <None Include="Units\time.stamp.counter.amd64\time.stamp.counter.inc">
       <Filter>Units\time.stamp.counter.amd64</Filter>
-    </None>
-    <None Include="Units\strings.amd64\strings.inc">
-      <Filter>Units\strings.amd64</Filter>
     </None>
     <None Include="Units\Cpuid.amd64\Cpuid.inc">
       <Filter>Units\Cpuid.amd64</Filter>
