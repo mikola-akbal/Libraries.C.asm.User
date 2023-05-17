@@ -54,9 +54,6 @@
     <ClCompile Include="Units\ini.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\events.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Units\interface.cpp">
       <Filter>Units</Filter>
     </ClCompile>
@@ -183,9 +180,6 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\ini.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\events.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\interface.h">

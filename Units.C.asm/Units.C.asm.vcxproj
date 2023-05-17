@@ -21,7 +21,6 @@
   <ItemGroup>
     <ClCompile Include="Units\Cpuid.cpp" />
     <ClCompile Include="Units\errors.cpp" />
-    <ClCompile Include="Units\events.cpp" />
     <ClCompile Include="Units\executable.cpp" />
     <ClCompile Include="Units\files.cpp" />
     <ClCompile Include="Units\ini.cpp" />
@@ -65,7 +64,6 @@
   <ItemGroup>
     <ClInclude Include="Units\Cpuid.h" />
     <ClInclude Include="Units\errors.h" />
-    <ClInclude Include="Units\events.h" />
     <ClInclude Include="Units\executable.h" />
     <ClInclude Include="Units\files.h" />
     <ClInclude Include="Units\Generic.h" />
