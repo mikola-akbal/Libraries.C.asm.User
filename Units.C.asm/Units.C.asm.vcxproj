@@ -23,7 +23,6 @@
     <ClCompile Include="Units\errors.cpp" />
     <ClCompile Include="Units\executable.cpp" />
     <ClCompile Include="Units\files.cpp" />
-    <ClCompile Include="Units\ini.cpp" />
     <ClCompile Include="Units\Interlocked.cpp" />
     <ClCompile Include="Units\memory.cpp" />
     <ClCompile Include="Units\Канал_Сообщений.cpp" />
@@ -65,7 +64,6 @@
     <ClInclude Include="Units\executable.h" />
     <ClInclude Include="Units\files.h" />
     <ClInclude Include="Units\Generic.h" />
-    <ClInclude Include="Units\ini.h" />
     <ClInclude Include="Units\Interlocked.h" />
     <ClInclude Include="Units\memory.h" />
     <ClInclude Include="Units\Канал_Сообщений.h" />
