@@ -40,7 +40,7 @@ namespace Framework
 #include "Критическая_Секция.h"
 #include "events.h"
 #include "time.h"
-#include "random.h"
+#include "Генератор_Криптографически_Сильных_Случайных_Чисел.h"
 #include "Interlocked.h"
 #include "Байтовый_Замок.h"
 #include "rds.h"
@@ -782,7 +782,7 @@ rds_create(const uint32 accumulators_count, const uint32 sending_count, const ui
 			break;
 		}
 
-		rds->sending.id = (uint32)random();
+		rds->sending.id = Генератор_Криптографически_Сильных_Случайных_Чисел::Получить_Uint32();
 
 		bool nested_break = false;
 		for(uint32 index = 0; index < sending_count; index++){

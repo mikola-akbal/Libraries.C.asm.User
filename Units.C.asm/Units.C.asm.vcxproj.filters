@@ -7,9 +7,6 @@
     <Filter Include="Units\time.stamp.counter.amd64">
       <UniqueIdentifier>{b31d8bf0-bd73-4c4d-8d45-5f366ee53b63}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Units\random.amd64">
-      <UniqueIdentifier>{14e49810-094a-43b3-8401-60b2cc26a086}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Units\Sueuf.amd64">
       <UniqueIdentifier>{c11653ac-3583-47ba-9bda-f919fceeec47}</UniqueIdentifier>
     </Filter>
@@ -64,9 +61,6 @@
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\interface.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\random.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\rds.cpp">
@@ -206,9 +200,6 @@
     <ClInclude Include="Units\interface.h">
       <Filter>Units</Filter>
     </ClInclude>
-    <ClInclude Include="Units\random.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Units\rds.h">
       <Filter>Units</Filter>
     </ClInclude>
@@ -301,12 +292,6 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <MASM Include="Units\random.amd64\random.amd64.asm">
-      <Filter>Units\random.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\random.amd64\random.residue.wrapped.asm">
-      <Filter>Units\random.amd64</Filter>
-    </MASM>
     <MASM Include="Units\time.stamp.counter.amd64\time.stamp.counter.amd64.asm">
       <Filter>Units\time.stamp.counter.amd64</Filter>
     </MASM>
@@ -327,9 +312,6 @@
     </MASM>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Units\random.amd64\random.inc">
-      <Filter>Units\random.amd64</Filter>
-    </None>
     <None Include="Units\time.stamp.counter.amd64\time.stamp.counter.inc">
       <Filter>Units\time.stamp.counter.amd64</Filter>
     </None>
