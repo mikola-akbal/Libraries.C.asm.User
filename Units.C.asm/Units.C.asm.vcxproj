@@ -46,7 +46,6 @@
     <ClCompile Include="Units\Sha256.cpp" />
     <ClCompile Include="Units\sockets.cpp" />
     <ClCompile Include="Units\strings.cpp" />
-    <ClCompile Include="Units\Sueuf.cpp" />
     <ClCompile Include="Units\threads.cpp" />
     <ClCompile Include="Units\time.cpp" />
     <ClCompile Include="Units\time.stamp.counter.cpp" />
@@ -87,7 +86,6 @@
     <ClInclude Include="Units\Sha256.h" />
     <ClInclude Include="Units\sockets.h" />
     <ClInclude Include="Units\strings.h" />
-    <ClInclude Include="Units\Sueuf.h" />
     <ClInclude Include="Units\threads.h" />
     <ClInclude Include="Units\time.h" />
     <ClInclude Include="Units\time.stamp.counter.h" />

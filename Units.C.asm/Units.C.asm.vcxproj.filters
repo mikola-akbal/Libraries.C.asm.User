@@ -60,9 +60,6 @@
     <ClCompile Include="Units\Псевдослучайный_Буфер.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\Sueuf.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Units\Interlocked.cpp">
       <Filter>Units</Filter>
     </ClCompile>
@@ -174,9 +171,6 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Псевдослучайный_Буфер.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\Sueuf.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Interlocked.h">
