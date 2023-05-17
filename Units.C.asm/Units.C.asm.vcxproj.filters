@@ -7,9 +7,6 @@
     <Filter Include="Units\time.stamp.counter.amd64">
       <UniqueIdentifier>{b31d8bf0-bd73-4c4d-8d45-5f366ee53b63}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Units\Sueuf.amd64">
-      <UniqueIdentifier>{c11653ac-3583-47ba-9bda-f919fceeec47}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Units\Строка.amd64">
       <UniqueIdentifier>{edb0b28e-0653-425d-a42b-18a001effd9e}</UniqueIdentifier>
     </Filter>
@@ -252,12 +249,6 @@
   <ItemGroup>
     <MASM Include="Units\time.stamp.counter.amd64\time.stamp.counter.amd64.asm">
       <Filter>Units\time.stamp.counter.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\Sueuf.amd64\Sueuf_Length_In_Bytes.asm">
-      <Filter>Units\Sueuf.amd64</Filter>
-    </MASM>
-    <MASM Include="Units\Sueuf.amd64\Sueuf_Length_In_Symbols.asm">
-      <Filter>Units\Sueuf.amd64</Filter>
     </MASM>
     <MASM Include="Units\Cpuid.amd64\Cpuid_Get.asm">
       <Filter>Units\Cpuid.amd64</Filter>
