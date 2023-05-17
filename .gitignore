@@ -32,6 +32,10 @@ bld/
 [Oo]ut/
 [Ll]og/
 [Ll]ogs/
+Debug.Win32
+Debug.x64
+Release.Win32
+Release.x64
 
 # Visual Studio 2015/2017 cache/options directory
 .vs/
