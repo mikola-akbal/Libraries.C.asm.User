@@ -55,7 +55,6 @@
     <ClCompile Include="Units\threads.cpp" />
     <ClCompile Include="Units\time.cpp" />
     <ClCompile Include="Units\time.stamp.counter.cpp" />
-    <ClCompile Include="Units\window.functions.cpp" />
     <ClCompile Include="Units\Исключение.cpp" />
     <ClCompile Include="Units\Событие.cpp" />
     <ClCompile Include="Units\Сокет.cpp" />
@@ -102,7 +101,6 @@
     <ClInclude Include="Units\threads.h" />
     <ClInclude Include="Units\time.h" />
     <ClInclude Include="Units\time.stamp.counter.h" />
-    <ClInclude Include="Units\window.functions.h" />
     <ClInclude Include="Units\Исключение.h" />
     <ClInclude Include="Units\Событие.h" />
     <ClInclude Include="Units\Сокет.h" />
