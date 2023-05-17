@@ -32,6 +32,7 @@
     <ClCompile Include="Units\Клавиша.cpp" />
     <ClCompile Include="Units\Критическая_Секция.cpp" />
     <ClCompile Include="Units\Мьютекс.cpp" />
+    <ClCompile Include="Units\Настройки.cpp" />
     <ClCompile Include="Units\Окно.cpp" />
     <ClCompile Include="Units\Память.cpp" />
     <ClCompile Include="Units\Поток.cpp" />
@@ -63,6 +64,7 @@
     <ClInclude Include="Units\Клавиша.h" />
     <ClInclude Include="Units\Критическая_Секция.h" />
     <ClInclude Include="Units\Мьютекс.h" />
+    <ClInclude Include="Units\Настройки.h" />
     <ClInclude Include="Units\Окно.h" />
     <ClInclude Include="Units\Память.h" />
     <ClInclude Include="Units\Поток.h" />

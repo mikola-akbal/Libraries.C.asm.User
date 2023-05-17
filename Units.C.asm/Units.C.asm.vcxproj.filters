@@ -102,6 +102,9 @@
     <ClCompile Include="Units\Генератор_Псевдослучайных_Чисел.cpp">
       <Filter>Units</Filter>
     </ClCompile>
+    <ClCompile Include="Units\Настройки.cpp">
+      <Filter>Units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Units\time.stamp.counter.h">
@@ -189,6 +192,9 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Генератор_Псевдослучайных_Чисел.h">
+      <Filter>Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Units\Настройки.h">
       <Filter>Units</Filter>
     </ClInclude>
   </ItemGroup>
