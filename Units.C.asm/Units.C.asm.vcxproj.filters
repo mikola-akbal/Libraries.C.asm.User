@@ -18,34 +18,10 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Units\errors.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\executable.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\files.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\strings.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\time.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\threads.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\memory.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Units\Реестр.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\Канал_Сообщений.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
-    <ClCompile Include="Units\mutex.cpp">
       <Filter>Units</Filter>
     </ClCompile>
     <ClCompile Include="Units\time.stamp.counter.cpp">
@@ -128,37 +104,13 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Units\errors.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\executable.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\files.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\strings.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\time.h">
-      <Filter>Units</Filter>
-    </ClInclude>
     <ClInclude Include="Units\time.stamp.counter.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\threads.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\memory.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Реестр.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Канал_Сообщений.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\mutex.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Псевдослучайный_Буфер.h">
