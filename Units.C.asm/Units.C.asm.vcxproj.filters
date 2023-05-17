@@ -57,9 +57,6 @@
     <ClCompile Include="Units\interface.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\tables.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Units\mutex.cpp">
       <Filter>Units</Filter>
     </ClCompile>
@@ -183,9 +180,6 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\interface.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\tables.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\mutex.h">
