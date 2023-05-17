@@ -50,7 +50,6 @@
     <ClCompile Include="Units\registry.cpp" />
     <ClCompile Include="Units\Sha256.cpp" />
     <ClCompile Include="Units\sockets.cpp" />
-    <ClCompile Include="Units\stack.cpp" />
     <ClCompile Include="Units\strings.cpp" />
     <ClCompile Include="Units\Sueuf.cpp" />
     <ClCompile Include="Units\tables.cpp" />
@@ -99,7 +98,6 @@
     <ClInclude Include="Units\registry.h" />
     <ClInclude Include="Units\Sha256.h" />
     <ClInclude Include="Units\sockets.h" />
-    <ClInclude Include="Units\stack.h" />
     <ClInclude Include="Units\strings.h" />
     <ClInclude Include="Units\Sueuf.h" />
     <ClInclude Include="Units\tables.h" />

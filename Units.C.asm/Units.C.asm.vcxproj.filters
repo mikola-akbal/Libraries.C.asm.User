@@ -57,9 +57,6 @@
     <ClCompile Include="Units\Канал_Сообщений.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\stack.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Units\window.functions.cpp">
       <Filter>Units</Filter>
     </ClCompile>
@@ -198,9 +195,6 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Канал_Сообщений.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\stack.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\window.functions.h">
