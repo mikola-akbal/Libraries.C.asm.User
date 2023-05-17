@@ -39,9 +39,6 @@
     <ClCompile Include="Units\memory.cpp">
       <Filter>Units</Filter>
     </ClCompile>
-    <ClCompile Include="Units\sockets.cpp">
-      <Filter>Units</Filter>
-    </ClCompile>
     <ClCompile Include="Units\Реестр.cpp">
       <Filter>Units</Filter>
     </ClCompile>
@@ -153,9 +150,6 @@
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\memory.h">
-      <Filter>Units</Filter>
-    </ClInclude>
-    <ClInclude Include="Units\sockets.h">
       <Filter>Units</Filter>
     </ClInclude>
     <ClInclude Include="Units\Реестр.h">
