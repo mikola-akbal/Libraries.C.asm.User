@@ -19,91 +19,91 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Units\Cpuid.cpp" />
-    <ClCompile Include="Units\Interlocked.cpp" />
-    <ClCompile Include="Units\Канал_Сообщений.cpp" />
-    <ClCompile Include="Units\Байтовый_Замок.cpp" />
-    <ClCompile Include="Units\Буфер_Обмена.cpp" />
-    <ClCompile Include="Units\Время.cpp" />
-    <ClCompile Include="Units\Генератор_Криптографически_Сильных_Случайных_Чисел.cpp" />
-    <ClCompile Include="Units\Генератор_Псевдослучайных_Чисел.cpp" />
-    <ClCompile Include="Units\Единственный_Экземпляр_Процесса.cpp" />
-    <ClCompile Include="Units\Журнал.cpp" />
-    <ClCompile Include="Units\Клавиша.cpp" />
-    <ClCompile Include="Units\Критическая_Секция.cpp" />
-    <ClCompile Include="Units\Мьютекс.cpp" />
-    <ClCompile Include="Units\Окно.cpp" />
-    <ClCompile Include="Units\Память.cpp" />
-    <ClCompile Include="Units\Поток.cpp" />
-    <ClCompile Include="Units\Процесс.cpp" />
-    <ClCompile Include="Units\Псевдослучайный_Буфер.cpp" />
-    <ClCompile Include="Units\Реестр.cpp" />
-    <ClCompile Include="Units\Sha256.cpp" />
-    <ClCompile Include="Units\time.stamp.counter.cpp" />
-    <ClCompile Include="Units\Исключение.cpp" />
-    <ClCompile Include="Units\Событие.cpp" />
-    <ClCompile Include="Units\Сокет.cpp" />
-    <ClCompile Include="Units\Строка.cpp" />
-    <ClCompile Include="Units\Файл.cpp" />
-    <ClCompile Include="Units\Файл_Модуля.cpp" />
-    <ClCompile Include="Units\Файл_Процесса.cpp" />
+    <ClCompile Include="Libraries\Cpuid.cpp" />
+    <ClCompile Include="Libraries\Interlocked.cpp" />
+    <ClCompile Include="Libraries\Канал_Сообщений.cpp" />
+    <ClCompile Include="Libraries\Байтовый_Замок.cpp" />
+    <ClCompile Include="Libraries\Буфер_Обмена.cpp" />
+    <ClCompile Include="Libraries\Время.cpp" />
+    <ClCompile Include="Libraries\Генератор_Криптографически_Сильных_Случайных_Чисел.cpp" />
+    <ClCompile Include="Libraries\Генератор_Псевдослучайных_Чисел.cpp" />
+    <ClCompile Include="Libraries\Единственный_Экземпляр_Процесса.cpp" />
+    <ClCompile Include="Libraries\Журнал.cpp" />
+    <ClCompile Include="Libraries\Клавиша.cpp" />
+    <ClCompile Include="Libraries\Критическая_Секция.cpp" />
+    <ClCompile Include="Libraries\Мьютекс.cpp" />
+    <ClCompile Include="Libraries\Окно.cpp" />
+    <ClCompile Include="Libraries\Память.cpp" />
+    <ClCompile Include="Libraries\Поток.cpp" />
+    <ClCompile Include="Libraries\Процесс.cpp" />
+    <ClCompile Include="Libraries\Псевдослучайный_Буфер.cpp" />
+    <ClCompile Include="Libraries\Реестр.cpp" />
+    <ClCompile Include="Libraries\Sha256.cpp" />
+    <ClCompile Include="Libraries\time.stamp.counter.cpp" />
+    <ClCompile Include="Libraries\Исключение.cpp" />
+    <ClCompile Include="Libraries\Событие.cpp" />
+    <ClCompile Include="Libraries\Сокет.cpp" />
+    <ClCompile Include="Libraries\Строка.cpp" />
+    <ClCompile Include="Libraries\Файл.cpp" />
+    <ClCompile Include="Libraries\Файл_Модуля.cpp" />
+    <ClCompile Include="Libraries\Файл_Процесса.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Units\Cpuid.h" />
-    <ClInclude Include="Units\Generic.h" />
-    <ClInclude Include="Units\Interlocked.h" />
-    <ClInclude Include="Units\Канал_Сообщений.h" />
-    <ClInclude Include="Units\Байтовый_Замок.h" />
-    <ClInclude Include="Units\Буфер_Обмена.h" />
-    <ClInclude Include="Units\Время.h" />
-    <ClInclude Include="Units\Генератор_Криптографически_Сильных_Случайных_Чисел.h" />
-    <ClInclude Include="Units\Генератор_Псевдослучайных_Чисел.h" />
-    <ClInclude Include="Units\Единственный_Экземпляр_Процесса.h" />
-    <ClInclude Include="Units\Журнал.h" />
-    <ClInclude Include="Units\Клавиша.h" />
-    <ClInclude Include="Units\Критическая_Секция.h" />
-    <ClInclude Include="Units\Мьютекс.h" />
-    <ClInclude Include="Units\Окно.h" />
-    <ClInclude Include="Units\Память.h" />
-    <ClInclude Include="Units\Поток.h" />
-    <ClInclude Include="Units\Процесс.h" />
-    <ClInclude Include="Units\Псевдослучайный_Буфер.h" />
-    <ClInclude Include="Units\Реестр.h" />
-    <ClInclude Include="Units\Sha256.h" />
-    <ClInclude Include="Units\time.stamp.counter.h" />
-    <ClInclude Include="Units\Исключение.h" />
-    <ClInclude Include="Units\Событие.h" />
-    <ClInclude Include="Units\Сокет.h" />
-    <ClInclude Include="Units\Строка.h" />
-    <ClInclude Include="Units\Файл.h" />
-    <ClInclude Include="Units\Файл_Модуля.h" />
-    <ClInclude Include="Units\Файл_Процесса.h" />
+    <ClInclude Include="Libraries\Cpuid.h" />
+    <ClInclude Include="Libraries\Generic.h" />
+    <ClInclude Include="Libraries\Interlocked.h" />
+    <ClInclude Include="Libraries\Канал_Сообщений.h" />
+    <ClInclude Include="Libraries\Байтовый_Замок.h" />
+    <ClInclude Include="Libraries\Буфер_Обмена.h" />
+    <ClInclude Include="Libraries\Время.h" />
+    <ClInclude Include="Libraries\Генератор_Криптографически_Сильных_Случайных_Чисел.h" />
+    <ClInclude Include="Libraries\Генератор_Псевдослучайных_Чисел.h" />
+    <ClInclude Include="Libraries\Единственный_Экземпляр_Процесса.h" />
+    <ClInclude Include="Libraries\Журнал.h" />
+    <ClInclude Include="Libraries\Клавиша.h" />
+    <ClInclude Include="Libraries\Критическая_Секция.h" />
+    <ClInclude Include="Libraries\Мьютекс.h" />
+    <ClInclude Include="Libraries\Окно.h" />
+    <ClInclude Include="Libraries\Память.h" />
+    <ClInclude Include="Libraries\Поток.h" />
+    <ClInclude Include="Libraries\Процесс.h" />
+    <ClInclude Include="Libraries\Псевдослучайный_Буфер.h" />
+    <ClInclude Include="Libraries\Реестр.h" />
+    <ClInclude Include="Libraries\Sha256.h" />
+    <ClInclude Include="Libraries\time.stamp.counter.h" />
+    <ClInclude Include="Libraries\Исключение.h" />
+    <ClInclude Include="Libraries\Событие.h" />
+    <ClInclude Include="Libraries\Сокет.h" />
+    <ClInclude Include="Libraries\Строка.h" />
+    <ClInclude Include="Libraries\Файл.h" />
+    <ClInclude Include="Libraries\Файл_Модуля.h" />
+    <ClInclude Include="Libraries\Файл_Процесса.h" />
   </ItemGroup>
   <ItemGroup>
-    <MASM Include="Units\Cpuid.amd64\Cpuid_Get.asm">
+    <MASM Include="Libraries\Cpuid.amd64\Cpuid_Get.asm">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
     </MASM>
-    <MASM Include="Units\Байтовый_Замок.amd64\Byte_Locker_Lock.asm">
+    <MASM Include="Libraries\Байтовый_Замок.amd64\Byte_Locker_Lock.asm">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
     </MASM>
-    <MASM Include="Units\Строка.amd64\Memory_Search.asm">
+    <MASM Include="Libraries\Строка.amd64\Memory_Search.asm">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
     </MASM>
-    <None Include="Units\Cpuid.amd64\Cpuid.inc">
+    <None Include="Libraries\Cpuid.amd64\Cpuid.inc">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
     </None>
-    <MASM Include="Units\time.stamp.counter.amd64\time.stamp.counter.amd64.asm">
+    <MASM Include="Libraries\time.stamp.counter.amd64\time.stamp.counter.amd64.asm">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <FileType>Document</FileType>
     </MASM>
-    <None Include="Units\time.stamp.counter.amd64\time.stamp.counter.inc">
+    <None Include="Libraries\time.stamp.counter.amd64\time.stamp.counter.inc">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
