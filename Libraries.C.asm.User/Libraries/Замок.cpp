@@ -28,7 +28,6 @@
 
 
 #include "Generic.h"
-#include "Interlocked.h"
 #include "Замок.h"
 
 
@@ -85,10 +84,11 @@ namespace
 			readonly
 			byte
 			Предыдущее_Значение =
-			Interlocked::Обмен
+			(byte)
+			Фреймворк::_InterlockedExchange8
 			(
-				(uint8 volatile *)Замок,		// uint8 volatile * readonly Переменная
-				(uint8)Занят					// readonly uint8 Обмен
+				(Фреймворк::CHAR volatile *)Замок,		// [in, out] CHAR volatile * Target
+				(Фреймворк::CHAR)Занят					// [in]      CHAR            Value
 			);
 
 
@@ -104,6 +104,8 @@ namespace
 
 
 
+
+			// Инструкция PAUSE, облегчающая жадный цикл обмена
 
 			Фреймворк::_mm_pause();
 		}
