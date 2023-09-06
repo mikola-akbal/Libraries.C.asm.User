@@ -15,6 +15,32 @@ namespace
 Interlocked
 {
 	/// <summary>
+	/// Interlocked-инкремент переменной int16
+	/// </summary>
+	/// 
+	/// <returns>
+	/// Результат инкремента
+	/// </returns>
+	int16
+	Инкремент(int16 volatile * readonly Переменная);
+
+
+
+
+	/// <summary>
+	/// Interlocked-инкремент переменной uint16
+	/// </summary>
+	/// 
+	/// <returns>
+	/// Результат инкремента
+	/// </returns>
+	uint16
+	Инкремент(uint16 volatile * readonly Переменная);
+
+
+
+
+	/// <summary>
 	/// Interlocked-инкремент переменной int32
 	/// </summary>
 	/// 
@@ -62,6 +88,32 @@ Interlocked
 	/// </returns>
 	uint64
 	Инкремент(uint64 volatile * readonly Переменная);
+
+
+
+
+	/// <summary>
+	/// Interlocked-декремент переменной int16
+	/// </summary>
+	/// 
+	/// <returns>
+	/// Результат декремента
+	/// </returns>
+	int16
+	Декремент(int16 volatile * readonly Переменная);
+
+
+
+
+	/// <summary>
+	/// Interlocked-декремент переменной uint16
+	/// </summary>
+	/// 
+	/// <returns>
+	/// Результат декремента
+	/// </returns>
+	uint16
+	Декремент(uint16 volatile * readonly Переменная);
 
 
 

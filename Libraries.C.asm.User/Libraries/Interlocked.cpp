@@ -54,6 +54,48 @@ Interlocked
 
 
 
+	int16
+	Инкремент(int16 volatile * readonly Переменная)
+	{
+		readonly
+		Фреймворк::SHORT
+		Результат =
+		Фреймворк::_InterlockedIncrement16
+		(
+			(Фреймворк::SHORT volatile *)Переменная		// [in, out] SHORT volatile * Addend
+		);
+
+
+
+
+		return
+		Результат;
+	}
+
+
+
+
+	uint16
+	Инкремент(uint16 volatile * readonly Переменная)
+	{
+		readonly
+		Фреймворк::SHORT
+		Результат =
+		Фреймворк::_InterlockedIncrement16
+		(
+			(Фреймворк::SHORT volatile *)Переменная		// [in, out] SHORT volatile * Addend
+		);
+
+
+
+
+		return
+		(uint16)Результат;
+	}
+
+
+
+
 	int32
 	Инкремент(int32 volatile * readonly Переменная)
 	{
@@ -133,6 +175,48 @@ Interlocked
 
 		return
 		(uint64)Результат;
+	}
+
+
+
+
+	int16
+	Декремент(int16 volatile * readonly Переменная)
+	{
+		readonly
+		Фреймворк::SHORT
+		Результат =
+		Фреймворк::_InterlockedDecrement16
+		(
+			(Фреймворк::SHORT volatile *)Переменная		// [in, out] SHORT volatile * Addend
+		);
+
+
+
+
+		return
+		Результат;
+	}
+
+
+
+
+	uint16
+	Декремент(uint16 volatile * readonly Переменная)
+	{
+		readonly
+		Фреймворк::SHORT
+		Результат =
+		Фреймворк::_InterlockedDecrement16
+		(
+			(Фреймворк::SHORT volatile *)Переменная		// [in, out] SHORT volatile * Addend
+		);
+
+
+
+
+		return
+		(uint16)Результат;
 	}
 
 
