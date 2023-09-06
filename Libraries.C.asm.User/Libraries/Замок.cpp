@@ -11,6 +11,17 @@
 		#include <windows.h>
 
 	#endif
+
+
+
+
+	#ifndef Emmintrin_H
+
+		#define Emmintrin_H
+
+		#include <emmintrin.h>
+
+	#endif
 }
 
 
@@ -90,6 +101,11 @@ namespace
 			{
 				return;
 			}
+
+
+
+
+			Фреймворк::_mm_pause();
 		}
 	}
 
