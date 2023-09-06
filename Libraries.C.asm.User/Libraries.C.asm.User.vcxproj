@@ -23,7 +23,6 @@
     <ClCompile Include="Libraries\Interlocked.cpp" />
     <ClCompile Include="Libraries\Замок.cpp" />
     <ClCompile Include="Libraries\Канал_Сообщений.cpp" />
-    <ClCompile Include="Libraries\Байтовый_Замок.cpp" />
     <ClCompile Include="Libraries\Буфер_Обмена.cpp" />
     <ClCompile Include="Libraries\Время.cpp" />
     <ClCompile Include="Libraries\Генератор_Криптографически_Сильных_Случайных_Чисел.cpp" />
@@ -55,7 +54,6 @@
     <ClInclude Include="Libraries\Interlocked.h" />
     <ClInclude Include="Libraries\Замок.h" />
     <ClInclude Include="Libraries\Канал_Сообщений.h" />
-    <ClInclude Include="Libraries\Байтовый_Замок.h" />
     <ClInclude Include="Libraries\Буфер_Обмена.h" />
     <ClInclude Include="Libraries\Время.h" />
     <ClInclude Include="Libraries\Генератор_Криптографически_Сильных_Случайных_Чисел.h" />
@@ -83,10 +81,6 @@
   </ItemGroup>
   <ItemGroup>
     <MASM Include="Libraries\Cpuid.amd64\Cpuid_Get.asm">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-    </MASM>
-    <MASM Include="Libraries\Байтовый_Замок.amd64\Byte_Locker_Lock.asm">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
     </MASM>

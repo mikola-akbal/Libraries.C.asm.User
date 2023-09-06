@@ -13,9 +13,6 @@
     <Filter Include="Libraries\Cpuid.amd64">
       <UniqueIdentifier>{40430fb2-86cc-4002-abb0-b926f38e043f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Libraries\Байтовый_Замок.amd64">
-      <UniqueIdentifier>{46f7aee2-c675-48ec-9800-9be321b0a6c6}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Libraries\Реестр.cpp">
@@ -88,9 +85,6 @@
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Cpuid.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Байтовый_Замок.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Критическая_Секция.cpp">
@@ -182,9 +176,6 @@
     <ClInclude Include="Libraries\Cpuid.h">
       <Filter>Libraries</Filter>
     </ClInclude>
-    <ClInclude Include="Libraries\Байтовый_Замок.h">
-      <Filter>Libraries</Filter>
-    </ClInclude>
     <ClInclude Include="Libraries\Критическая_Секция.h">
       <Filter>Libraries</Filter>
     </ClInclude>
@@ -204,9 +195,6 @@
     </MASM>
     <MASM Include="Libraries\Cpuid.amd64\Cpuid_Get.asm">
       <Filter>Libraries\Cpuid.amd64</Filter>
-    </MASM>
-    <MASM Include="Libraries\Байтовый_Замок.amd64\Byte_Locker_Lock.asm">
-      <Filter>Libraries\Байтовый_Замок.amd64</Filter>
     </MASM>
     <MASM Include="Libraries\Строка.amd64\Memory_Search.asm">
       <Filter>Libraries\Строка.amd64</Filter>
