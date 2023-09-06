@@ -55,15 +55,15 @@ Interlocked
 
 
 	int32
-	Инкремент(int32 * readonly Переменная)
+	Инкремент(int32 volatile * readonly Переменная)
 	{
 		readonly
 		Фреймворк::LONG
 		Результат =
 		Фреймворк::_InlineInterlockedAdd
 		(
-			(Фреймворк::LONG *)Переменная,		// [in, out] LONG volatile * Addend
-			1									// [in]      LONG            Value
+			(Фреймворк::LONG volatile *)Переменная,		// [in, out] LONG volatile * Addend
+			(Фреймворк::LONG)1							// [in]      LONG            Value
 		);
 
 
@@ -77,15 +77,15 @@ Interlocked
 
 
 	uint32
-	Инкремент(uint32 * readonly Переменная)
+	Инкремент(uint32 volatile * readonly Переменная)
 	{
 		readonly
 		Фреймворк::LONG
 		Результат =
 		Фреймворк::_InlineInterlockedAdd
 		(
-			(Фреймворк::LONG *)Переменная,		// [in, out] LONG volatile * Addend
-			1									// [in]      LONG            Value
+			(Фреймворк::LONG volatile *)Переменная,		// [in, out] LONG volatile * Addend
+			(Фреймворк::LONG)1							// [in]      LONG            Value
 		);
 
 
@@ -99,15 +99,15 @@ Interlocked
 
 
 	int64
-	Инкремент(int64 * readonly Переменная)
+	Инкремент(int64 volatile * readonly Переменная)
 	{
 		readonly
 		Фреймворк::LONG64
 		Результат =
 		Фреймворк::_InlineInterlockedAdd64
 		(
-			(Фреймворк::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
-			1										// [in]      LONG64          Value
+			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Addend
+			(Фреймворк::LONG64)1							// [in]      LONG64            Value
 		);
 
 
@@ -121,15 +121,15 @@ Interlocked
 
 
 	uint64
-	Инкремент(uint64 * readonly Переменная)
+	Инкремент(uint64 volatile * readonly Переменная)
 	{
 		readonly
 		Фреймворк::LONG64
 		Результат =
 		Фреймворк::_InlineInterlockedAdd64
 		(
-			(Фреймворк::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
-			1										// [in]      LONG64          Value
+			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Addend
+			(Фреймворк::LONG64)1							// [in]      LONG64            Value
 		);
 
 
@@ -143,15 +143,15 @@ Interlocked
 
 
 	int32
-	Декремент(int32 * readonly Переменная)
+	Декремент(int32 volatile * readonly Переменная)
 	{
 		readonly
 		Фреймворк::LONG
 		Результат =
 		Фреймворк::_InlineInterlockedAdd
 		(
-			(Фреймворк::LONG *)Переменная,		// [in, out] LONG volatile * Addend
-			(-1)								// [in]      LONG            Value
+			(Фреймворк::LONG volatile *)Переменная,		// [in, out] LONG volatile * Addend
+			(Фреймворк::LONG)(-1)						// [in]      LONG            Value
 		);
 
 
@@ -165,15 +165,15 @@ Interlocked
 
 
 	uint32
-	Декремент(uint32 * readonly Переменная)
+	Декремент(uint32 volatile * readonly Переменная)
 	{
 		readonly
 		Фреймворк::LONG
 		Результат =
 		Фреймворк::_InlineInterlockedAdd
 		(
-			(Фреймворк::LONG *)Переменная,		// [in, out] LONG volatile * Addend
-			(-1)								// [in]      LONG            Value
+			(Фреймворк::LONG volatile *)Переменная,		// [in, out] LONG volatile * Addend
+			(Фреймворк::LONG)(-1)						// [in]      LONG            Value
 		);
 
 
@@ -187,15 +187,15 @@ Interlocked
 
 
 	int64
-	Декремент(int64 * readonly Переменная)
+	Декремент(int64 volatile * readonly Переменная)
 	{
 		readonly
 		Фреймворк::LONG64
 		Результат =
 		Фреймворк::_InlineInterlockedAdd64
 		(
-			(Фреймворк::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
-			(-1)									// [in]      LONG64          Value
+			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Addend
+			(Фреймворк::LONG64)(-1)							// [in]      LONG64            Value
 		);
 
 
@@ -209,15 +209,15 @@ Interlocked
 
 
 	uint64
-	Декремент(uint64 * readonly Переменная)
+	Декремент(uint64 volatile * readonly Переменная)
 	{
 		readonly
 		Фреймворк::LONG64
 		Результат =
 		Фреймворк::_InlineInterlockedAdd64
 		(
-			(Фреймворк::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
-			(-1)									// [in]      LONG64          Value
+			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Addend
+			(Фреймворк::LONG64)(-1)							// [in]      LONG64            Value
 		);
 
 
@@ -233,7 +233,7 @@ Interlocked
 	int32
 	Добавить
 	(
-		int32 * readonly Переменная,
+		int32 volatile * readonly Переменная,
 		readonly int32 Добавить
 	)
 	{
@@ -242,8 +242,8 @@ Interlocked
 		Результат =
 		Фреймворк::_InlineInterlockedAdd
 		(
-			(Фреймворк::LONG *)Переменная,		// [in, out] LONG volatile * Addend,
-			(Фреймворк::LONG)  Добавить			// [in] LONG Value
+			(Фреймворк::LONG volatile *)Переменная,		// [in, out] LONG volatile * Addend
+			(Фреймворк::LONG)Добавить					// [in]      LONG            Value
 		);
 
 
@@ -259,7 +259,7 @@ Interlocked
 	uint32
 	Добавить
 	(
-		uint32 * readonly Переменная,
+		uint32 volatile * readonly Переменная,
 		readonly uint32 Добавить
 	)
 	{
@@ -268,8 +268,8 @@ Interlocked
 		Результат =
 		Фреймворк::_InlineInterlockedAdd
 		(
-			(Фреймворк::LONG *)Переменная,		// [in, out] LONG volatile * Addend,
-			(Фреймворк::LONG)  Добавить			// [in] LONG Value
+			(Фреймворк::LONG volatile *)Переменная,		// [in, out] LONG volatile * Addend
+			(Фреймворк::LONG)Добавить					// [in]      LONG            Value
 		);
 
 
@@ -285,7 +285,7 @@ Interlocked
 	int64
 	Добавить
 	(
-		int64 * readonly Переменная,
+		int64 volatile * readonly Переменная,
 		readonly int64 Добавить
 	)
 	{
@@ -294,8 +294,8 @@ Interlocked
 		Результат =
 		Фреймворк::_InlineInterlockedAdd64
 		(
-			(Фреймворк::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
-			(Фреймворк::LONG64)  Добавить			// [in]      LONG64          Value
+			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Addend
+			(Фреймворк::LONG64)Добавить						// [in]      LONG64            Value
 		);
 
 
@@ -311,7 +311,7 @@ Interlocked
 	uint64
 	Добавить
 	(
-		uint64 * readonly Переменная,
+		uint64 volatile * readonly Переменная,
 		readonly uint64 Добавить
 	)
 	{
@@ -320,8 +320,8 @@ Interlocked
 		Результат =
 		Фреймворк::_InlineInterlockedAdd64
 		(
-			(Фреймворк::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
-			(Фреймворк::LONG64)  Добавить			// [in]      LONG64          Value
+			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Addend
+			(Фреймворк::LONG64)Добавить						// [in]      LONG64            Value
 		);
 
 
@@ -329,5 +329,213 @@ Interlocked
 
 		return
 		(uint64)Результат;
+	}
+
+
+
+
+	int8
+	Обмен
+	(
+		int8 volatile * readonly Переменная,
+		readonly int8 Обмен
+	)
+	{
+		readonly
+		Фреймворк::CHAR
+		Результат =
+		Фреймворк::_InterlockedExchange8
+		(
+			(Фреймворк::CHAR volatile *)Переменная,		// [in, out] CHAR volatile * Target
+			(Фреймворк::CHAR)Обмен						// [in]      CHAR            Value
+		);
+
+
+
+
+		return
+		Результат;
+	}
+
+
+
+
+	uint8
+	Обмен
+	(
+		uint8 volatile * readonly Переменная,
+		readonly uint8 Обмен
+	)
+	{
+		readonly
+		Фреймворк::CHAR
+		Результат =
+		Фреймворк::_InterlockedExchange8
+		(
+			(Фреймворк::CHAR volatile *)Переменная,		// [in, out] CHAR volatile * Target
+			(Фреймворк::CHAR)Обмен						// [in]      CHAR            Value
+		);
+
+
+
+
+		return
+		Результат;
+	}
+
+
+
+
+	int16
+	Обмен
+	(
+		int16 volatile * readonly Переменная,
+		readonly int16 Обмен
+	)
+	{
+		readonly
+		Фреймворк::SHORT
+		Результат =
+		Фреймворк::_InterlockedExchange16
+		(
+			(Фреймворк::SHORT volatile *)Переменная,	// [in, out] SHORT volatile * Destination
+			(Фреймворк::SHORT)Обмен						// [in]      SHORT            ExChange
+		);
+
+
+
+
+		return
+		Результат;
+	}
+
+
+
+
+	uint16
+	Обмен
+	(
+		uint16 volatile * readonly Переменная,
+		readonly uint16 Обмен
+	)
+	{
+		readonly
+		Фреймворк::SHORT
+		Результат =
+		Фреймворк::_InterlockedExchange16
+		(
+			(Фреймворк::SHORT volatile *)Переменная,	// [in, out] SHORT volatile * Destination
+			(Фреймворк::SHORT)Обмен						// [in]      SHORT            ExChange
+		);
+
+
+
+
+		return
+		Результат;
+	}
+
+
+
+
+	int32
+	Обмен
+	(
+		int32 volatile * readonly Переменная,
+		readonly int32 Обмен
+	)
+	{
+		readonly
+		Фреймворк::LONG
+		Результат =
+		Фреймворк::_InterlockedExchange
+		(
+			(Фреймворк::LONG volatile *)Переменная,		// [in, out] LONG volatile * Target
+			(Фреймворк::LONG)Обмен						// [in]      LONG            Value
+		);
+
+
+
+
+		return
+		Результат;
+	}
+
+
+
+
+	uint32
+	Обмен
+	(
+		uint32 volatile * readonly Переменная,
+		readonly uint32 Обмен
+	)
+	{
+		readonly
+		Фреймворк::LONG
+		Результат =
+		Фреймворк::_InterlockedExchange
+		(
+			(Фреймворк::LONG volatile *)Переменная,		// [in, out] LONG volatile * Target
+			(Фреймворк::LONG)Обмен						// [in]      LONG            Value
+		);
+
+
+
+
+		return
+		Результат;
+	}
+
+
+
+
+	int64
+	Обмен
+	(
+		int64 volatile * readonly Переменная,
+		readonly int64 Обмен
+	)
+	{
+		readonly
+		Фреймворк::LONG64
+		Результат =
+		Фреймворк::_InterlockedExchange64
+		(
+			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Target
+			(Фреймворк::LONG64)Обмен						// [in]      LONG64            Value
+		);
+
+
+
+
+		return
+		Результат;
+	}
+
+
+
+
+	uint64
+	Обмен
+	(
+		uint64 volatile * readonly Переменная,
+		readonly uint64 Обмен
+	)
+	{
+		readonly
+		Фреймворк::LONG64
+		Результат =
+		Фреймворк::_InterlockedExchange64
+		(
+			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Target
+			(Фреймворк::LONG64)Обмен						// [in]      LONG64            Value
+		);
+
+
+
+
+		return
+		Результат;
 	}
 }

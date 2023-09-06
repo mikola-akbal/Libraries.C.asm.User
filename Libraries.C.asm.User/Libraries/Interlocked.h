@@ -22,7 +22,7 @@ Interlocked
 	/// Результат инкремента
 	/// </returns>
 	int32
-	Инкремент(int32 * readonly Переменная);
+	Инкремент(int32 volatile * readonly Переменная);
 
 
 
@@ -35,7 +35,7 @@ Interlocked
 	/// Результат инкремента
 	/// </returns>
 	uint32
-	Инкремент(uint32 * readonly Переменная);
+	Инкремент(uint32 volatile * readonly Переменная);
 
 
 
@@ -48,7 +48,7 @@ Interlocked
 	/// Результат инкремента
 	/// </returns>
 	int64
-	Инкремент(int64 * readonly Переменная);
+	Инкремент(int64 volatile * readonly Переменная);
 
 
 
@@ -61,7 +61,7 @@ Interlocked
 	/// Результат инкремента
 	/// </returns>
 	uint64
-	Инкремент(uint64 * readonly Переменная);
+	Инкремент(uint64 volatile * readonly Переменная);
 
 
 
@@ -74,7 +74,7 @@ Interlocked
 	/// Результат декремента
 	/// </returns>
 	int32
-	Декремент(int32 * readonly Переменная);
+	Декремент(int32 volatile * readonly Переменная);
 
 
 
@@ -87,7 +87,7 @@ Interlocked
 	/// Результат декремента
 	/// </returns>
 	uint32
-	Декремент(uint32 * readonly Переменная);
+	Декремент(uint32 volatile * readonly Переменная);
 
 
 
@@ -100,7 +100,7 @@ Interlocked
 	/// Результат декремента
 	/// </returns>
 	int64
-	Декремент(int64 * readonly Переменная);
+	Декремент(int64 volatile * readonly Переменная);
 
 
 
@@ -113,7 +113,7 @@ Interlocked
 	/// Результат декремента
 	/// </returns>
 	uint64
-	Декремент(uint64 * readonly Переменная);
+	Декремент(uint64 volatile * readonly Переменная);
 
 
 
@@ -128,7 +128,7 @@ Interlocked
 	int32
 	Добавить
 	(
-		int32 * readonly Переменная,
+		int32 volatile * readonly Переменная,
 		readonly int32 Добавить
 	);
 
@@ -145,7 +145,7 @@ Interlocked
 	uint32
 	Добавить
 	(
-		uint32 * readonly Переменная,
+		uint32 volatile * readonly Переменная,
 		readonly uint32 Добавить
 	);
 
@@ -162,7 +162,7 @@ Interlocked
 	int64
 	Добавить
 	(
-		int64 * readonly Переменная,
+		int64 volatile * readonly Переменная,
 		readonly int64 Добавить
 	);
 
@@ -179,7 +179,143 @@ Interlocked
 	uint64
 	Добавить
 	(
-		uint64 * readonly Переменная,
+		uint64 volatile * readonly Переменная,
 		readonly uint64 Добавить
+	);
+
+
+
+
+	/// <summary>
+	/// Interlocked-обмен с переменной int8
+	/// </summary>
+	/// 
+	/// <returns>
+	/// Начальное значение переменной
+	/// </returns>
+	int8
+	Обмен
+	(
+		int8 volatile * readonly Переменная,
+		readonly int8 Обмен
+	);
+
+
+
+
+	/// <summary>
+	/// Interlocked-обмен с переменной uint8
+	/// </summary>
+	/// 
+	/// <returns>
+	/// Начальное значение переменной
+	/// </returns>
+	uint8
+	Обмен
+	(
+		uint8 volatile * readonly Переменная,
+		readonly uint8 Обмен
+	);
+
+
+
+
+	/// <summary>
+	/// Interlocked-обмен с переменной int16
+	/// </summary>
+	/// 
+	/// <returns>
+	/// Начальное значение переменной
+	/// </returns>
+	int16
+	Обмен
+	(
+		int16 volatile * readonly Переменная,
+		readonly int16 Обмен
+	);
+
+
+
+
+	/// <summary>
+	/// Interlocked-обмен с переменной uint16
+	/// </summary>
+	/// 
+	/// <returns>
+	/// Начальное значение переменной
+	/// </returns>
+	uint16
+	Обмен
+	(
+		uint16 volatile * readonly Переменная,
+		readonly uint16 Обмен
+	);
+
+
+
+
+	/// <summary>
+	/// Interlocked-обмен с переменной int32
+	/// </summary>
+	/// 
+	/// <returns>
+	/// Начальное значение переменной
+	/// </returns>
+	int32
+	Обмен
+	(
+		int32 volatile * readonly Переменная,
+		readonly int32 Обмен
+	);
+
+
+
+
+	/// <summary>
+	/// Interlocked-обмен с переменной uint32
+	/// </summary>
+	/// 
+	/// <returns>
+	/// Начальное значение переменной
+	/// </returns>
+	uint32
+	Обмен
+	(
+		uint32 volatile * readonly Переменная,
+		readonly uint32 Обмен
+	);
+
+
+
+
+	/// <summary>
+	/// Interlocked-обмен с переменной int64
+	/// </summary>
+	/// 
+	/// <returns>
+	/// Начальное значение переменной
+	/// </returns>
+	int64
+	Обмен
+	(
+		int64 volatile * readonly Переменная,
+		readonly int64 Обмен
+	);
+
+
+
+
+	/// <summary>
+	/// Interlocked-обмен с переменной uint64
+	/// </summary>
+	/// 
+	/// <returns>
+	/// Начальное значение переменной
+	/// </returns>
+	uint64
+	Обмен
+	(
+		uint64 volatile * readonly Переменная,
+		readonly uint64 Обмен
 	);
 }
