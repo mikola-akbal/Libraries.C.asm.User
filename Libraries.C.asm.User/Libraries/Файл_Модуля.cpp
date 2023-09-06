@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -42,7 +43,7 @@ namespace Файл_Модуля
 	uint
 	Найти_Длину_Пути_В_Символах()
 	{
-		Framework::HMODULE Описатель_Модуля = null;
+		Фреймворк::HMODULE Описатель_Модуля = null;
 
 		uni_16_le * Буфер_MAX_PATH = null;
 
@@ -54,7 +55,7 @@ namespace Файл_Модуля
 		#define Освободить_Ресурсы()															\
 			if (Описатель_Модуля != null)														\
 			{																					\
-				Framework::BOOL Результат = Framework::FreeLibrary(Описатель_Модуля);			\
+				Фреймворк::BOOL Результат = Фреймворк::FreeLibrary(Описатель_Модуля);			\
 																								\
 				if (!Результат)																	\
 				{																				\
@@ -62,7 +63,7 @@ namespace Файл_Модуля
 																								\
 					Исключение_Файла_Модуля.Сообщение = L"Ошибка в FreeLibrary()";				\
 																								\
-					Исключение_Файла_Модуля.GetLastError = Framework::GetLastError();			\
+					Исключение_Файла_Модуля.GetLastError = Фреймворк::GetLastError();			\
 																								\
 					Исключение_Файла_Модуля.Параметры_Указатели[0] = Описатель_Модуля;			\
 																								\
@@ -96,10 +97,10 @@ namespace Файл_Модуля
 		{
 			do
 			{
-				Framework::BOOL Результат = Framework::GetModuleHandleExW
+				Фреймворк::BOOL Результат = Фреймворк::GetModuleHandleExW
 				(
 					GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,							// [in]           DWORD     dwFlags      GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS = The lpModuleName parameter is an address in the module
-					(Framework::LPCWSTR)&Статическая_Переменная_Этого_Модуля,		// [in, optional] LPCWSTR   lpModuleName
+					(Фреймворк::LPCWSTR)&Статическая_Переменная_Этого_Модуля,		// [in, optional] LPCWSTR   lpModuleName
 					&Описатель_Модуля												// [out]          HMODULE * phModule
 				);
 
@@ -109,7 +110,7 @@ namespace Файл_Модуля
 
 					Исключение_Файла_Модуля.Сообщение = L"Ошибка в GetModuleHandleExW()";
 
-					Исключение_Файла_Модуля.GetLastError = Framework::GetLastError();
+					Исключение_Файла_Модуля.GetLastError = Фреймворк::GetLastError();
 
 					Исключение_Файла_Модуля.Параметры_Uint64[0] = GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS;
 
@@ -136,11 +137,11 @@ namespace Файл_Модуля
 
 
 
-				Длина_Пути_В_Символах = Framework::GetModuleFileNameW
+				Длина_Пути_В_Символах = Фреймворк::GetModuleFileNameW
 				(
 					Описатель_Модуля,								// [in, optional] HMODULE hModule
 					Буфер_MAX_PATH,									// [out]          LPWSTR  lpFilename
-					(Framework::DWORD)Длина_Буфера_В_Символах		// [in]           DWORD   nSize
+					(Фреймворк::DWORD)Длина_Буфера_В_Символах		// [in]           DWORD   nSize
 				);
 
 				if (Длина_Пути_В_Символах == 0)
@@ -149,7 +150,7 @@ namespace Файл_Модуля
 
 					Исключение_Файла_Модуля.Сообщение = L"Ошибка в GetModuleFileNameW()";
 
-					Исключение_Файла_Модуля.GetLastError = Framework::GetLastError();
+					Исключение_Файла_Модуля.GetLastError = Фреймворк::GetLastError();
 
 					Исключение_Файла_Модуля.Параметры_Указатели[0] = Описатель_Модуля;
 
@@ -188,11 +189,11 @@ namespace Файл_Модуля
 
 
 
-				Длина_Пути_В_Символах = Framework::GetModuleFileNameW
+				Длина_Пути_В_Символах = Фреймворк::GetModuleFileNameW
 				(
 					Описатель_Модуля,								// [in, optional] HMODULE hModule
 					Буфер_32767,									// [out]          LPWSTR  lpFilename
-					(Framework::DWORD)Длина_Буфера_В_Символах		// [in]           DWORD   nSize
+					(Фреймворк::DWORD)Длина_Буфера_В_Символах		// [in]           DWORD   nSize
 				);
 
 				if (Длина_Пути_В_Символах == 0)
@@ -201,7 +202,7 @@ namespace Файл_Модуля
 
 					Исключение_Файла_Модуля.Сообщение = L"Ошибка в GetModuleFileNameW()";
 
-					Исключение_Файла_Модуля.GetLastError = Framework::GetLastError();
+					Исключение_Файла_Модуля.GetLastError = Фреймворк::GetLastError();
 
 					Исключение_Файла_Модуля.Параметры_Указатели[0] = Описатель_Модуля;
 
@@ -273,7 +274,7 @@ namespace Файл_Модуля
 	uni_16_le *
 	Сформировать_Путь()
 	{
-		Framework::HMODULE Описатель_Модуля = null;
+		Фреймворк::HMODULE Описатель_Модуля = null;
 
 
 
@@ -281,7 +282,7 @@ namespace Файл_Модуля
 		#define Освободить_Описатель_Модуля()													\
 			if (Описатель_Модуля != null)														\
 			{																					\
-				Framework::BOOL Результат = Framework::FreeLibrary(Описатель_Модуля);			\
+				Фреймворк::BOOL Результат = Фреймворк::FreeLibrary(Описатель_Модуля);			\
 																								\
 				if (!Результат)																	\
 				{																				\
@@ -289,7 +290,7 @@ namespace Файл_Модуля
 																								\
 					Исключение_Файла_Модуля.Сообщение = L"Ошибка в FreeLibrary()";				\
 																								\
-					Исключение_Файла_Модуля.GetLastError = Framework::GetLastError();			\
+					Исключение_Файла_Модуля.GetLastError = Фреймворк::GetLastError();			\
 																								\
 					Исключение_Файла_Модуля.Параметры_Указатели[0] = Описатель_Модуля;			\
 																								\
@@ -320,10 +321,10 @@ namespace Файл_Модуля
 
 		try
 		{
-			Framework::BOOL Результат = Framework::GetModuleHandleExW
+			Фреймворк::BOOL Результат = Фреймворк::GetModuleHandleExW
 			(
 				GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,							// [in]           DWORD     dwFlags      GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS = The lpModuleName parameter is an address in the module
-				(Framework::LPCWSTR)&Статическая_Переменная_Этого_Модуля,		// [in, optional] LPCWSTR   lpModuleName
+				(Фреймворк::LPCWSTR)&Статическая_Переменная_Этого_Модуля,		// [in, optional] LPCWSTR   lpModuleName
 				&Описатель_Модуля												// [out]          HMODULE * phModule
 			);
 
@@ -333,7 +334,7 @@ namespace Файл_Модуля
 
 				Исключение_Файла_Модуля.Сообщение = L"Ошибка в GetModuleHandleExW()";
 
-				Исключение_Файла_Модуля.GetLastError = Framework::GetLastError();
+				Исключение_Файла_Модуля.GetLastError = Фреймворк::GetLastError();
 
 				Исключение_Файла_Модуля.Параметры_Uint64[0] = GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS;
 
@@ -363,11 +364,11 @@ namespace Файл_Модуля
 
 
 
-			Длина_Пути_В_Символах = Framework::GetModuleFileNameW
+			Длина_Пути_В_Символах = Фреймворк::GetModuleFileNameW
 			(
 				Описатель_Модуля,								// [in, optional] HMODULE hModule
 				Путь,											// [out]          LPWSTR  lpFilename
-				(Framework::DWORD)Длина_Буфера_В_Символах		// [in]           DWORD   nSize
+				(Фреймворк::DWORD)Длина_Буфера_В_Символах		// [in]           DWORD   nSize
 			);
 
 			if (Длина_Пути_В_Символах == 0)
@@ -376,7 +377,7 @@ namespace Файл_Модуля
 
 				Исключение_Файла_Модуля.Сообщение = L"Ошибка в GetModuleFileNameW()";
 
-				Исключение_Файла_Модуля.GetLastError = Framework::GetLastError();
+				Исключение_Файла_Модуля.GetLastError = Фреймворк::GetLastError();
 
 				Исключение_Файла_Модуля.Параметры_Указатели[0] = Описатель_Модуля;
 
@@ -519,7 +520,7 @@ namespace Файл_Модуля
 
 				Исключение_Файла_Модуля.Сообщение = L"Странно: в пути не удаётся найти обратный слэш";
 
-				Исключение_Файла_Модуля.GetLastError = Framework::GetLastError();
+				Исключение_Файла_Модуля.GetLastError = Фреймворк::GetLastError();
 
 				Исключение_Файла_Модуля.Параметры_Uni_16_Le[0] = Путь;
 
@@ -656,7 +657,7 @@ namespace Файл_Модуля
 
 				Исключение_Файла_Модуля.Сообщение = L"Странно: в пути не удаётся найти обратный слэш";
 
-				Исключение_Файла_Модуля.GetLastError = Framework::GetLastError();
+				Исключение_Файла_Модуля.GetLastError = Фреймворк::GetLastError();
 
 				Исключение_Файла_Модуля.Параметры_Uni_16_Le[0] = Путь;
 

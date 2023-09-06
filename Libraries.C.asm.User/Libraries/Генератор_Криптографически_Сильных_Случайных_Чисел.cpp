@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -58,9 +59,9 @@ namespace Генератор_Криптографически_Сильных_С�
 	)
 	{
 		readonly
-		Framework::NTSTATUS
+		Фреймворк::NTSTATUS
 		Результат =
-		Framework::BCryptGenRandom
+		Фреймворк::BCryptGenRandom
 		(
 			null,								// [in, out] BCRYPT_ALG_HANDLE hAlgorithm
 			Буфер,								// [in, out] PUCHAR            pbBuffer

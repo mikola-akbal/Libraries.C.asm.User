@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#define _CRT_SECURE_NO_WARNINGS
 
@@ -753,7 +754,7 @@ namespace Журнал
 
 
 
-		Framework::snprintf
+		Фреймворк::snprintf
 		(
 			Буфер,
 			Длина_Буфера_В_Байтах,
@@ -2813,7 +2814,7 @@ namespace Журнал
 
 
 
-			Framework::snprintf
+			Фреймворк::snprintf
 			(
 				Буфер,
 				Длина_Буфера_В_Байтах,
@@ -2869,7 +2870,7 @@ namespace Журнал
 
 
 
-			Framework::_snwprintf
+			Фреймворк::_snwprintf
 			(
 				Буфер,
 				Длина_Буфера_В_Символах,
@@ -2939,7 +2940,7 @@ namespace Журнал
 
 
 
-			Framework::_snwprintf
+			Фреймворк::_snwprintf
 			(
 				Буфер,
 				Длина_Буфера_В_Символах,
@@ -3023,7 +3024,7 @@ namespace Журнал
 
 
 
-			Framework::_snwprintf
+			Фреймворк::_snwprintf
 			(
 				Буфер,
 				Длина_Буфера_В_Символах,
@@ -3107,7 +3108,7 @@ namespace Журнал
 
 
 
-			Framework::snprintf
+			Фреймворк::snprintf
 			(
 				Буфер,
 				Длина_Буфера_В_Байтах,
@@ -3180,7 +3181,7 @@ namespace Журнал
 
 
 
-			Framework::_snwprintf
+			Фреймворк::_snwprintf
 			(
 				Буфер_0,
 				Длина_Буфера_В_Символах,
@@ -3193,7 +3194,7 @@ namespace Журнал
 
 
 
-			Framework::_snwprintf
+			Фреймворк::_snwprintf
 			(
 				Буфер_1,
 				Длина_Буфера_В_Символах,
@@ -3283,7 +3284,7 @@ namespace Журнал
 
 
 
-			Framework::_snwprintf
+			Фреймворк::_snwprintf
 			(
 				Буфер_0,
 				Длина_Буфера_В_Символах,
@@ -3296,7 +3297,7 @@ namespace Журнал
 
 
 
-			Framework::_snwprintf
+			Фреймворк::_snwprintf
 			(
 				Буфер_1,
 				Длина_Буфера_В_Символах,
@@ -3309,7 +3310,7 @@ namespace Журнал
 
 
 
-			Framework::_snwprintf
+			Фреймворк::_snwprintf
 			(
 				Буфер_2,
 				Длина_Буфера_В_Символах,
@@ -3365,7 +3366,7 @@ namespace Журнал
 
 
 
-			Framework::_snwprintf
+			Фреймворк::_snwprintf
 			(
 				Буфер,
 				Длина_Буфера_В_Символах,
@@ -3438,7 +3439,7 @@ namespace Журнал
 
 
 
-			Framework::_snwprintf
+			Фреймворк::_snwprintf
 			(
 				Буфер_Числа,
 				Длина_Буфера_В_Символах,
@@ -3451,7 +3452,7 @@ namespace Журнал
 
 
 
-			Framework::_snwprintf
+			Фреймворк::_snwprintf
 			(
 				Буфер_Указателя,
 				Длина_Буфера_В_Символах,
@@ -3507,7 +3508,7 @@ namespace Журнал
 
 
 
-			Framework::snprintf
+			Фреймворк::snprintf
 			(
 				Буфер,
 				Длина_Буфера_В_Байтах,
@@ -3563,7 +3564,7 @@ namespace Журнал
 
 
 
-			Framework::_snwprintf
+			Фреймворк::_snwprintf
 			(
 				Буфер,
 				Длина_Буфера_В_Байтах,
@@ -3633,7 +3634,7 @@ namespace Журнал
 
 
 
-			Framework::_snwprintf
+			Фреймворк::_snwprintf
 			(
 				Буфер,
 				Длина_Буфера_В_Байтах,
@@ -3717,7 +3718,7 @@ namespace Журнал
 
 
 
-			Framework::_snwprintf
+			Фреймворк::_snwprintf
 			(
 				Буфер,
 				Длина_Буфера_В_Байтах,
@@ -3773,7 +3774,7 @@ namespace Журнал
 
 
 
-			Framework::snprintf
+			Фреймворк::snprintf
 			(
 				Буфер,
 				Длина_Буфера_В_Байтах,
@@ -4367,7 +4368,7 @@ namespace Журнал
 			uni_16_le *
 			readonly
 			Системное_Сообщение =
-			Framework::_wcserror(Errno);
+			Фреймворк::_wcserror(Errno);
 
 
 
@@ -4457,7 +4458,7 @@ namespace Журнал
 			readonly
 			int
 			Errno =
-			*Framework::_errno();
+			*Фреймворк::_errno();
 
 
 
@@ -4495,22 +4496,22 @@ namespace Журнал
 
 
 		readonly
-		Framework::DWORD
+		Фреймворк::DWORD
 		Результат =
-		Framework::FormatMessageW
+		Фреймворк::FormatMessageW
 		(
 			FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,		// [in]           DWORD   dwFlags
 			null,															// [in, optional] LPCVOID lpSource
 			Код_Ошибки,														// [in]           DWORD   dwMessageId
 			Id_Языка,														// [in]           DWORD   dwLanguageId
-			(Framework::LPWSTR)Буфер,										// [out]          LPWSTR  lpBuffer
+			(Фреймворк::LPWSTR)Буфер,										// [out]          LPWSTR  lpBuffer
 			Длина_Буфера_В_Символах,										// [in]           DWORD   nSize
 			null															// [in, optional] va_list *Arguments
 		);
 
 		if (Результат == 0)
 		{
-			Запись(L"Записать_Описание_Ошибки() - Ошибка в FormatMessageW() - получить описание ошибки не удалось. Код_Ошибки = ", Код_Ошибки, L". Id_Языка = ", Id_Языка, L". GetLastError() = ", Framework::GetLastError());
+			Запись(L"Записать_Описание_Ошибки() - Ошибка в FormatMessageW() - получить описание ошибки не удалось. Код_Ошибки = ", Код_Ошибки, L". Id_Языка = ", Id_Языка, L". GetLastError() = ", Фреймворк::GetLastError());
 
 			return;
 		}
@@ -10405,7 +10406,7 @@ namespace Журнал
 			readonly
 			uint32
 			Последняя_Ошибка =
-			Framework::GetLastError();
+			Фреймворк::GetLastError();
 
 
 
@@ -10469,7 +10470,7 @@ namespace Журнал
 			readonly
 			int32
 			WSAGetLastError =
-			Framework::WSAGetLastError();
+			Фреймворк::WSAGetLastError();
 
 
 
@@ -10698,7 +10699,7 @@ namespace Журнал
 			readonly
 			uint32
 			Код_Ошибки =
-			Framework::CommDlgExtendedError();
+			Фреймворк::CommDlgExtendedError();
 
 
 

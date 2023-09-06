@@ -1,4 +1,5 @@
-namespace Framework
+namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -20,7 +21,8 @@ namespace Framework
 
 
 
-namespace Interlocked
+namespace
+Interlocked
 {
 	// LONG
 	// 
@@ -47,7 +49,7 @@ namespace Interlocked
 	// 1) и для знаковых значений со старшим битом, обозначающим знак;
 	// 2) и для беззнаковых значений со старшим битом в обычной роли значащего бита.
 	// 
-	// В ассемблере есть только одна инструкция и для сложения и для вычитания.
+	// В ассемблере есть только одна инструкция - и для сложения и для вычитания.
 
 
 
@@ -56,18 +58,19 @@ namespace Interlocked
 	Инкремент(int32 * readonly Переменная)
 	{
 		readonly
-		Framework::LONG
+		Фреймворк::LONG
 		Результат =
-		Framework::_InlineInterlockedAdd
+		Фреймворк::_InlineInterlockedAdd
 		(
-			(Framework::LONG *)Переменная,		// [in, out] LONG volatile * Addend
+			(Фреймворк::LONG *)Переменная,		// [in, out] LONG volatile * Addend
 			1									// [in]      LONG            Value
 		);
 
 
 
 
-		return Результат;
+		return
+		Результат;
 	}
 
 
@@ -77,18 +80,19 @@ namespace Interlocked
 	Инкремент(uint32 * readonly Переменная)
 	{
 		readonly
-		Framework::LONG
+		Фреймворк::LONG
 		Результат =
-		Framework::_InlineInterlockedAdd
+		Фреймворк::_InlineInterlockedAdd
 		(
-			(Framework::LONG *)Переменная,		// [in, out] LONG volatile * Addend
+			(Фреймворк::LONG *)Переменная,		// [in, out] LONG volatile * Addend
 			1									// [in]      LONG            Value
 		);
 
 
 
 
-		return (uint32)Результат;
+		return
+		(uint32)Результат;
 	}
 
 
@@ -98,18 +102,19 @@ namespace Interlocked
 	Инкремент(int64 * readonly Переменная)
 	{
 		readonly
-		Framework::LONG64
+		Фреймворк::LONG64
 		Результат =
-		Framework::_InlineInterlockedAdd64
+		Фреймворк::_InlineInterlockedAdd64
 		(
-			(Framework::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
+			(Фреймворк::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
 			1										// [in]      LONG64          Value
 		);
 
 
 
 
-		return Результат;
+		return
+		Результат;
 	}
 
 
@@ -119,18 +124,19 @@ namespace Interlocked
 	Инкремент(uint64 * readonly Переменная)
 	{
 		readonly
-		Framework::LONG64
+		Фреймворк::LONG64
 		Результат =
-		Framework::_InlineInterlockedAdd64
+		Фреймворк::_InlineInterlockedAdd64
 		(
-			(Framework::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
+			(Фреймворк::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
 			1										// [in]      LONG64          Value
 		);
 
 
 
 
-		return (uint64)Результат;
+		return
+		(uint64)Результат;
 	}
 
 
@@ -140,18 +146,19 @@ namespace Interlocked
 	Декремент(int32 * readonly Переменная)
 	{
 		readonly
-		Framework::LONG
+		Фреймворк::LONG
 		Результат =
-		Framework::_InlineInterlockedAdd
+		Фреймворк::_InlineInterlockedAdd
 		(
-			(Framework::LONG *)Переменная,		// [in, out] LONG volatile * Addend
+			(Фреймворк::LONG *)Переменная,		// [in, out] LONG volatile * Addend
 			(-1)								// [in]      LONG            Value
 		);
 
 
 
 
-		return Результат;
+		return
+		Результат;
 	}
 
 
@@ -161,18 +168,19 @@ namespace Interlocked
 	Декремент(uint32 * readonly Переменная)
 	{
 		readonly
-		Framework::LONG
+		Фреймворк::LONG
 		Результат =
-		Framework::_InlineInterlockedAdd
+		Фреймворк::_InlineInterlockedAdd
 		(
-			(Framework::LONG *)Переменная,		// [in, out] LONG volatile * Addend
+			(Фреймворк::LONG *)Переменная,		// [in, out] LONG volatile * Addend
 			(-1)								// [in]      LONG            Value
 		);
 
 
 
 
-		return (uint32)Результат;
+		return
+		(uint32)Результат;
 	}
 
 
@@ -182,18 +190,19 @@ namespace Interlocked
 	Декремент(int64 * readonly Переменная)
 	{
 		readonly
-		Framework::LONG64
+		Фреймворк::LONG64
 		Результат =
-		Framework::_InlineInterlockedAdd64
+		Фреймворк::_InlineInterlockedAdd64
 		(
-			(Framework::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
+			(Фреймворк::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
 			(-1)									// [in]      LONG64          Value
 		);
 
 
 
 
-		return Результат;
+		return
+		Результат;
 	}
 
 
@@ -203,18 +212,19 @@ namespace Interlocked
 	Декремент(uint64 * readonly Переменная)
 	{
 		readonly
-		Framework::LONG64
+		Фреймворк::LONG64
 		Результат =
-		Framework::_InlineInterlockedAdd64
+		Фреймворк::_InlineInterlockedAdd64
 		(
-			(Framework::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
+			(Фреймворк::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
 			(-1)									// [in]      LONG64          Value
 		);
 
 
 
 
-		return (uint64)Результат;
+		return
+		(uint64)Результат;
 	}
 
 
@@ -228,18 +238,19 @@ namespace Interlocked
 	)
 	{
 		readonly
-		Framework::LONG
+		Фреймворк::LONG
 		Результат =
-		Framework::_InlineInterlockedAdd
+		Фреймворк::_InlineInterlockedAdd
 		(
-			(Framework::LONG *)Переменная,		// [in, out] LONG volatile * Addend,
-			(Framework::LONG)  Добавить			// [in] LONG Value
+			(Фреймворк::LONG *)Переменная,		// [in, out] LONG volatile * Addend,
+			(Фреймворк::LONG)  Добавить			// [in] LONG Value
 		);
 
 
 
 
-		return Результат;
+		return
+		Результат;
 	}
 
 
@@ -253,18 +264,19 @@ namespace Interlocked
 	)
 	{
 		readonly
-		Framework::LONG
+		Фреймворк::LONG
 		Результат =
-		Framework::_InlineInterlockedAdd
+		Фреймворк::_InlineInterlockedAdd
 		(
-			(Framework::LONG *)Переменная,		// [in, out] LONG volatile * Addend,
-			(Framework::LONG)  Добавить			// [in] LONG Value
+			(Фреймворк::LONG *)Переменная,		// [in, out] LONG volatile * Addend,
+			(Фреймворк::LONG)  Добавить			// [in] LONG Value
 		);
 
 
 
 
-		return (uint32)Результат;
+		return
+		(uint32)Результат;
 	}
 
 
@@ -278,18 +290,19 @@ namespace Interlocked
 	)
 	{
 		readonly
-		Framework::LONG64
+		Фреймворк::LONG64
 		Результат =
-		Framework::_InlineInterlockedAdd64
+		Фреймворк::_InlineInterlockedAdd64
 		(
-			(Framework::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
-			(Framework::LONG64)  Добавить			// [in]      LONG64          Value
+			(Фреймворк::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
+			(Фреймворк::LONG64)  Добавить			// [in]      LONG64          Value
 		);
 
 
 
 
-		return Результат;
+		return
+		Результат;
 	}
 
 
@@ -303,17 +316,18 @@ namespace Interlocked
 	)
 	{
 		readonly
-		Framework::LONG64
+		Фреймворк::LONG64
 		Результат =
-		Framework::_InlineInterlockedAdd64
+		Фреймворк::_InlineInterlockedAdd64
 		(
-			(Framework::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
-			(Framework::LONG64)  Добавить			// [in]      LONG64          Value
+			(Фреймворк::LONG64 *)Переменная,		// [in, out] LONG64 volatile *Addend
+			(Фреймворк::LONG64)  Добавить			// [in]      LONG64          Value
 		);
 
 
 
 
-		return (uint64)Результат;
+		return
+		(uint64)Результат;
 	}
 }

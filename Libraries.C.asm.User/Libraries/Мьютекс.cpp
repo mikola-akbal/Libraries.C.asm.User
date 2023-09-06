@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -27,9 +28,9 @@ namespace Мьютекс
 	Создать(readonly bool Начальное_Владение)
 	{
 		readonly
-		Framework::HANDLE
+		Фреймворк::HANDLE
 		Мьютекс =
-		Framework::CreateMutexW
+		Фреймворк::CreateMutexW
 		(
 			null,					// [in, optional] LPSECURITY_ATTRIBUTES lpMutexAttributes
 			Начальное_Владение,		// [in]           BOOL                  bInitialOwner
@@ -42,7 +43,7 @@ namespace Мьютекс
 
 			Исключение_Мьютекса.Сообщение = L"Ошибка в CreateMutexW()";
 
-			Исключение_Мьютекса.GetLastError = Framework::GetLastError();
+			Исключение_Мьютекса.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Мьютекса.Параметры_Uint64[0] = Начальное_Владение;
 
@@ -66,9 +67,9 @@ namespace Мьютекс
 	Закрыть(readonly Описатель_Мьютекса Описатель_Мьютекса)
 	{
 		readonly
-		Framework::BOOL
+		Фреймворк::BOOL
 		Результат =
-		Framework::CloseHandle(Описатель_Мьютекса);
+		Фреймворк::CloseHandle(Описатель_Мьютекса);
 
 		if (!Результат)
 		{
@@ -76,7 +77,7 @@ namespace Мьютекс
 
 			Исключение_Мьютекса.Сообщение = L"Ошибка в CloseHandle()";
 
-			Исключение_Мьютекса.GetLastError = Framework::GetLastError();
+			Исключение_Мьютекса.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Мьютекса.Параметры_Указатели[0] = Описатель_Мьютекса;
 
@@ -120,7 +121,7 @@ namespace Мьютекс
 	bool
 	Занять(readonly Описатель_Мьютекса Описатель_Мьютекса, readonly uint32 Таймаут_В_Миллисекундах)
 	{
-		Framework::DWORD Результат = Framework::WaitForSingleObject
+		Фреймворк::DWORD Результат = Фреймворк::WaitForSingleObject
 		(
 			Описатель_Мьютекса,			// [in] HANDLE hHandle
 			Таймаут_В_Миллисекундах		// [in] DWORD  dwMilliseconds
@@ -151,7 +152,7 @@ namespace Мьютекс
 
 			Исключение_Мьютекса.Сообщение = L"Ошибка в WaitForSingleObject() - WAIT_ABANDONED";
 
-			Исключение_Мьютекса.GetLastError = Framework::GetLastError();
+			Исключение_Мьютекса.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Мьютекса.Параметры_Указатели[0] = Описатель_Мьютекса;
 
@@ -173,7 +174,7 @@ namespace Мьютекс
 
 			Исключение_Мьютекса.Сообщение = L"Ошибка в WaitForSingleObject() - WAIT_FAILED";
 
-			Исключение_Мьютекса.GetLastError = Framework::GetLastError();
+			Исключение_Мьютекса.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Мьютекса.Параметры_Указатели[0] = Описатель_Мьютекса;
 
@@ -193,7 +194,7 @@ namespace Мьютекс
 
 		Исключение_Мьютекса.Сообщение = L"Ошибка в WaitForSingleObject() - неизвестный результат";
 
-		Исключение_Мьютекса.GetLastError = Framework::GetLastError();
+		Исключение_Мьютекса.GetLastError = Фреймворк::GetLastError();
 
 		Исключение_Мьютекса.Параметры_Указатели[0] = Описатель_Мьютекса;
 
@@ -224,7 +225,7 @@ namespace Мьютекс
 
 			Исключение_Мьютекса.Сообщение = L"Занять(Описатель_Мьютекса, Бесконечность) возвратила false - так быть не должно";
 
-			Исключение_Мьютекса.GetLastError = Framework::GetLastError();
+			Исключение_Мьютекса.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Мьютекса.Файл = __FILEW__;
 
@@ -241,9 +242,9 @@ namespace Мьютекс
 	Освободить(readonly Описатель_Мьютекса Описатель_Мьютекса)
 	{
 		readonly
-		Framework::BOOL
+		Фреймворк::BOOL
 		Результат =
-		Framework::ReleaseMutex
+		Фреймворк::ReleaseMutex
 		(
 			Описатель_Мьютекса		// [in] HANDLE hMutex
 		);
@@ -254,7 +255,7 @@ namespace Мьютекс
 
 			Исключение_Мьютекса.Сообщение = L"Ошибка в ReleaseMutex()";
 
-			Исключение_Мьютекса.GetLastError = Framework::GetLastError();
+			Исключение_Мьютекса.GetLastError = Фреймворк::GetLastError();
 
 			Исключение_Мьютекса.Параметры_Указатели[0] = Описатель_Мьютекса;
 

@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -29,7 +30,7 @@
 /// 
 /// #define HKEY_CLASSES_ROOT (( HKEY ) (ULONG_PTR)((LONG)0x80000000) )
 /// </remarks>
-#define HKEY_CLASSES_ROOT_ (( Framework::HKEY ) (Framework::ULONG_PTR)((Framework::LONG)0x80000000) )
+#define HKEY_CLASSES_ROOT_ (( Фреймворк::HKEY ) (Фреймворк::ULONG_PTR)((Фреймворк::LONG)0x80000000) )
 
 
 
@@ -43,7 +44,7 @@
 /// 
 /// #define HKEY_CURRENT_USER (( HKEY ) (ULONG_PTR)((LONG)0x80000001) )
 /// </remarks>
-#define HKEY_CURRENT_USER_ (( Framework::HKEY ) (Framework::ULONG_PTR)((Framework::LONG)0x80000001) )
+#define HKEY_CURRENT_USER_ (( Фреймворк::HKEY ) (Фреймворк::ULONG_PTR)((Фреймворк::LONG)0x80000001) )
 
 
 
@@ -57,7 +58,7 @@
 /// 
 /// #define HKEY_LOCAL_MACHINE (( HKEY ) (ULONG_PTR)((LONG)0x80000002) )
 /// </remarks>
-#define HKEY_LOCAL_MACHINE_ (( Framework::HKEY ) (Framework::ULONG_PTR)((Framework::LONG)0x80000002) )
+#define HKEY_LOCAL_MACHINE_ (( Фреймворк::HKEY ) (Фреймворк::ULONG_PTR)((Фреймворк::LONG)0x80000002) )
 
 
 
@@ -71,7 +72,7 @@
 /// 
 /// #define HKEY_USERS (( HKEY ) (ULONG_PTR)((LONG)0x80000003) )
 /// </remarks>
-#define HKEY_USERS_ (( Framework::HKEY ) (Framework::ULONG_PTR)((Framework::LONG)0x80000003) )
+#define HKEY_USERS_ (( Фреймворк::HKEY ) (Фреймворк::ULONG_PTR)((Фреймворк::LONG)0x80000003) )
 
 
 
@@ -85,7 +86,7 @@
 /// 
 /// #define HKEY_CURRENT_CONFIG (( HKEY ) (ULONG_PTR)((LONG)0x80000005) )
 /// </remarks>
-#define HKEY_CURRENT_CONFIG_ (( Framework::HKEY ) (Framework::ULONG_PTR)((Framework::LONG)0x80000005) )
+#define HKEY_CURRENT_CONFIG_ (( Фреймворк::HKEY ) (Фреймворк::ULONG_PTR)((Фреймворк::LONG)0x80000005) )
 
 
 
@@ -93,7 +94,7 @@
 namespace Реестр
 {
 	static
-	Framework::HKEY
+	Фреймворк::HKEY
 	Корень_В_HKEY(readonly uint8 Корень)
 	{
 		branch (Корень)
@@ -166,14 +167,14 @@ namespace Реестр
 
 
 		readonly
-		Framework::HKEY
+		Фреймворк::HKEY
 		HKEY_Корня =
 		Корень_В_HKEY(Корень);
 
 
 
 
-		Framework::HKEY Описатель_Ключа = null;
+		Фреймворк::HKEY Описатель_Ключа = null;
 
 
 
@@ -182,9 +183,9 @@ namespace Реестр
 			if (Описатель_Ключа != null)												\
 			{																			\
 				readonly																\
-				Framework::LSTATUS														\
+				Фреймворк::LSTATUS														\
 				Результат =																\
-				Framework::RegCloseKey(Описатель_Ключа);								\
+				Фреймворк::RegCloseKey(Описатель_Ключа);								\
 																						\
 				if (Результат != ERROR_SUCCESS)											\
 				{																		\
@@ -215,9 +216,9 @@ namespace Реестр
 
 		try
 		{
-			Framework::LSTATUS
+			Фреймворк::LSTATUS
 			Результат =
-			Framework::RegOpenKeyExW
+			Фреймворк::RegOpenKeyExW
 			(
 				HKEY_Корня,				// [in]           HKEY    hKey
 				Путь_Ключа,				// [in, optional] LPCWSTR lpSubKey
@@ -271,17 +272,17 @@ namespace Реестр
 
 
 
-			Framework::DWORD Тип_Данных;
+			Фреймворк::DWORD Тип_Данных;
 
-			Framework::DWORD Данные;
+			Фреймворк::DWORD Данные;
 
-			Framework::DWORD Длина_Данных = length(Framework::DWORD);
+			Фреймворк::DWORD Длина_Данных = length(Фреймворк::DWORD);
 
 
 
 
 			Результат =
-			Framework::RegQueryValueExW
+			Фреймворк::RegQueryValueExW
 			(
 				Описатель_Ключа,		// [in]                HKEY    hKey
 				Имя_Значения,			// [in, optional]      LPCWSTR lpValueName
@@ -363,7 +364,7 @@ namespace Реестр
 
 
 
-			if (Длина_Данных != length(Framework::DWORD))
+			if (Длина_Данных != length(Фреймворк::DWORD))
 			{
 				Исключение_Реестра Исключение_Реестра;
 
@@ -444,14 +445,14 @@ namespace Реестр
 
 
 		readonly
-		Framework::HKEY
+		Фреймворк::HKEY
 		HKEY_Корня =
 		Корень_В_HKEY(Корень);
 
 
 
 
-		Framework::HKEY Описатель_Ключа = null;
+		Фреймворк::HKEY Описатель_Ключа = null;
 
 
 
@@ -460,9 +461,9 @@ namespace Реестр
 			if (Описатель_Ключа != null)												\
 			{																			\
 				readonly																\
-				Framework::LSTATUS														\
+				Фреймворк::LSTATUS														\
 				Результат =																\
-				Framework::RegCloseKey(Описатель_Ключа);								\
+				Фреймворк::RegCloseKey(Описатель_Ключа);								\
 																						\
 				if (Результат != ERROR_SUCCESS)											\
 				{																		\
@@ -493,9 +494,9 @@ namespace Реестр
 
 		try
 		{
-			Framework::LSTATUS
+			Фреймворк::LSTATUS
 			Результат =
-			Framework::RegCreateKeyExW
+			Фреймворк::RegCreateKeyExW
 			(
 				HKEY_Корня,								// [in]            HKEY                        hKey
 				Путь_Ключа,								// [in]            LPCWSTR                     lpSubKey
@@ -531,7 +532,7 @@ namespace Реестр
 
 
 			Результат =
-			Framework::RegSetValueExW
+			Фреймворк::RegSetValueExW
 			(
 				Описатель_Ключа,		// [in]           HKEY       hKey
 				Имя_Значения,			// [in, optional] LPCWSTR    lpValueName

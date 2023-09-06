@@ -1,4 +1,5 @@
-﻿namespace Framework
+﻿namespace
+Фреймворк
 {
 	#ifndef Windows_H
 
@@ -58,7 +59,7 @@ namespace Генератор_Псевдослучайных_Чисел
 
 
 
-		Framework::srand
+		Фреймворк::srand
 		(
 			Случайная_Начальная_Точка		// unsigned int seed
 		);
@@ -78,9 +79,9 @@ namespace Генератор_Псевдослучайных_Чисел
 
 
 		readonly
-		Framework::errno_t
+		Фреймворк::errno_t
 		Результат =
-		Framework::rand_s
+		Фреймворк::rand_s
 		(
 			&Псевдослучайный_Uint32		// unsigned int * randomValue
 		);

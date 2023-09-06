@@ -11,7 +11,8 @@
 /// <summary>
 /// Interlocked
 /// </summary>
-namespace Interlocked
+namespace
+Interlocked
 {
 	/// <summary>
 	/// Interlocked-инкремент переменной int32
