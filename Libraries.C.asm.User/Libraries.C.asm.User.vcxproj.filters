@@ -102,6 +102,9 @@
     <ClCompile Include="Libraries\Генератор_Псевдослучайных_Чисел.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
+    <ClCompile Include="Libraries\Замок.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Libraries\time.stamp.counter.h">
@@ -189,6 +192,9 @@
       <Filter>Libraries</Filter>
     </ClInclude>
     <ClInclude Include="Libraries\Генератор_Псевдослучайных_Чисел.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
+    <ClInclude Include="Libraries\Замок.h">
       <Filter>Libraries</Filter>
     </ClInclude>
   </ItemGroup>

@@ -21,6 +21,7 @@
   <ItemGroup>
     <ClCompile Include="Libraries\Cpuid.cpp" />
     <ClCompile Include="Libraries\Interlocked.cpp" />
+    <ClCompile Include="Libraries\Замок.cpp" />
     <ClCompile Include="Libraries\Канал_Сообщений.cpp" />
     <ClCompile Include="Libraries\Байтовый_Замок.cpp" />
     <ClCompile Include="Libraries\Буфер_Обмена.cpp" />
@@ -52,6 +53,7 @@
     <ClInclude Include="Libraries\Cpuid.h" />
     <ClInclude Include="Libraries\Generic.h" />
     <ClInclude Include="Libraries\Interlocked.h" />
+    <ClInclude Include="Libraries\Замок.h" />
     <ClInclude Include="Libraries\Канал_Сообщений.h" />
     <ClInclude Include="Libraries\Байтовый_Замок.h" />
     <ClInclude Include="Libraries\Буфер_Обмена.h" />
