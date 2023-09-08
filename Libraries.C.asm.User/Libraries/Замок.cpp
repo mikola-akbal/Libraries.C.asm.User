@@ -58,8 +58,61 @@ namespace
 
 
 
+	#if defined(_M_AMD64)
+
+		/* Реализация в отдельном ассемблерном модуле */
+
+		extern "C"
+		proc
+		Locker_Lock(byte volatile * readonly Замок);
+
+	#else
+
+		extern "C"
+		proc
+		Locker_Lock(byte volatile * readonly Замок)
+		{
+			// Цикл занятия
+
+			while (true)
+			{
+				readonly
+				byte
+				Предыдущее_Значение =
+				(byte)
+				Фреймворк::_InterlockedExchange8
+				(
+					(Фреймворк::CHAR volatile *)Замок,		// [in, out] CHAR volatile * Target
+					(Фреймворк::CHAR)Занят					// [in]      CHAR            Value
+				);
+
+
+
+
+				// Если предыдущее значение равно Свободен,
+				// Замок оказался занят этим потоком в результате последней операции обмена
+
+				if (Предыдущее_Значение == Свободен)
+				{
+					return;
+				}
+
+
+
+
+				// Инструкция PAUSE, облегчающая жадный цикл спин-лока
+
+				Фреймворк::_mm_pause();
+			}
+		}
+
+	#endif
+
+
+
+
 	proc
-	Занять(byte * readonly Замок)
+	Занять(byte volatile * readonly Замок)
 	{
 		if (Замок == null)
 		{
@@ -77,45 +130,14 @@ namespace
 
 
 
-		// Цикл занятия
-
-		while (true)
-		{
-			readonly
-			byte
-			Предыдущее_Значение =
-			(byte)
-			Фреймворк::_InterlockedExchange8
-			(
-				(Фреймворк::CHAR volatile *)Замок,		// [in, out] CHAR volatile * Target
-				(Фреймворк::CHAR)Занят					// [in]      CHAR            Value
-			);
-
-
-
-
-			// Если предыдущее значение равно Свободен,
-			// Замок оказался занят этим потоком в результате последней операции обмена
-
-			if (Предыдущее_Значение == Свободен)
-			{
-				return;
-			}
-
-
-
-
-			// Инструкция PAUSE, облегчающая жадный цикл обмена
-
-			Фреймворк::_mm_pause();
-		}
+		Locker_Lock(Замок);
 	}
 
 
 
 
 	proc
-	Освободить(byte * readonly Замок)
+	Освободить(byte volatile * readonly Замок)
 	{
 		if (Замок == null)
 		{
