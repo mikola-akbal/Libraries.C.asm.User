@@ -138,44 +138,48 @@ Interlocked
 
 
 
-	int64
-	Инкремент(int64 volatile * readonly Переменная)
-	{
-		readonly
-		Фреймворк::LONG64
-		Результат =
-		Фреймворк::_InterlockedIncrement64
-		(
-			(Фреймворк::LONG64 volatile *)Переменная		// [in, out] LONG64 volatile * Addend
-		);
+	#if defined(_WIN64)
+
+		int64
+		Инкремент(int64 volatile * readonly Переменная)
+		{
+			readonly
+			Фреймворк::LONG64
+			Результат =
+			Фреймворк::_InterlockedIncrement64
+			(
+				(Фреймворк::LONG64 volatile *)Переменная		// [in, out] LONG64 volatile * Addend
+			);
 
 
 
 
-		return
-		Результат;
-	}
+			return
+			Результат;
+		}
 
 
 
 
-	uint64
-	Инкремент(uint64 volatile * readonly Переменная)
-	{
-		readonly
-		Фреймворк::LONG64
-		Результат =
-		Фреймворк::_InterlockedIncrement64
-		(
-			(Фреймворк::LONG64 volatile *)Переменная		// [in, out] LONG64 volatile * Addend
-		);
+		uint64
+		Инкремент(uint64 volatile * readonly Переменная)
+		{
+			readonly
+			Фреймворк::LONG64
+			Результат =
+			Фреймворк::_InterlockedIncrement64
+			(
+				(Фреймворк::LONG64 volatile *)Переменная		// [in, out] LONG64 volatile * Addend
+			);
 
 
 
 
-		return
-		(uint64)Результат;
-	}
+			return
+			(uint64)Результат;
+		}
+
+	#endif
 
 
 
@@ -264,44 +268,48 @@ Interlocked
 
 
 
-	int64
-	Декремент(int64 volatile * readonly Переменная)
-	{
-		readonly
-		Фреймворк::LONG64
-		Результат =
-		Фреймворк::_InterlockedDecrement64
-		(
-			(Фреймворк::LONG64 volatile *)Переменная		// [in, out] LONG64 volatile * Addend
-		);
+	#if defined(_WIN64)
+
+		int64
+		Декремент(int64 volatile * readonly Переменная)
+		{
+			readonly
+			Фреймворк::LONG64
+			Результат =
+			Фреймворк::_InterlockedDecrement64
+			(
+				(Фреймворк::LONG64 volatile *)Переменная		// [in, out] LONG64 volatile * Addend
+			);
 
 
 
 
-		return
-		Результат;
-	}
+			return
+			Результат;
+		}
 
 
 
 
-	uint64
-	Декремент(uint64 volatile * readonly Переменная)
-	{
-		readonly
-		Фреймворк::LONG64
-		Результат =
-		Фреймворк::_InterlockedDecrement64
-		(
-			(Фреймворк::LONG64 volatile *)Переменная		// [in, out] LONG64 volatile * Addend
-		);
+		uint64
+		Декремент(uint64 volatile * readonly Переменная)
+		{
+			readonly
+			Фреймворк::LONG64
+			Результат =
+			Фреймворк::_InterlockedDecrement64
+			(
+				(Фреймворк::LONG64 volatile *)Переменная		// [in, out] LONG64 volatile * Addend
+			);
 
 
 
 
-		return
-		(uint64)Результат;
-	}
+			return
+			(uint64)Результат;
+		}
+
+	#endif
 
 
 
@@ -566,52 +574,57 @@ Interlocked
 
 
 
-	int64
-	Обмен
-	(
-		int64 volatile * readonly Переменная,
-		readonly int64 Обмен
-	)
-	{
-		readonly
-		Фреймворк::LONG64
-		Результат =
-		Фреймворк::_InterlockedExchange64
+	#if defined(_WIN64)
+
+		int64
+		Обмен
 		(
-			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Target
-			(Фреймворк::LONG64)Обмен						// [in]      LONG64            Value
-		);
+			int64 volatile * readonly Переменная,
+			readonly int64 Обмен
+		)
+		{
+			readonly
+			Фреймворк::LONG64
+			Результат =
+			Фреймворк::_InterlockedExchange64
+			(
+				(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Target
+				(Фреймворк::LONG64)Обмен						// [in]      LONG64            Value
+			);
 
 
 
 
-		return
-		Результат;
-	}
+			return
+			Результат;
+		}
 
 
 
 
-	uint64
-	Обмен
-	(
-		uint64 volatile * readonly Переменная,
-		readonly uint64 Обмен
-	)
-	{
-		readonly
-		Фреймворк::LONG64
-		Результат =
-		Фреймворк::_InterlockedExchange64
+		uint64
+		Обмен
 		(
-			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Target
-			(Фреймворк::LONG64)Обмен						// [in]      LONG64            Value
-		);
+			uint64 volatile * readonly Переменная,
+			readonly uint64 Обмен
+		)
+		{
+			readonly
+			Фреймворк::LONG64
+			Результат =
+			Фреймворк::_InterlockedExchange64
+			(
+				(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Target
+				(Фреймворк::LONG64)Обмен						// [in]      LONG64            Value
+			);
 
 
 
 
-		return
-		Результат;
-	}
+			return
+			Результат;
+		}
+
+	#endif
+
 }

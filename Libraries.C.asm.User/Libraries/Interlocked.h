@@ -66,28 +66,32 @@ Interlocked
 
 
 
-	/// <summary>
-	/// Interlocked-инкремент переменной int64
-	/// </summary>
-	/// 
-	/// <returns>
-	/// Результат инкремента
-	/// </returns>
-	int64
-	Инкремент(int64 volatile * readonly Переменная);
+	#if defined(_WIN64)
+
+		/// <summary>
+		/// Interlocked-инкремент переменной int64
+		/// </summary>
+		/// 
+		/// <returns>
+		/// Результат инкремента
+		/// </returns>
+		int64
+		Инкремент(int64 volatile * readonly Переменная);
 
 
 
 
-	/// <summary>
-	/// Interlocked-инкремент переменной uint64
-	/// </summary>
-	/// 
-	/// <returns>
-	/// Результат инкремента
-	/// </returns>
-	uint64
-	Инкремент(uint64 volatile * readonly Переменная);
+		/// <summary>
+		/// Interlocked-инкремент переменной uint64
+		/// </summary>
+		/// 
+		/// <returns>
+		/// Результат инкремента
+		/// </returns>
+		uint64
+		Инкремент(uint64 volatile * readonly Переменная);
+
+	#endif
 
 
 
@@ -144,28 +148,32 @@ Interlocked
 
 
 
-	/// <summary>
-	/// Interlocked-декремент переменной int64
-	/// </summary>
-	/// 
-	/// <returns>
-	/// Результат декремента
-	/// </returns>
-	int64
-	Декремент(int64 volatile * readonly Переменная);
+	#if defined(_WIN64)
+
+		/// <summary>
+		/// Interlocked-декремент переменной int64
+		/// </summary>
+		/// 
+		/// <returns>
+		/// Результат декремента
+		/// </returns>
+		int64
+		Декремент(int64 volatile * readonly Переменная);
 
 
 
 
-	/// <summary>
-	/// Interlocked-декремент переменной uint64
-	/// </summary>
-	/// 
-	/// <returns>
-	/// Результат декремента
-	/// </returns>
-	uint64
-	Декремент(uint64 volatile * readonly Переменная);
+		/// <summary>
+		/// Interlocked-декремент переменной uint64
+		/// </summary>
+		/// 
+		/// <returns>
+		/// Результат декремента
+		/// </returns>
+		uint64
+		Декремент(uint64 volatile * readonly Переменная);
+
+	#endif
 
 
 
@@ -340,34 +348,39 @@ Interlocked
 
 
 
-	/// <summary>
-	/// Interlocked-обмен с переменной int64
-	/// </summary>
-	/// 
-	/// <returns>
-	/// Начальное значение переменной
-	/// </returns>
-	int64
-	Обмен
-	(
-		int64 volatile * readonly Переменная,
-		readonly int64 Обмен
-	);
+	#if defined(_WIN64)
+
+		/// <summary>
+		/// Interlocked-обмен с переменной int64
+		/// </summary>
+		/// 
+		/// <returns>
+		/// Начальное значение переменной
+		/// </returns>
+		int64
+		Обмен
+		(
+			int64 volatile * readonly Переменная,
+			readonly int64 Обмен
+		);
 
 
 
 
-	/// <summary>
-	/// Interlocked-обмен с переменной uint64
-	/// </summary>
-	/// 
-	/// <returns>
-	/// Начальное значение переменной
-	/// </returns>
-	uint64
-	Обмен
-	(
-		uint64 volatile * readonly Переменная,
-		readonly uint64 Обмен
-	);
+		/// <summary>
+		/// Interlocked-обмен с переменной uint64
+		/// </summary>
+		/// 
+		/// <returns>
+		/// Начальное значение переменной
+		/// </returns>
+		uint64
+		Обмен
+		(
+			uint64 volatile * readonly Переменная,
+			readonly uint64 Обмен
+		);
+
+	#endif
+
 }
