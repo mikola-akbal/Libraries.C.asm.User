@@ -138,48 +138,46 @@ Interlocked
 
 
 
-	#if defined(_WIN64)
-
-		int64
-		Инкремент(int64 volatile * readonly Переменная)
-		{
-			readonly
-			Фреймворк::LONG64
-			Результат =
-			Фреймворк::_InterlockedIncrement64
-			(
-				(Фреймворк::LONG64 volatile *)Переменная		// [in, out] LONG64 volatile * Addend
-			);
-
-
-
-
-			return
-			Результат;
-		}
+	int64
+	Инкремент(int64 volatile * readonly Переменная)
+	{
+		readonly
+		Фреймворк::LONG64
+		Результат =
+		Фреймворк::_InlineInterlockedAdd64
+		(
+			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Addend
+			(Фреймворк::LONG64)1							// [in]      LONG64            Value
+		);
 
 
 
 
-		uint64
-		Инкремент(uint64 volatile * readonly Переменная)
-		{
-			readonly
-			Фреймворк::LONG64
-			Результат =
-			Фреймворк::_InterlockedIncrement64
-			(
-				(Фреймворк::LONG64 volatile *)Переменная		// [in, out] LONG64 volatile * Addend
-			);
+		return
+		Результат;
+	}
 
 
 
 
-			return
-			(uint64)Результат;
-		}
+	uint64
+	Инкремент(uint64 volatile * readonly Переменная)
+	{
+		readonly
+		Фреймворк::LONG64
+		Результат =
+		Фреймворк::_InlineInterlockedAdd64
+		(
+			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Addend
+			(Фреймворк::LONG64)1							// [in]      LONG64            Value
+		);
 
-	#endif
+
+
+
+		return
+		(uint64)Результат;
+	}
 
 
 
@@ -268,48 +266,46 @@ Interlocked
 
 
 
-	#if defined(_WIN64)
-
-		int64
-		Декремент(int64 volatile * readonly Переменная)
-		{
-			readonly
-			Фреймворк::LONG64
-			Результат =
-			Фреймворк::_InterlockedDecrement64
-			(
-				(Фреймворк::LONG64 volatile *)Переменная		// [in, out] LONG64 volatile * Addend
-			);
-
-
-
-
-			return
-			Результат;
-		}
+	int64
+	Декремент(int64 volatile * readonly Переменная)
+	{
+		readonly
+		Фреймворк::LONG64
+		Результат =
+		Фреймворк::_InlineInterlockedAdd64
+		(
+			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Addend
+			(Фреймворк::LONG64)(-1)							// [in]      LONG64            Value
+		);
 
 
 
 
-		uint64
-		Декремент(uint64 volatile * readonly Переменная)
-		{
-			readonly
-			Фреймворк::LONG64
-			Результат =
-			Фреймворк::_InterlockedDecrement64
-			(
-				(Фреймворк::LONG64 volatile *)Переменная		// [in, out] LONG64 volatile * Addend
-			);
+		return
+		Результат;
+	}
 
 
 
 
-			return
-			(uint64)Результат;
-		}
+	uint64
+	Декремент(uint64 volatile * readonly Переменная)
+	{
+		readonly
+		Фреймворк::LONG64
+		Результат =
+		Фреймворк::_InlineInterlockedAdd64
+		(
+			(Фреймворк::LONG64 volatile *)Переменная,		// [in, out] LONG64 volatile * Addend
+			(Фреймворк::LONG64)(-1)							// [in]      LONG64            Value
+		);
 
-	#endif
+
+
+
+		return
+		(uint64)Результат;
+	}
 
 
 
