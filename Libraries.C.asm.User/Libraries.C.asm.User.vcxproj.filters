@@ -7,7 +7,7 @@
     <Filter Include="Libraries\time.stamp.counter.amd64">
       <UniqueIdentifier>{b31d8bf0-bd73-4c4d-8d45-5f366ee53b63}</UniqueIdentifier>
     </Filter>
-	<Filter Include="Libraries\Замок.amd64">
+    <Filter Include="Libraries\Замок.amd64">
       <UniqueIdentifier>{9EB9DD83-6B2B-4F96-8B1D-9B55C4370D52}</UniqueIdentifier>
     </Filter>
     <Filter Include="Libraries\Строка.amd64">
@@ -102,6 +102,9 @@
     <ClCompile Include="Libraries\Замок.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
+    <ClCompile Include="Libraries\Семафор.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Libraries\time.stamp.counter.h">
@@ -191,6 +194,9 @@
     <ClInclude Include="Libraries\Замок.h">
       <Filter>Libraries</Filter>
     </ClInclude>
+    <ClInclude Include="Libraries\Семафор.h">
+      <Filter>Libraries</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <MASM Include="Libraries\time.stamp.counter.amd64\time.stamp.counter.amd64.asm">
@@ -202,7 +208,7 @@
     <MASM Include="Libraries\Строка.amd64\Memory_Search.asm">
       <Filter>Libraries\Строка.amd64</Filter>
     </MASM>
-	<MASM Include="Libraries\Замок.amd64\Locker_Lock.asm">
+    <MASM Include="Libraries\Замок.amd64\Locker_Lock.asm">
       <Filter>Libraries\Замок.amd64</Filter>
     </MASM>
   </ItemGroup>

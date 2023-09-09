@@ -41,6 +41,7 @@
     <ClCompile Include="Libraries\Sha256.cpp" />
     <ClCompile Include="Libraries\time.stamp.counter.cpp" />
     <ClCompile Include="Libraries\Исключение.cpp" />
+    <ClCompile Include="Libraries\Семафор.cpp" />
     <ClCompile Include="Libraries\Событие.cpp" />
     <ClCompile Include="Libraries\Сокет.cpp" />
     <ClCompile Include="Libraries\Строка.cpp" />
@@ -72,6 +73,7 @@
     <ClInclude Include="Libraries\Sha256.h" />
     <ClInclude Include="Libraries\time.stamp.counter.h" />
     <ClInclude Include="Libraries\Исключение.h" />
+    <ClInclude Include="Libraries\Семафор.h" />
     <ClInclude Include="Libraries\Событие.h" />
     <ClInclude Include="Libraries\Сокет.h" />
     <ClInclude Include="Libraries\Строка.h" />
