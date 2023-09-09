@@ -30,8 +30,6 @@
     <ClCompile Include="Libraries\Единственный_Экземпляр_Процесса.cpp" />
     <ClCompile Include="Libraries\Журнал.cpp" />
     <ClCompile Include="Libraries\Клавиша.cpp" />
-    <ClCompile Include="Libraries\Критическая_Секция.cpp" />
-    <ClCompile Include="Libraries\Мьютекс.cpp" />
     <ClCompile Include="Libraries\Окно.cpp" />
     <ClCompile Include="Libraries\Память.cpp" />
     <ClCompile Include="Libraries\Поток.cpp" />
@@ -62,8 +60,6 @@
     <ClInclude Include="Libraries\Единственный_Экземпляр_Процесса.h" />
     <ClInclude Include="Libraries\Журнал.h" />
     <ClInclude Include="Libraries\Клавиша.h" />
-    <ClInclude Include="Libraries\Критическая_Секция.h" />
-    <ClInclude Include="Libraries\Мьютекс.h" />
     <ClInclude Include="Libraries\Окно.h" />
     <ClInclude Include="Libraries\Память.h" />
     <ClInclude Include="Libraries\Поток.h" />

@@ -66,9 +66,6 @@
     <ClCompile Include="Libraries\Журнал.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
-    <ClCompile Include="Libraries\Мьютекс.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
     <ClCompile Include="Libraries\Окно.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
@@ -88,9 +85,6 @@
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Cpuid.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Критическая_Секция.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Генератор_Криптографически_Сильных_Случайных_Чисел.cpp">
@@ -158,9 +152,6 @@
     <ClInclude Include="Libraries\Журнал.h">
       <Filter>Libraries</Filter>
     </ClInclude>
-    <ClInclude Include="Libraries\Мьютекс.h">
-      <Filter>Libraries</Filter>
-    </ClInclude>
     <ClInclude Include="Libraries\Окно.h">
       <Filter>Libraries</Filter>
     </ClInclude>
@@ -180,9 +171,6 @@
       <Filter>Libraries</Filter>
     </ClInclude>
     <ClInclude Include="Libraries\Cpuid.h">
-      <Filter>Libraries</Filter>
-    </ClInclude>
-    <ClInclude Include="Libraries\Критическая_Секция.h">
       <Filter>Libraries</Filter>
     </ClInclude>
     <ClInclude Include="Libraries\Генератор_Криптографически_Сильных_Случайных_Чисел.h">
