@@ -208,4 +208,7 @@
       <Filter>Libraries\Cpuid.amd64</Filter>
     </None>
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="TODO.txt" />
+  </ItemGroup>
 </Project>
