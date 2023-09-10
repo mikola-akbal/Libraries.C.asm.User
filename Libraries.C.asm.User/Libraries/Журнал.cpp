@@ -101,7 +101,8 @@ namespace
 	/// <summary>
 	/// Маркер кодировки UTF-8
 	/// </summary>
-	namespace Маркер_Кодировки_Uni_8
+	namespace
+	Маркер_Кодировки_Uni_8
 	{
 		/// <summary>
 		/// Записывает в начало файла маркер кодировки UTF-8
@@ -233,7 +234,8 @@ namespace
 	/// <summary>
 	/// Старые записи
 	/// </summary>
-	namespace Старые_Записи
+	namespace
+	Старые_Записи
 	{
 		/// <summary>
 		/// Находит и возвращает указатель на первый байт символа UTF-8.
@@ -247,7 +249,11 @@ namespace
 		static
 		readonly
 		byte *
-		Найти_Границу_Символа_Uni_8(readonly byte * readonly Буфер_Uni_8, readonly uint32 Длина_В_Байтах)
+		Найти_Границу_Символа_Uni_8
+		(
+			readonly byte * readonly Буфер_Uni_8,
+			readonly uint32 Длина_В_Байтах
+		)
 		{
 			for (uint32 Индекс = 0; Индекс < Длина_В_Байтах; Индекс++)
 			{
@@ -383,7 +389,7 @@ namespace
 			try
 			{
 				Файл =
-				Файл::Открыть
+				::Файл::Открыть
 				(
 					Путь_Файла,																								// readonly uni_16_le * readonly Путь
 

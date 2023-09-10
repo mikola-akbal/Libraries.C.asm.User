@@ -117,9 +117,7 @@ proc
 Канал_Сообщений::Создать
 (
 	::Сокет * readonly Сокет,
-	readonly
-	uint
-	Длина_Заголовка
+	readonly uint Длина_Заголовка
 )
 {
 	if (Сокет == null)
@@ -302,11 +300,8 @@ proc
 proc
 Канал_Сообщений::Отправить
 (
-	readonly
-	byte * readonly Сообщение,
-	readonly
-	uint
-	Длина
+	readonly byte * readonly Сообщение,
+	readonly uint Длина
 )
 {
 	if (Сообщение == null)
@@ -496,9 +491,7 @@ proc
 Канал_Сообщений::Принять_Тело_Сообщения
 (
 	byte * readonly Буфер,
-	readonly
-	uint
-	Длина
+	readonly uint Длина
 )
 {
 	if (Буфер == null)
@@ -596,9 +589,7 @@ uint
 Канал_Сообщений::Принять
 (
 	byte * readonly Буфер,
-	readonly
-	uint
-	Длина
+	readonly uint Длина
 )
 {
 	if (Буфер == null)

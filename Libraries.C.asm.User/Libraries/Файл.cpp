@@ -100,21 +100,11 @@ proc
 Файл *
 Файл::Открыть
 (
-	readonly
-	uni_16_le *
-	readonly Путь,
-	readonly
-	uint32
-	Доступ,
-	readonly
-	uint32
-	Совместный_Доступ,
-	readonly
-	uint32
-	Способ_Открытия,
-	readonly
-	uint32
-	Флаги_И_Атрибуты
+	readonly uni_16_le * readonly Путь,
+	readonly uint32 Доступ,
+	readonly uint32 Совместный_Доступ,
+	readonly uint32 Способ_Открытия,
+	readonly uint32 Флаги_И_Атрибуты
 )
 {
 	if (Путь == null)
@@ -255,18 +245,10 @@ proc
 Файл *
 Файл::Открыть
 (
-	readonly
-	uni_16_le *
-	readonly Путь,
-	readonly
-	uint32
-	Доступ,
-	readonly
-	uint32
-	Совместный_Доступ,
-	readonly
-	uint32
-	Способ_Открытия
+	readonly uni_16_le * readonly Путь,
+	readonly uint32 Доступ,
+	readonly uint32 Совместный_Доступ,
+	readonly uint32 Способ_Открытия
 )
 {
 	return
@@ -496,11 +478,8 @@ uint64
 proc
 Файл::Установить_Позицию
 (
-	readonly
-	uint32
-	Отсчёт_Смещения,
-	readonly
-	int64 Смещение
+	readonly uint32 Отсчёт_Смещения,
+	readonly int64 Смещение
 )
 {
 	if (Описатель == Недействительный_Описатель)
@@ -629,9 +608,7 @@ uint32
 Файл::Прочитать_Длина_Uint32
 (
 	byte * readonly Буфер,
-	readonly
-	uint32
-	Длина
+	readonly uint32 Длина
 )
 {
 	if (Описатель == Недействительный_Описатель)
@@ -733,9 +710,7 @@ uint
 Файл::Прочитать
 (
 	byte * readonly Буфер,
-	readonly
-	uint
-	Длина
+	readonly uint Длина
 )
 {
 	if (Описатель == Недействительный_Описатель)
@@ -925,11 +900,8 @@ uint
 proc
 Файл::Записать_Длина_Uint32
 (
-	readonly
-	byte * readonly Буфер,
-	readonly
-	uint32
-	Длина
+	readonly byte * readonly Буфер,
+	readonly uint32 Длина
 )
 {
 	if (Описатель == Недействительный_Описатель)
@@ -1053,11 +1025,8 @@ proc
 proc
 Файл::Записать
 (
-	readonly
-	byte * readonly Буфер,
-	readonly
-	uint
-	Длина
+	readonly byte * readonly Буфер,
+	readonly uint Длина
 )
 {
 	if (Описатель == Недействительный_Описатель)
@@ -1513,12 +1482,8 @@ proc
 proc
 Файл::Переместить_Файл_Или_Папку_Вместе_С_Содержимым
 (
-	readonly
-	uni_16_le *
-	readonly Существующий_Путь,
-	readonly
-	uni_16_le *
-	readonly Новый_Путь
+	readonly uni_16_le * readonly Существующий_Путь,
+	readonly uni_16_le * readonly Новый_Путь
 )
 {
 	if (Существующий_Путь == null)
@@ -1745,11 +1710,8 @@ proc
 proc
 Файл::Найти
 (
-	readonly
-	uni_16_le *
-	Фильтр,
-	readonly
-	Обработчик_Найденного_Файла Обработчик_Найденного_Файла
+	readonly uni_16_le * Фильтр,
+	readonly Обработчик_Найденного_Файла Обработчик_Найденного_Файла
 )
 {
 	if (Фильтр == null)
@@ -2088,21 +2050,11 @@ proc
 proc
 Файл::Comm_Set_Timeouts
 (
-	readonly
-	uint32
-	read_interval,
-	readonly
-	uint32
-	read_total_multiplier,
-	readonly
-	uint32
-	read_total_readonlyant,
-	readonly
-	uint32
-	write_total_multiplier,
-	readonly
-	uint32
-	write_total_readonlyant
+	readonly uint32 read_interval,
+	readonly uint32 read_total_multiplier,
+	readonly uint32 read_total_readonlyant,
+	readonly uint32 write_total_multiplier,
+	readonly uint32 write_total_readonlyant
 )
 {
 	if (Описатель == Недействительный_Описатель)
@@ -2165,12 +2117,8 @@ proc
 proc
 Файл::Comm_Setup_Buffers
 (
-	readonly
-	uint32
-	input,
-	readonly
-	uint32
-	output
+	readonly uint32 input,
+	readonly uint32 output
 )
 {
 	if (Описатель == Недействительный_Описатель)

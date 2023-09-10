@@ -754,9 +754,9 @@ proc
 	Результат =
 	Фреймворк::connect
 	(
-		Описатель,													// [in] SOCKET         s
-		(readonly struct Фреймворк::sockaddr *)&Sockaddr_In,		// [in] const sockaddr *name
-		length(Sockaddr_In)											// [in] int            namelen
+		Описатель,													// [in] SOCKET           s
+		(readonly struct Фреймворк::sockaddr *)&Sockaddr_In,		// [in] const sockaddr * name
+		length(Sockaddr_In)											// [in] int              namelen
 	);
 
 
@@ -860,6 +860,7 @@ proc
 	}
 	else if (Результат == SOCKET_ERROR)
 	{
+		readonly
 		int
 		WSAGetLastError =
 		Фреймворк::WSAGetLastError();
@@ -1214,9 +1215,7 @@ uint
 Сокет::Принять
 (
 	byte * readonly Буфер,
-	readonly
-	uint
-	Длина
+	readonly uint Длина
 )
 {
 	if (Описатель == Недействительный_Описатель)
@@ -1298,7 +1297,7 @@ uint
 		Фреймворк::recv
 		(
 			Описатель,						// [in]  SOCKET s
-			(char *)(Буфер + Смещение),		// [out] char   *buf
+			(char *)(Буфер + Смещение),		// [out] char * buf
 			Длина_Сегмента,					// [in]  int    len
 			0								// [in]  int    flags
 		);
@@ -1553,16 +1552,10 @@ uint
 proc
 Сокет::Отправить
 (
-	readonly
-	uint32
-	Адрес,
-	readonly
-	uint16 Порт,
-	readonly
-	byte * readonly Датаграмма,
-	readonly
-	uint
-	Длина
+	readonly uint32 Адрес,
+	readonly uint16 Порт,
+	readonly byte * readonly Датаграмма,
+	readonly uint Длина
 )
 {
 	if (Описатель == Недействительный_Описатель)
@@ -1631,12 +1624,12 @@ proc
 	Результат =
 	Фреймворк::sendto
 	(
-		Описатель,													// [in] SOCKET         s
-		(readonly char *)Датаграмма,								// [in] const char     *buf
-		(int32)Длина,												// [in] int            len
-		0,															// [in] int            flags
-		(readonly struct Фреймворк::sockaddr *)&Sockaddr_In,		// [in] const sockaddr *to
-		length(Sockaddr_In)											// [in] int            tolen
+		Описатель,													// [in] SOCKET           s
+		(readonly char *)Датаграмма,								// [in] const char *     buf
+		(int32)Длина,												// [in] int              len
+		0,															// [in] int              flags
+		(readonly struct Фреймворк::sockaddr *)&Sockaddr_In,		// [in] const sockaddr * to
+		length(Sockaddr_In)											// [in] int              tolen
 	);
 
 
@@ -1739,13 +1732,10 @@ proc
 uint
 Сокет::Принять
 (
-	uint32
-	* readonly Адрес,
+	uint32 * readonly Адрес,
 	uint16 * readonly Порт,
 	byte * readonly Датаграмма,
-	readonly
-	uint
-	Длина
+	readonly uint Длина
 )
 {
 	if (Описатель == Недействительный_Описатель)
@@ -1813,12 +1803,12 @@ uint
 	Результат =
 	Фреймворк::recvfrom
 	(
-		Описатель,										// [in]                SOCKET   s
-		(char *)Датаграмма,								// [out]               char     *buf
-		(int32)Длина,									// [in]                int      len
-		0,												// [in]                int      flags
-		(struct Фреймворк::sockaddr *)&Sockaddr_In,		// [out]               sockaddr *from
-		&Длина_Sockaddr_In								// [in, out, optional] int      *fromlen
+		Описатель,										// [in]                SOCKET     s
+		(char *)Датаграмма,								// [out]               char *     buf
+		(int32)Длина,									// [in]                int        len
+		0,												// [in]                int        flags
+		(struct Фреймворк::sockaddr *)&Sockaddr_In,		// [out]               sockaddr * from
+		&Длина_Sockaddr_In								// [in, out, optional] int *      fromlen
 	);
 
 
@@ -2047,8 +2037,7 @@ uint
 proc
 Сокет::Получить_Локальный_Адрес_И_Порт
 (
-	uint32
-	* readonly Адрес,
+	uint32 * readonly Адрес,
 	uint16 * readonly Порт
 )
 {
@@ -2087,9 +2076,9 @@ proc
 	Результат =
 	Фреймворк::getsockname
 	(
-		Описатель,											// [in]      SOCKET   s
-		(struct Фреймворк::sockaddr *)&Sockaddr_In,			// [out]     sockaddr *name
-		&Длина_Sockaddr_In									// [in, out] int      *namelen
+		Описатель,											// [in]      SOCKET     s
+		(struct Фреймворк::sockaddr *)&Sockaddr_In,			// [out]     sockaddr * name
+		&Длина_Sockaddr_In									// [in, out] int *      namelen
 	);
 
 
@@ -2204,8 +2193,7 @@ proc
 proc
 Сокет::Получить_Удалённый_Адрес_И_Порт
 (
-	uint32
-	* readonly Адрес,
+	uint32 * readonly Адрес,
 	uint16 * readonly Порт
 )
 {
@@ -2246,7 +2234,7 @@ proc
 	(
 		Описатель,											// [in]      SOCKET     s
 		(struct Фреймворк::sockaddr *)&Sockaddr_In,			// [out]     sockaddr * name
-		&Длина_Sockaddr_In									// [in, out] int      * namelen
+		&Длина_Sockaddr_In									// [in, out] int *      namelen
 	);
 
 
@@ -2487,7 +2475,8 @@ proc
 namespace
 Строка
 {
-	namespace Преобразование
+	namespace
+	Преобразование
 	{
 		uint32
 		Строка_В_Адрес(readonly ascii8 * readonly Строка)
@@ -2522,9 +2511,9 @@ namespace
 			Результат =
 			Фреймворк::RtlIpv4StringToAddressA
 			(
-				Строка,													// [in]  PCSTR   S
-				TRUE,													// [in]  BOOLEAN Strict
-				&Указатель_На_Символ_Завершивший_Преобразование,		// [out] PCSTR * Terminator
+				Строка,													// [in]  PCSTR     S
+				TRUE,													// [in]  BOOLEAN   Strict
+				&Указатель_На_Символ_Завершивший_Преобразование,		// [out] PCSTR *   Terminator
 				&In_Addr												// [out] in_addr * Addr
 			);
 
@@ -2604,9 +2593,9 @@ namespace
 			Результат =
 			Фреймворк::RtlIpv4StringToAddressW
 			(
-				Строка,													// [in]  PCWSTR  S
-				TRUE,													// [in]  BOOLEAN Strict
-				&Указатель_На_Символ_Завершивший_Преобразование,		// [out] LPCWSTR *Terminator
+				Строка,													// [in]  PCWSTR    S
+				TRUE,													// [in]  BOOLEAN   Strict
+				&Указатель_На_Символ_Завершивший_Преобразование,		// [out] LPCWSTR * Terminator
 				&In_Addr												// [out] in_addr * Addr
 			);
 
@@ -2706,8 +2695,8 @@ namespace
 
 			Фреймворк::RtlIpv4AddressToStringA
 			(
-				&In_Addr,		// [in]  const in_addr *Addr
-				Буфер			// [out] PSTR          S
+				&In_Addr,		// [in]  const in_addr * Addr
+				Буфер			// [out] PSTR            S
 			);
 
 
@@ -2774,8 +2763,8 @@ namespace
 
 			Фреймворк::RtlIpv4AddressToStringW
 			(
-				&In_Addr,		// [in]  const in_addr *Addr
-				Буфер			// [out] PWSTR         S
+				&In_Addr,		// [in]  const in_addr * Addr
+				Буфер			// [out] PWSTR           S
 			);
 
 
