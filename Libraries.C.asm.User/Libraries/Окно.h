@@ -31,15 +31,15 @@ namespace
 Окно
 {
 	/// <summary>
-	/// Исключение окна
+	/// Исключение Окна
 	/// </summary>
 	class
-	Исключение_Окна : public Исключение
+	Исключение : public ::Исключение
 	{
 		public:
-		Исключение_Окна() : Исключение()
+		Исключение() : ::Исключение()
 		{
-			Имя_Типа = L"Исключение_Окна";
+			Имя_Типа = L"Окно::Исключение";
 		}
 	};
 
@@ -61,13 +61,17 @@ namespace
 
 
 
-	Фреймворк::HWND Создать_Окно(Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения, readonly uni_16_le * class_name, readonly uni_16_le * text, uint32 style);
+	Фреймворк::HWND
+	Создать_Окно(Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения, readonly uni_16_le * class_name, readonly uni_16_le * text, uint32 style);
 
-	Фреймворк::HWND Создать_Static(Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения, readonly Фреймворк::HWND parent, readonly uni_16_le * text);
+	Фреймворк::HWND
+	Создать_Static(Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения, readonly Фреймворк::HWND parent, readonly uni_16_le * text);
 
-	Фреймворк::HWND Создать_Button(Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения, readonly Фреймворк::HWND parent, readonly uni_16_le * text, readonly uint16 id);
+	Фреймворк::HWND
+	Создать_Button(Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения, readonly Фреймворк::HWND parent, readonly uni_16_le * text, readonly uint16 id);
 
-	Фреймворк::HWND Создать_Progress(Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения, readonly Фреймворк::HWND parent);
+	Фреймворк::HWND
+	Создать_Progress(Фреймворк::HINSTANCE Описатель_Экземпляра_Приложения, readonly Фреймворк::HWND parent);
 
 
 

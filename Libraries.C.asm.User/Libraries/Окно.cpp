@@ -56,14 +56,16 @@ namespace
 {
 	static
 	bool
-	Инициализировано = false;
+	Инициализировано =
+	false;
 
 
 
 
 	static
 	Фреймворк::HFONT
-	Стандартный_Шрифт = null;
+	Стандартный_Шрифт =
+	null;
 
 
 
@@ -99,25 +101,29 @@ namespace
 		Результат =
 		Фреймворк::InitCommonControlsEx(&Init_Common_Controls_Ex);
 
+
+
+
 		if (!Результат)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в InitCommonControlsEx()";
+			Исключение.Сообщение = L"Ошибка в InitCommonControlsEx()";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
 
 
-		Стандартный_Шрифт = Фреймворк::CreateFontW
+		Стандартный_Шрифт =
+		Фреймворк::CreateFontW
 		(
 			0,
 			0,
@@ -135,19 +141,22 @@ namespace
 			L"Courier New"
 		);
 
+
+
+
 		if (Стандартный_Шрифт == null)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в CreateFontW()";
+			Исключение.Сообщение = L"Ошибка в CreateFontW()";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
@@ -164,17 +173,17 @@ namespace
 	{
 		if (!Фреймворк::SetWindowPos(window, Фреймворк::HWND(0), x, y, 0, 0, SWP_NOOWNERZORDER | SWP_NOSIZE))
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SetWindowPos()";
+			Исключение.Сообщение = L"Ошибка в SetWindowPos()";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 	}
 
@@ -186,17 +195,17 @@ namespace
 	{
 		if (!Фреймворк::SetWindowPos(window, Фреймворк::HWND(0), 0, 0, width, height, SWP_NOOWNERZORDER | SWP_NOMOVE))
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SetWindowPos()";
+			Исключение.Сообщение = L"Ошибка в SetWindowPos()";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 	}
 
@@ -208,17 +217,17 @@ namespace
 	{
 		if (!Фреймворк::SetWindowPos(window, Фреймворк::HWND(0), x, y, width, height, SWP_NOOWNERZORDER))
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SetWindowPos()";
+			Исключение.Сообщение = L"Ошибка в SetWindowPos()";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 	}
 
@@ -232,32 +241,32 @@ namespace
 
 		if (screen == null)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в GetDesktopWindow()";
+			Исключение.Сообщение = L"Ошибка в GetDesktopWindow()";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 		if (!GetWindowRect(screen, rectangle))
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в GetWindowRect()";
+			Исключение.Сообщение = L"Ошибка в GetWindowRect()";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 	}
 
@@ -269,17 +278,17 @@ namespace
 	{
 		if (!GetClientRect(window, rectangle))
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в GetClientRect()";
+			Исключение.Сообщение = L"Ошибка в GetClientRect()";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 	}
 
@@ -291,17 +300,17 @@ namespace
 	{
 		if (!GetWindowRect(window, rectangle))
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в GetWindowRect()";
+			Исключение.Сообщение = L"Ошибка в GetWindowRect()";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 	}
 
@@ -346,28 +355,34 @@ namespace
 
 
 
-		Фреймворк::HWND result = CreateWindowExW(0, L"STATIC", text, WS_CHILD, 0, 0, 0, 0, parent, nullptr, Описатель_Экземпляра_Приложения, nullptr);
+		readonly
+		Фреймворк::HWND
+		Результат =
+		CreateWindowExW(0, L"STATIC", text, WS_CHILD, 0, 0, 0, 0, parent, nullptr, Описатель_Экземпляра_Приложения, nullptr);
 
-		if (!result)
+
+
+
+		if (!Результат)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в CreateWindowExW()";
+			Исключение.Сообщение = L"Ошибка в CreateWindowExW()";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
 
 
 		return
-		result;
+		Результат;
 	}
 
 
@@ -381,28 +396,34 @@ namespace
 
 
 
-		Фреймворк::HWND result = Фреймворк::CreateWindowExW(0, L"BUTTON", text, WS_CHILD | BS_FLAT, 0, 0, 0, 0, parent, (Фреймворк::HMENU)id, Описатель_Экземпляра_Приложения, nullptr);
+		readonly
+		Фреймворк::HWND
+		Результат =
+		Фреймворк::CreateWindowExW(0, L"BUTTON", text, WS_CHILD | BS_FLAT, 0, 0, 0, 0, parent, (Фреймворк::HMENU)id, Описатель_Экземпляра_Приложения, nullptr);
 
-		if (!result)
+
+
+
+		if (!Результат)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в CreateWindowExW()";
+			Исключение.Сообщение = L"Ошибка в CreateWindowExW()";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
 
 
 		return
-		result;
+		Результат;
 	}
 
 
@@ -416,28 +437,34 @@ namespace
 
 
 
-		Фреймворк::HWND result = CreateWindowExW(0, PROGRESS_CLASS, L"", WS_CHILD, 0, 0, 0, 0, parent, nullptr, Описатель_Экземпляра_Приложения, nullptr);
+		readonly
+		Фреймворк::HWND
+		Результат =
+		CreateWindowExW(0, PROGRESS_CLASS, L"", WS_CHILD, 0, 0, 0, 0, parent, nullptr, Описатель_Экземпляра_Приложения, nullptr);
 
-		if (!result)
+
+
+
+		if (!Результат)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в CreateWindowExW()";
+			Исключение.Сообщение = L"Ошибка в CreateWindowExW()";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
 
 
 		return
-		result;
+		Результат;
 	}
 
 
@@ -451,7 +478,10 @@ namespace
 
 
 
-		Фреймворк::HWND result = CreateWindowExW
+		readonly
+		Фреймворк::HWND
+		Результат =
+		CreateWindowExW
 		(
 			0,
 			class_name,
@@ -467,26 +497,29 @@ namespace
 			nullptr
 		);
 
-		if (!result)
+
+
+
+		if (!Результат)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в CreateWindowExW()";
+			Исключение.Сообщение = L"Ошибка в CreateWindowExW()";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
 
 
 		return
-		result;
+		Результат;
 	}
 
 
@@ -528,17 +561,17 @@ namespace
 
 
 
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в EnumChildWindows()";
+			Исключение.Сообщение = L"Ошибка в EnumChildWindows()";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 	}
 
@@ -552,17 +585,17 @@ namespace
 
 		if (!UpdateWindow(window))
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в UpdateWindow()";
+			Исключение.Сообщение = L"Ошибка в UpdateWindow()";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 	}
 
@@ -572,8 +605,22 @@ namespace
 	bool
 	Закрыть(Фреймворк::HWND window)
 	{
-		Фреймворк::LRESULT result = Фреймворк::SendMessageW(window, WM_CLOSE, 0, 0);
-		if(!result) return true;
+		readonly
+		Фреймворк::LRESULT
+		Результат =
+		Фреймворк::SendMessageW(window, WM_CLOSE, 0, 0);
+
+
+
+
+		if (!Результат)
+		{
+			return true;
+		}
+
+
+
+
 		return
 		false;
 	}
@@ -595,41 +642,51 @@ namespace
 	proc
 	combo_box_add(Фреймворк::HWND combo_box, readonly uni_16_le * string, readonly uint32 value)
 	{
-		Фреймворк::LRESULT index = Фреймворк::SendMessageW(combo_box, CB_ADDSTRING, 0, (Фреймворк::LPARAM)string);
+		Фреймворк::LRESULT
+		index =
+		Фреймворк::SendMessageW(combo_box, CB_ADDSTRING, 0, (Фреймворк::LPARAM)string);
+
+
+
 
 		if (index == CB_ERR)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_ADDSTRING)";
+			Исключение.Сообщение = L"Ошибка в SendMessageW(CB_ADDSTRING)";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
 
 
-		Фреймворк::LRESULT result = Фреймворк::SendMessageW(combo_box, CB_SETITEMDATA, (Фреймворк::WPARAM)index, (Фреймворк::LPARAM)value);
+		Фреймворк::LRESULT
+		Результат =
+		Фреймворк::SendMessageW(combo_box, CB_SETITEMDATA, (Фреймворк::WPARAM)index, (Фреймворк::LPARAM)value);
 
-		if (result == CB_ERR)
+
+
+
+		if (Результат == CB_ERR)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_SETITEMDATA)";
+			Исключение.Сообщение = L"Ошибка в SendMessageW(CB_SETITEMDATA)";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 	}
 
@@ -639,28 +696,33 @@ namespace
 	uint32
 	combo_box_count(Фреймворк::HWND combo_box)
 	{
-		Фреймворк::LRESULT result = Фреймворк::SendMessageW(combo_box, CB_GETCOUNT, 0, 0);
+		Фреймворк::LRESULT
+		Результат =
+		Фреймворк::SendMessageW(combo_box, CB_GETCOUNT, 0, 0);
 
-		if (result == CB_ERR)
+
+
+
+		if (Результат == CB_ERR)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_GETCOUNT)";
+			Исключение.Сообщение = L"Ошибка в SendMessageW(CB_GETCOUNT)";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
 
 
 		return
-		(uint32)result;
+		(uint32)Результат;
 	}
 
 
@@ -670,28 +732,28 @@ namespace
 	uint32
 	combo_box_get_value(Фреймворк::HWND combo_box, readonly uint32 index)
 	{
-		Фреймворк::LRESULT result = Фреймворк::SendMessageW(combo_box, CB_GETITEMDATA, (Фреймворк::WPARAM)index, 0);
+		Фреймворк::LRESULT Результат = Фреймворк::SendMessageW(combo_box, CB_GETITEMDATA, (Фреймворк::WPARAM)index, 0);
 
-		if (result == CB_ERR)
+		if (Результат == CB_ERR)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_GETITEMDATA)";
+			Исключение.Сообщение = L"Ошибка в SendMessageW(CB_GETITEMDATA)";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
 
 
 		return
-		(uint32)result;
+		(uint32)Результат;
 	}
 
 
@@ -742,15 +804,15 @@ namespace
 	{
 		if (string_buffer_length == 0)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"string_buffer_length == 0";
+			Исключение.Сообщение = L"string_buffer_length == 0";
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
@@ -768,54 +830,59 @@ namespace
 
 
 
-		Фреймворк::LRESULT result = Фреймворк::SendMessageW(combo_box, CB_GETLBTEXTLEN, (Фреймворк::WPARAM)index, 0);
+		Фреймворк::LRESULT
+		Результат =
+		Фреймворк::SendMessageW(combo_box, CB_GETLBTEXTLEN, (Фреймворк::WPARAM)index, 0);
 
-		if (result == CB_ERR)
+
+
+
+		if (Результат == CB_ERR)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_GETLBTEXTLEN)";
+			Исключение.Сообщение = L"Ошибка в SendMessageW(CB_GETLBTEXTLEN)";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
-		if (string_buffer_length < (uint)(result + 1))
+		if (string_buffer_length < (uint)(Результат + 1))
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"String buffer is not enough";
+			Исключение.Сообщение = L"String buffer is not enough";
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
 
 
-		result = Фреймворк::SendMessageW(combo_box, CB_GETLBTEXT, (Фреймворк::WPARAM)index, (Фреймворк::LPARAM)string);
+		Результат = Фреймворк::SendMessageW(combo_box, CB_GETLBTEXT, (Фреймворк::WPARAM)index, (Фреймворк::LPARAM)string);
 
-		if (result == CB_ERR)
+		if (Результат == CB_ERR)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_GETLBTEXT)";
+			Исключение.Сообщение = L"Ошибка в SendMessageW(CB_GETLBTEXT)";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
@@ -834,17 +901,17 @@ namespace
 
 		if (index == CB_ERR)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_FINDSTRINGEXACT)";
+			Исключение.Сообщение = L"Ошибка в SendMessageW(CB_FINDSTRINGEXACT)";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
@@ -869,21 +936,21 @@ namespace
 	proc
 	combo_box_set_current_index(Фреймворк::HWND combo_box, readonly int32 index)
 	{
-		Фреймворк::LRESULT result = Фреймворк::SendMessageW(combo_box, CB_SETCURSEL, (Фреймворк::WPARAM)index, 0);
+		Фреймворк::LRESULT Результат = Фреймворк::SendMessageW(combo_box, CB_SETCURSEL, (Фреймворк::WPARAM)index, 0);
 
-		if (result == CB_ERR)
+		if (Результат == CB_ERR)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_SETCURSEL)";
+			Исключение.Сообщение = L"Ошибка в SendMessageW(CB_SETCURSEL)";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 	}
 
@@ -901,21 +968,21 @@ namespace
 
 			if (current_value == value)
 			{
-				Фреймворк::LRESULT result = Фреймворк::SendMessageW(combo_box, CB_DELETESTRING, (Фреймворк::WPARAM)index, 0);
+				Фреймворк::LRESULT Результат = Фреймворк::SendMessageW(combo_box, CB_DELETESTRING, (Фреймворк::WPARAM)index, 0);
 
-				if (result == CB_ERR)
+				if (Результат == CB_ERR)
 				{
-					Исключение_Окна Исключение_Окна;
+					Окно::Исключение Исключение;
 
-					Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(CB_DELETESTRING)";
+					Исключение.Сообщение = L"Ошибка в SendMessageW(CB_DELETESTRING)";
 
-					Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+					Исключение.GetLastError = Фреймворк::GetLastError();
 
-					Исключение_Окна.Файл = __FILEW__;
+					Исключение.Файл = __FILEW__;
 
-					Исключение_Окна.Номер_Строки = __LINE__;
+					Исключение.Номер_Строки = __LINE__;
 
-					throw Исключение_Окна;
+					throw Исключение;
 				}
 
 
@@ -945,37 +1012,37 @@ namespace
 
 		if (index == LB_ERR || index == LB_ERRSPACE)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_ADDSTRING)";
+			Исключение.Сообщение = L"Ошибка в SendMessageW(LB_ADDSTRING)";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
 
 
-		Фреймворк::LRESULT result = Фреймворк::SendMessageW(list_box, LB_SETITEMDATA, (Фреймворк::WPARAM)index, (Фреймворк::LPARAM)value);
+		Фреймворк::LRESULT Результат = Фреймворк::SendMessageW(list_box, LB_SETITEMDATA, (Фреймворк::WPARAM)index, (Фреймворк::LPARAM)value);
 
-		if (result == LB_ERR)
+		if (Результат == LB_ERR)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_SETITEMDATA)";
+			Исключение.Сообщение = L"Ошибка в SendMessageW(LB_SETITEMDATA)";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 	}
 
@@ -985,21 +1052,21 @@ namespace
 	proc
 	list_box_remove_index(Фреймворк::HWND list_box, readonly uint32 index)
 	{
-		Фреймворк::LRESULT result = Фреймворк::SendMessageW(list_box, LB_DELETESTRING, (Фреймворк::WPARAM)index, 0);
+		Фреймворк::LRESULT Результат = Фреймворк::SendMessageW(list_box, LB_DELETESTRING, (Фреймворк::WPARAM)index, 0);
 
-		if (result == LB_ERR)
+		if (Результат == LB_ERR)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_DELETESTRING)";
+			Исключение.Сообщение = L"Ошибка в SendMessageW(LB_DELETESTRING)";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 	}
 
@@ -1019,21 +1086,21 @@ namespace
 	proc
 	list_box_set_current_index(Фреймворк::HWND list_box, readonly int32 index)
 	{
-		Фреймворк::LRESULT result = Фреймворк::SendMessageW(list_box, LB_SETCURSEL, (Фреймворк::WPARAM)index, 0);
+		Фреймворк::LRESULT Результат = Фреймворк::SendMessageW(list_box, LB_SETCURSEL, (Фреймворк::WPARAM)index, 0);
 
-		if (result == LB_ERR)
+		if (Результат == LB_ERR)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_SETCURSEL)";
+			Исключение.Сообщение = L"Ошибка в SendMessageW(LB_SETCURSEL)";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 	}
 
@@ -1044,28 +1111,28 @@ namespace
 	uint32
 	list_box_get_value(Фреймворк::HWND list_box, readonly uint32 index)
 	{
-		Фреймворк::LRESULT result = Фреймворк::SendMessageW(list_box, LB_GETITEMDATA, (Фреймворк::WPARAM)index, 0);
+		Фреймворк::LRESULT Результат = Фреймворк::SendMessageW(list_box, LB_GETITEMDATA, (Фреймворк::WPARAM)index, 0);
 
-		if (result == LB_ERR)
+		if (Результат == LB_ERR)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_GETITEMDATA)";
+			Исключение.Сообщение = L"Ошибка в SendMessageW(LB_GETITEMDATA)";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
 
 
 		return
-		(uint32)result;
+		(uint32)Результат;
 	}
 
 
@@ -1100,59 +1167,59 @@ namespace
 
 
 
-		Фреймворк::LRESULT result = Фреймворк::SendMessageW(list_box, LB_GETTEXTLEN, (Фреймворк::WPARAM)index, 0);
+		Фреймворк::LRESULT Результат = Фреймворк::SendMessageW(list_box, LB_GETTEXTLEN, (Фреймворк::WPARAM)index, 0);
 
-		if (result == LB_ERR)
+		if (Результат == LB_ERR)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_GETTEXTLEN)";
+			Исключение.Сообщение = L"Ошибка в SendMessageW(LB_GETTEXTLEN)";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
 
 
-		if (string_buffer_length < (uint)(result + 1))
+		if (string_buffer_length < (uint)(Результат + 1))
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"String buffer is not enough";
+			Исключение.Сообщение = L"String buffer is not enough";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
 
 
-		result = Фреймворк::SendMessageW(list_box, LB_GETTEXT, (Фреймворк::WPARAM)index, (Фреймворк::LPARAM)string);
+		Результат = Фреймворк::SendMessageW(list_box, LB_GETTEXT, (Фреймворк::WPARAM)index, (Фреймворк::LPARAM)string);
 
-		if (result == LB_ERR)
+		if (Результат == LB_ERR)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_GETTEXT)";
+			Исключение.Сообщение = L"Ошибка в SendMessageW(LB_GETTEXT)";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
@@ -1170,28 +1237,28 @@ namespace
 	uint32
 	list_box_count(Фреймворк::HWND list_box)
 	{
-		Фреймворк::LRESULT result = Фреймворк::SendMessageW(list_box, LB_GETCOUNT, 0, 0);
+		Фреймворк::LRESULT Результат = Фреймворк::SendMessageW(list_box, LB_GETCOUNT, 0, 0);
 
-		if (result == LB_ERR)
+		if (Результат == LB_ERR)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(LB_GETCOUNT)";
+			Исключение.Сообщение = L"Ошибка в SendMessageW(LB_GETCOUNT)";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
 
 
 		return
-		(uint32)result;
+		(uint32)Результат;
 	}
 
 
@@ -1202,15 +1269,15 @@ namespace
 	{
 		if (buffer_length == 0)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"buffer_length == 0";
+			Исключение.Сообщение = L"buffer_length == 0";
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
@@ -1222,19 +1289,19 @@ namespace
 
 		if (Результат < 0)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(WM_GETTEXT)";
+			Исключение.Сообщение = L"Ошибка в SendMessageW(WM_GETTEXT)";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Параметры_Uint[0] = Результат;
+			Исключение.Параметры_Uint[0] = Результат;
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
@@ -1249,9 +1316,15 @@ namespace
 	proc
 	Установить_Текст(readonly Фреймворк::HWND window, readonly uni_16_le * readonly string)
 	{
-		Фреймворк::LRESULT result = Фреймворк::SendMessageW(window, WM_SETTEXT, 0, (Фреймворк::LPARAM)string);
+		readonly
+		Фреймворк::LRESULT
+		Результат =
+		Фреймворк::SendMessageW(window, WM_SETTEXT, 0, (Фреймворк::LPARAM)string);
 
-		if (result == TRUE)
+
+
+
+		if (Результат == TRUE)
 		{
 			return;
 		}
@@ -1259,17 +1332,17 @@ namespace
 
 
 
-		Исключение_Окна Исключение_Окна;
+		Окно::Исключение Исключение;
 
-		Исключение_Окна.Сообщение = L"Ошибка в SendMessageW(WM_SETTEXT)";
+		Исключение.Сообщение = L"Ошибка в SendMessageW(WM_SETTEXT)";
 
-		Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+		Исключение.GetLastError = Фреймворк::GetLastError();
 
-		Исключение_Окна.Файл = __FILEW__;
+		Исключение.Файл = __FILEW__;
 
-		Исключение_Окна.Номер_Строки = __LINE__;
+		Исключение.Номер_Строки = __LINE__;
 
-		throw Исключение_Окна;
+		throw Исключение;
 	}
 
 
@@ -1296,6 +1369,7 @@ namespace
 	proc
 	Установить_Текст_Элемента_Диалога(Фреймворк::HWND Описатель_Диалога, int id, readonly uni_16_le * string)
 	{
+		readonly
 		Фреймворк::BOOL
 		Результат =
 		Фреймворк::SetDlgItemTextW
@@ -1305,19 +1379,22 @@ namespace
 			string					// [in] LPCSTR lpString
 		);
 
+
+
+
 		if (!Результат)
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в SetDlgItemTextW()";
+			Исключение.Сообщение = L"Ошибка в SetDlgItemTextW()";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 	}
 }
@@ -1992,7 +2069,7 @@ namespace
 	{
 		if (Буфер == null)
 		{
-			Исключение Исключение;
+			Окно::Исключение Исключение;
 
 			Исключение.Сообщение = L"Буфер == null";
 
@@ -2005,7 +2082,7 @@ namespace
 
 		if (Длина_Буфера_В_Символах == 0)
 		{
-			Исключение Исключение;
+			Окно::Исключение Исключение;
 
 			Исключение.Сообщение = L"Длина_Буфера_В_Символах == 0";
 
@@ -2383,7 +2460,7 @@ namespace
 	{
 		if (Буфер == null)
 		{
-			Исключение Исключение;
+			Окно::Исключение Исключение;
 
 			Исключение.Сообщение = L"Буфер == null";
 
@@ -2396,7 +2473,7 @@ namespace
 
 		if (Длина_Буфера_В_Символах == 0)
 		{
-			Исключение Исключение;
+			Окно::Исключение Исключение;
 
 			Исключение.Сообщение = L"Длина_Буфера_В_Символах == 0";
 
@@ -2986,17 +3063,17 @@ namespace
 
 		if (!Фреймворк::GetWindowPlacement(window, &Структура))
 		{
-			Исключение_Окна Исключение_Окна;
+			Окно::Исключение Исключение;
 
-			Исключение_Окна.Сообщение = L"Ошибка в GetWindowPlacement()";
+			Исключение.Сообщение = L"Ошибка в GetWindowPlacement()";
 
-			Исключение_Окна.GetLastError = Фреймворк::GetLastError();
+			Исключение.GetLastError = Фреймворк::GetLastError();
 
-			Исключение_Окна.Файл = __FILEW__;
+			Исключение.Файл = __FILEW__;
 
-			Исключение_Окна.Номер_Строки = __LINE__;
+			Исключение.Номер_Строки = __LINE__;
 
-			throw Исключение_Окна;
+			throw Исключение;
 		}
 
 
