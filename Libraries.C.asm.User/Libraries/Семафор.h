@@ -10,7 +10,7 @@
 
 
 /// <summary>
-/// Безымянный Семафор Windows
+/// Семафор
 /// </summary>
 namespace
 Семафор

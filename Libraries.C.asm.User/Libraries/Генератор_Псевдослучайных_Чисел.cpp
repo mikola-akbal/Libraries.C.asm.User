@@ -37,7 +37,8 @@
 
 
 
-namespace Генератор_Псевдослучайных_Чисел
+namespace
+Генератор_Псевдослучайных_Чисел
 {
 	static
 	proc
@@ -95,7 +96,8 @@ namespace Генератор_Псевдослучайных_Чисел
 
 		if (Результат == 0)
 		{
-			return Псевдослучайный_Uint32;
+			return
+			Псевдослучайный_Uint32;
 		}
 		else
 		{
@@ -213,7 +215,8 @@ namespace Генератор_Псевдослучайных_Чисел
 
 
 
-		return Uint64;
+		return
+		Uint64;
 	}
 
 
@@ -236,7 +239,8 @@ namespace Генератор_Псевдослучайных_Чисел
 
 
 
-		return Int64;
+		return
+		Int64;
 	}
 
 
@@ -259,7 +263,8 @@ namespace Генератор_Псевдослучайных_Чисел
 
 
 
-		return Uint32;
+		return
+		Uint32;
 	}
 
 
@@ -282,7 +287,8 @@ namespace Генератор_Псевдослучайных_Чисел
 
 
 
-		return Int32;
+		return
+		Int32;
 	}
 
 
@@ -305,7 +311,8 @@ namespace Генератор_Псевдослучайных_Чисел
 
 
 
-		return Uint16;
+		return
+		Uint16;
 	}
 
 
@@ -328,7 +335,8 @@ namespace Генератор_Псевдослучайных_Чисел
 
 
 
-		return Int16;
+		return
+		Int16;
 	}
 
 
@@ -351,7 +359,8 @@ namespace Генератор_Псевдослучайных_Чисел
 
 
 
-		return Uint8;
+		return
+		Uint8;
 	}
 
 
@@ -374,7 +383,8 @@ namespace Генератор_Псевдослучайных_Чисел
 
 
 
-		return Int8;
+		return
+		Int8;
 	}
 
 
@@ -397,7 +407,8 @@ namespace Генератор_Псевдослучайных_Чисел
 
 
 
-		return Uint;
+		return
+		Uint;
 	}
 
 
@@ -420,6 +431,7 @@ namespace Генератор_Псевдослучайных_Чисел
 
 
 
-		return Sint;
+		return
+		Sint;
 	}
 }

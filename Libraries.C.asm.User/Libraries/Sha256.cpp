@@ -50,7 +50,8 @@
 
 
 
-namespace Sha256
+namespace
+Sha256
 {
 	proc
 	Вычислить_Хэш

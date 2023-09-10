@@ -366,7 +366,8 @@ typedef double real64;
 	/// 
 	/// C/C++ не позволяет определить тип с именем int.
 	/// </remarks>
-	typedef int64 sint;
+	typedef
+	int64 sint;
 
 
 
@@ -376,7 +377,8 @@ typedef double real64;
 	/// 
 	/// Для данного процессора - 64 бита.
 	/// </summary>
-	typedef uint64 uint;
+	typedef
+	uint64 uint;
 
 
 
@@ -399,7 +401,8 @@ typedef double real64;
 	/// 
 	/// C/C++ не позволяет определить тип с именем int.
 	/// </remarks>
-	typedef int32 sint;
+	typedef
+	int32 sint;
 
 
 
@@ -409,7 +412,8 @@ typedef double real64;
 	/// 
 	/// Для данного процессора - 32 бита.
 	/// </summary>
-	typedef uint32 uint;
+	typedef
+	uint32 uint;
 
 
 

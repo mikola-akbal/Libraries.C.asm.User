@@ -51,7 +51,8 @@ namespace
 
 
 
-namespace Окно
+namespace
+Окно
 {
 	static
 	bool
@@ -365,7 +366,8 @@ namespace Окно
 
 
 
-		return result;
+		return
+		result;
 	}
 
 
@@ -399,7 +401,8 @@ namespace Окно
 
 
 
-		return result;
+		return
+		result;
 	}
 
 
@@ -433,7 +436,8 @@ namespace Окно
 
 
 
-		return result;
+		return
+		result;
 	}
 
 
@@ -481,7 +485,8 @@ namespace Окно
 
 
 
-		return result;
+		return
+		result;
 	}
 
 
@@ -497,7 +502,8 @@ namespace Окно
 			Фреймворк::SendMessageW(child, WM_SETFONT, (Фреймворк::WPARAM)Стандартный_Шрифт, TRUE);
 		}
 
-		return TRUE;
+		return
+		TRUE;
 	}
 
 
@@ -568,7 +574,8 @@ namespace Окно
 	{
 		Фреймворк::LRESULT result = Фреймворк::SendMessageW(window, WM_CLOSE, 0, 0);
 		if(!result) return true;
-		return false;
+		return
+		false;
 	}
 
 
@@ -578,7 +585,8 @@ namespace Окно
 	combo_box_clear(Фреймворк::HWND combo_box)
 	{
 		Фреймворк::SendMessageW(combo_box, CB_RESETCONTENT, 0, 0);
-		return true;
+		return
+		true;
 	}
 
 
@@ -651,7 +659,8 @@ namespace Окно
 
 
 
-		return (uint32)result;
+		return
+		(uint32)result;
 	}
 
 
@@ -681,7 +690,8 @@ namespace Окно
 
 
 
-		return (uint32)result;
+		return
+		(uint32)result;
 	}
 
 
@@ -699,7 +709,8 @@ namespace Окно
 
 		*value = combo_box_get_value(combo_box, index);
 
-		return true;
+		return
+		true;
 	}
 
 
@@ -848,7 +859,8 @@ namespace Окно
 	int32
 	combo_box_get_current_index(Фреймворк::HWND combo_box)
 	{
-		return (int32)Фреймворк::SendMessageW(combo_box, CB_GETCURSEL, 0, 0);
+		return
+		(int32)Фреймворк::SendMessageW(combo_box, CB_GETCURSEL, 0, 0);
 	}
 
 
@@ -997,7 +1009,8 @@ namespace Окно
 	int32
 	list_box_get_current_index(Фреймворк::HWND list_box)
 	{
-		return (int32)Фреймворк::SendMessageW(list_box, LB_GETCURSEL, 0, 0);
+		return
+		(int32)Фреймворк::SendMessageW(list_box, LB_GETCURSEL, 0, 0);
 	}
 
 
@@ -1051,7 +1064,8 @@ namespace Окно
 
 
 
-		return (uint32)result;
+		return
+		(uint32)result;
 	}
 
 
@@ -1069,7 +1083,8 @@ namespace Окно
 
 		*value = list_box_get_value(list_box, index);
 
-		return true;
+		return
+		true;
 	}
 
 
@@ -1145,7 +1160,8 @@ namespace Окно
 
 		string[string_buffer_length - 1] = 0;
 
-		return true;
+		return
+		true;
 	}
 
 
@@ -1174,7 +1190,8 @@ namespace Окно
 
 
 
-		return (uint32)result;
+		return
+		(uint32)result;
 	}
 
 
@@ -1279,7 +1296,9 @@ namespace Окно
 	proc
 	Установить_Текст_Элемента_Диалога(Фреймворк::HWND Описатель_Диалога, int id, readonly uni_16_le * string)
 	{
-		Фреймворк::BOOL Результат = Фреймворк::SetDlgItemTextW
+		Фреймворк::BOOL
+		Результат =
+		Фреймворк::SetDlgItemTextW
 		(
 			Описатель_Диалога,		// [in] HWND   hDlg
 			id,						// [in] int    nIDDlgItem
@@ -1306,7 +1325,8 @@ namespace Окно
 
 
 
-namespace Журнал
+namespace
+Журнал
 {
 	static
 	readonly
@@ -2940,7 +2960,8 @@ namespace Журнал
 
 
 
-namespace Окно
+namespace
+Окно
 {
 	/// <remarks>
 	/// Функция помещена в конец по той причине, что отменяет определение макроса length -
@@ -2992,6 +3013,7 @@ namespace Окно
 
 
 
-		return true;
+		return
+		true;
 	}
 }

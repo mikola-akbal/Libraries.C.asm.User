@@ -35,7 +35,8 @@ readonly
 generic *
 Файл::operator new(readonly uint Длина_В_Байтах)
 {
-	return Память::Выделить(Длина_В_Байтах);
+	return
+	Память::Выделить(Длина_В_Байтах);
 }
 
 
@@ -227,7 +228,8 @@ proc
 
 
 
-		return Файл;
+		return
+		Файл;
 	}
 	catch (...)
 	{
@@ -388,7 +390,8 @@ uint64
 
 
 
-	return Длина;
+	return
+	Длина;
 }
 
 
@@ -458,7 +461,8 @@ uint64
 
 
 
-		return Длина;
+		return
+		Длина;
 	}
 	catch (...)
 	{
@@ -641,7 +645,8 @@ uint32
 
 	if (Длина == 0)
 	{
-		return 0;
+		return
+		0;
 	}
 
 
@@ -694,7 +699,8 @@ uint32
 
 
 
-	return Количество_Прочитанных_Байт;
+	return
+	Количество_Прочитанных_Байт;
 }
 
 
@@ -741,7 +747,8 @@ uint
 
 	if (Длина == 0)
 	{
-		return 0;
+		return
+		0;
 	}
 
 
@@ -883,7 +890,8 @@ uint
 
 
 
-	return Смещение;
+	return
+	Смещение;
 }
 
 
@@ -1196,7 +1204,8 @@ bool
 		}
 		catch (readonly Файл_Не_Существует &)
 		{
-			return false;
+			return
+			false;
 		}
 
 
@@ -1251,13 +1260,15 @@ bool
 		{
 			// Не существует - это не файл, а папка
 
-			return false;
+			return
+			false;
 		}
 		else
 		{
 			// Файл существует
 
-			return true;
+			return
+			true;
 		}
 	}
 	catch (...)
@@ -1326,7 +1337,8 @@ bool
 		}
 		catch (readonly Файл_Не_Существует &)
 		{
-			return false;
+			return
+			false;
 		}
 
 
@@ -1381,13 +1393,15 @@ bool
 		{
 			// Папка существует
 
-			return true;
+			return
+			true;
 		}
 		else
 		{
 			// Папка не существует - это не папка, а файл
 
-			return false;
+			return
+			false;
 		}
 	}
 	catch (...)

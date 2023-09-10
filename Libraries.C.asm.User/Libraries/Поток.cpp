@@ -21,7 +21,8 @@
 
 
 
-namespace Поток
+namespace
+Поток
 {
 	proc
 	Сон(readonly uint32 Миллисекунды)
@@ -42,7 +43,11 @@ namespace Поток
 
 
 	Описатель_Потока
-	Создать(readonly Функция_Потока Функция_Потока, generic * readonly Аргумент)
+	Создать
+	(
+		readonly Функция_Потока Функция_Потока,
+		generic * readonly Аргумент
+	)
 	{
 		readonly
 		Описатель_Потока
@@ -56,6 +61,9 @@ namespace Поток
 			0,
 			null
 		);
+
+
+
 
 		if (Описатель == null)
 		{
@@ -75,7 +83,8 @@ namespace Поток
 
 
 
-		return Описатель;
+		return
+		Описатель;
 	}
 
 
@@ -84,7 +93,9 @@ namespace Поток
 	proc
 	Освободить(readonly Описатель_Потока Описатель_Потока)
 	{
-		Фреймворк::BOOL Результат = Фреймворк::CloseHandle(Описатель_Потока);
+		Фреймворк::BOOL
+		Результат =
+		Фреймворк::CloseHandle(Описатель_Потока);
 
 		if (!Результат)
 		{
@@ -115,9 +126,16 @@ namespace Поток
 
 
 	bool
-	Ожидать_Завершение(readonly Описатель_Потока Описатель_Потока, readonly uint32 Миллисекунды)
+	Ожидать_Завершение
+	(
+		readonly Описатель_Потока Описатель_Потока,
+		readonly uint32 Миллисекунды
+	)
 	{
-		Фреймворк::DWORD result = Фреймворк::WaitForSingleObject
+		readonly
+		Фреймворк::DWORD
+		Результат =
+		Фреймворк::WaitForSingleObject
 		(
 			Описатель_Потока,
 			Миллисекунды
@@ -126,17 +144,19 @@ namespace Поток
 
 
 
-		if (result == WAIT_OBJECT_0_)
+		if (Результат == WAIT_OBJECT_0_)
 		{
-			return true;
+			return
+			true;
 		}
 
 
 
 
-		if (result == WAIT_TIMEOUT)
+		if (Результат == WAIT_TIMEOUT)
 		{
-			return false;
+			return
+			false;
 		}
 
 
@@ -165,11 +185,17 @@ namespace Поток
 	proc
 	Установить_Приоритет(readonly int32 Приоритет)
 	{
-		Фреймворк::BOOL Результат = Фреймворк::SetThreadPriority
+		readonly
+		Фреймворк::BOOL
+		Результат =
+		Фреймворк::SetThreadPriority
 		(
 			Фреймворк::GetCurrentThread(),
 			Приоритет
 		);
+
+
+
 
 		if (!Результат)
 		{
@@ -195,6 +221,7 @@ namespace Поток
 	uint32
 	Id_Текущего()
 	{
-		return Фреймворк::GetCurrentThreadId();
+		return
+		Фреймворк::GetCurrentThreadId();
 	}
 }

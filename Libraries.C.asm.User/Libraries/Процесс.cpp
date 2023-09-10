@@ -23,7 +23,8 @@
 
 
 
-namespace Процесс
+namespace
+Процесс
 {
 	proc
 	Создать(readonly uni_16_le * readonly Путь, readonly uni_16_le * readonly Аргументы)
@@ -111,7 +112,9 @@ namespace Процесс
 
 
 
-		Фреймворк::BOOL Результат = CreateProcessW
+		Фреймворк::BOOL
+		Результат =
+		CreateProcessW
 		(
 			Путь,						// [in, optional]      LPCWSTR               lpApplicationName
 			Буфер,						// [in, out, optional] LPWSTR                lpCommandLine

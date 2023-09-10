@@ -22,17 +22,21 @@
 
 
 
-namespace Событие
+namespace
+Событие
 {
 	Описатель_События
 	Создать()
 	{
-		Фреймворк::HANDLE Описатель = Фреймворк::CreateEventW
+		readonly
+		Фреймворк::HANDLE
+		Описатель =
+		Фреймворк::CreateEventW
 		(
-			null,	/* Default security attributes */
-			TRUE,	/* Manual reset */
-			FALSE,	/* Initial state - non-signaled */
-			null	/* Without name */
+			null,		// [in, optional] LPSECURITY_ATTRIBUTES lpEventAttributes
+			TRUE,		// [in]           BOOL                  bManualReset
+			FALSE,		// [in]           BOOL                  bInitialState
+			null		// [in, optional] LPCWSTR               lpName
 		);
 
 
@@ -56,7 +60,8 @@ namespace Событие
 
 
 
-		return Описатель;
+		return
+		Описатель;
 	}
 
 
@@ -65,7 +70,13 @@ namespace Событие
 	proc
 	Закрыть(readonly Описатель_События Описатель_События)
 	{
-		Фреймворк::BOOL Результат = Фреймворк::CloseHandle(Описатель_События);
+		readonly
+		Фреймворк::BOOL
+		Результат =
+		Фреймворк::CloseHandle(Описатель_События);
+
+
+
 
 		if (!Результат)
 		{
@@ -89,7 +100,13 @@ namespace Событие
 	proc
 	Установить(readonly Описатель_События Описатель_События)
 	{
-		Фреймворк::BOOL Результат = Фреймворк::SetEvent(Описатель_События);
+		readonly
+		Фреймворк::BOOL
+		Результат =
+		Фреймворк::SetEvent(Описатель_События);
+
+
+
 
 		if (!Результат)
 		{
@@ -113,7 +130,13 @@ namespace Событие
 	proc
 	Сбросить(readonly Описатель_События Описатель_События)
 	{
-		Фреймворк::BOOL Результат = Фреймворк::ResetEvent(Описатель_События);
+		readonly
+		Фреймворк::BOOL
+		Результат =
+		Фреймворк::ResetEvent(Описатель_События);
+
+
+
 
 		if (!Результат)
 		{
@@ -155,9 +178,16 @@ namespace Событие
 
 
 	bool
-	Ожидание_Установки(readonly Описатель_События Описатель_События, readonly uint32 Миллисекунды)
+	Ожидание_Установки
+	(
+		readonly Описатель_События Описатель_События,
+		readonly uint32 Миллисекунды
+	)
 	{
-		Фреймворк::DWORD Результат = Фреймворк::WaitForSingleObject
+		readonly
+		Фреймворк::DWORD
+		Результат =
+		Фреймворк::WaitForSingleObject
 		(
 			Описатель_События,
 			Миллисекунды
@@ -168,7 +198,8 @@ namespace Событие
 
 		if (Результат == WAIT_OBJECT_0_)
 		{
-			return true;
+			return
+			true;
 		}
 
 
@@ -176,7 +207,8 @@ namespace Событие
 
 		if (Результат == WAIT_TIMEOUT)
 		{
-			return false;
+			return
+			false;
 		}
 
 

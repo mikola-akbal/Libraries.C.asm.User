@@ -12,14 +12,17 @@
 /// <summary>
 /// Время
 /// </summary>
-namespace Время
+namespace
+Время
 {
 	/// <summary>
 	/// Исключение времени
 	/// </summary>
-	class Исключение_Времени : public Исключение
+	class
+	Исключение_Времени : public Исключение
 	{
-		public: Исключение_Времени() : Исключение()
+		public:
+		Исключение_Времени() : Исключение()
 		{
 			Имя_Типа = L"Исключение_Времени";
 		}
@@ -39,7 +42,8 @@ namespace Время
 		/// 
 		/// 1601 ... 30827.
 		/// </summary>
-		public: uint16 Год;
+		public:
+		uint16 Год;
 
 
 
@@ -49,7 +53,8 @@ namespace Время
 		/// 
 		/// 1 ... 12.
 		/// </summary>
-		public: uint8 Месяц;
+		public:
+		uint8 Месяц;
 
 
 
@@ -59,7 +64,8 @@ namespace Время
 		/// 
 		/// 1 (понедельник) ... 7 (воскресенье).
 		/// </summary>
-		public: uint8 День_Недели;
+		public:
+		uint8 День_Недели;
 
 
 
@@ -69,7 +75,8 @@ namespace Время
 		/// 
 		/// 1 ... 31.
 		/// </summary>
-		public: uint8 День;
+		public:
+		uint8 День;
 
 
 
@@ -79,7 +86,8 @@ namespace Время
 		/// 
 		/// 0 ... 23.
 		/// </summary>
-		public: uint8 Час;
+		public:
+		uint8 Час;
 
 
 
@@ -89,7 +97,8 @@ namespace Время
 		/// 
 		/// 0 ... 59.
 		/// </summary>
-		public: uint8 Минута;
+		public:
+		uint8 Минута;
 
 
 
@@ -99,7 +108,8 @@ namespace Время
 		/// 
 		/// 0 ... 59.
 		/// </summary>
-		public: uint8 Секунда;
+		public:
+		uint8 Секунда;
 
 
 
@@ -109,7 +119,8 @@ namespace Время
 		/// 
 		/// 0 ... 999.
 		/// </summary>
-		public: uint16 Миллисекунда;
+		public:
+		uint16 Миллисекунда;
 	};
 
 

@@ -12,14 +12,17 @@
 /// <summary>
 /// SHA2-256
 /// </summary>
-namespace Sha256
+namespace
+Sha256
 {
 	/// <summary>
 	/// Исключение Sha256
 	/// </summary>
-	class Исключение_Sha256 : public Исключение
+	class
+	Исключение_Sha256 : public Исключение
 	{
-		public: Исключение_Sha256() : Исключение()
+		public:
+		Исключение_Sha256() : Исключение()
 		{
 			Имя_Типа = L"Исключение_Sha256";
 		}

@@ -35,7 +35,8 @@
 
 
 
-namespace Время
+namespace
+Время
 {
 	static
 	proc
@@ -300,7 +301,8 @@ namespace Время
 
 
 
-		return Large_Integer.QuadPart;
+		return
+		Large_Integer.QuadPart;
 	}
 
 
@@ -422,7 +424,8 @@ namespace Время
 
 
 
-			return Количество_100_Наносекундных_Интервалов;
+			return
+			Количество_100_Наносекундных_Интервалов;
 		}
 
 
@@ -453,7 +456,8 @@ namespace Время
 
 
 
-			return Количество_Микросекунд;
+			return
+			Количество_Микросекунд;
 		}
 
 
@@ -484,7 +488,8 @@ namespace Время
 
 
 
-			return Количество_Миллисекунд;
+			return
+			Количество_Миллисекунд;
 		}
 
 
@@ -515,7 +520,8 @@ namespace Время
 
 
 
-			return Количество_Секунд;
+			return
+			Количество_Секунд;
 		}
 	}
 }

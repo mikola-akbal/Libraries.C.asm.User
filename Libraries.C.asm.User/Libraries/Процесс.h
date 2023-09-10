@@ -12,14 +12,17 @@
 /// <summary>
 /// Процесс
 /// </summary>
-namespace Процесс
+namespace
+Процесс
 {
 	/// <summary>
 	/// Исключение процесса
 	/// </summary>
-	class Исключение_Процесса : public Исключение
+	class
+	Исключение_Процесса : public Исключение
 	{
-		public: Исключение_Процесса() : Исключение()
+		public:
+		Исключение_Процесса() : Исключение()
 		{
 			Имя_Типа = L"Исключение_Процесса";
 		}
@@ -40,5 +43,6 @@ namespace Процесс
 	/// Аргументы.
 	/// Могут быть равны null.
 	/// </param>
-	proc Создать(readonly uni_16_le * readonly Путь, readonly uni_16_le * readonly Аргументы = null);
+	proc
+	Создать(readonly uni_16_le * readonly Путь, readonly uni_16_le * readonly Аргументы = null);
 }

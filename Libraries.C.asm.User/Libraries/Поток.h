@@ -12,14 +12,17 @@
 /// <summary>
 /// Поток
 /// </summary>
-namespace Поток
+namespace
+Поток
 {
 	/// <summary>
 	/// Исключение потока
 	/// </summary>
-	class Исключение_Потока : public Исключение
+	class
+	Исключение_Потока : public Исключение
 	{
-		public: Исключение_Потока() : Исключение()
+		public:
+		Исключение_Потока() : Исключение()
 		{
 			Имя_Типа = L"Исключение_Потока";
 		}
@@ -31,7 +34,8 @@ namespace Поток
 	/// <summary>
 	/// Функция потока
 	/// </summary>
-	typedef uint32 (*Функция_Потока)(generic * Аргумент);
+	typedef
+	uint32 (*Функция_Потока)(generic * Аргумент);
 
 
 
@@ -45,7 +49,9 @@ namespace Поток
 	/// 
 	/// typedef PVOID HANDLE;
 	/// </remarks>
-	typedef generic * Описатель_Потока;
+	typedef
+	generic *
+	Описатель_Потока;
 
 
 
@@ -59,7 +65,12 @@ namespace Поток
 	/// <returns>
 	/// Описатель потока, который гарантированно не равен null
 	/// </returns>
-	Описатель_Потока Создать(readonly Функция_Потока Функция_Потока, generic * readonly Аргумент = null);
+	Описатель_Потока
+	Создать
+	(
+		readonly Функция_Потока Функция_Потока,
+		generic * readonly Аргумент = null
+	);
 
 
 
@@ -67,7 +78,8 @@ namespace Поток
 	/// <summary>
 	/// Call it after exiting the thread
 	/// </summary>
-	proc Освободить(readonly Описатель_Потока Описатель_Потока);
+	proc
+	Освободить(readonly Описатель_Потока Описатель_Потока);
 
 
 
@@ -83,7 +95,8 @@ namespace Поток
 	/// <summary>
 	/// Помещает поток в сон на указанное количество миллисекунд
 	/// </summary>
-	proc Сон(readonly uint32 Миллисекунды);
+	proc
+	Сон(readonly uint32 Миллисекунды);
 
 
 
@@ -91,7 +104,8 @@ namespace Поток
 	/// <summary>
 	/// Уступает исполнение другому потоку
 	/// </summary>
-	proc Уступить_Исполнение();
+	proc
+	Уступить_Исполнение();
 
 
 
@@ -101,7 +115,12 @@ namespace Поток
 	/// </summary>
 	/// 
 	/// <returns>true - поток завершён. false - таймаут.</returns>
-	bool Ожидать_Завершение(readonly Описатель_Потока Описатель_Потока, readonly uint32 Миллисекунды = Бесконечность);
+	bool
+	Ожидать_Завершение
+	(
+		readonly Описатель_Потока Описатель_Потока,
+		readonly uint32 Миллисекунды = Бесконечность
+	);
 
 
 
@@ -130,7 +149,8 @@ namespace Поток
 	/// <summary>
 	/// Приоритет
 	/// </summary>
-	namespace Приоритет
+	namespace
+	Приоритет
 	{
 		readonly int32 Критический_По_Времени = (+ 15);
 
@@ -150,7 +170,8 @@ namespace Поток
 
 
 
-	proc Установить_Приоритет(readonly int32 Приоритет);
+	proc
+	Установить_Приоритет(readonly int32 Приоритет);
 
 
 
@@ -158,5 +179,6 @@ namespace Поток
 	/// <summary>
 	/// Возвращает Id вызвавшего потока
 	/// </summary>
-	uint32 Id_Текущего();
+	uint32
+	Id_Текущего();
 }

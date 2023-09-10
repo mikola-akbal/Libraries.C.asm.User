@@ -91,7 +91,8 @@
 
 
 
-namespace Реестр
+namespace
+Реестр
 {
 	static
 	Фреймворк::HKEY
@@ -393,7 +394,8 @@ namespace Реестр
 
 
 
-			return Данные;
+			return
+			Данные;
 		}
 		catch (...)
 		{

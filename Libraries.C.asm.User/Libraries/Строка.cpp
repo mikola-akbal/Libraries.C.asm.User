@@ -31,7 +31,8 @@
 
 
 
-namespace Строка
+namespace
+Строка
 {
 	/// <summary>
 	/// UTF-16
@@ -1286,7 +1287,8 @@ namespace Строка
 
 
 
-			return Результат;
+			return
+			Результат;
 		}
 
 
@@ -1366,7 +1368,8 @@ namespace Строка
 
 
 
-			return Результат;
+			return
+			Результат;
 		}
 
 
@@ -1446,7 +1449,8 @@ namespace Строка
 
 
 
-			return Результат;
+			return
+			Результат;
 		}
 
 
@@ -1526,7 +1530,8 @@ namespace Строка
 
 
 
-			return Результат;
+			return
+			Результат;
 		}
 
 
@@ -1606,7 +1611,8 @@ namespace Строка
 
 
 
-			return Результат;
+			return
+			Результат;
 		}
 
 
@@ -1686,7 +1692,8 @@ namespace Строка
 
 
 
-			return Результат;
+			return
+			Результат;
 		}
 
 
@@ -1766,7 +1773,8 @@ namespace Строка
 
 
 
-			return Результат;
+			return
+			Результат;
 		}
 
 
@@ -1846,7 +1854,8 @@ namespace Строка
 
 
 
-			return Результат;
+			return
+			Результат;
 		}
 
 
@@ -1940,7 +1949,8 @@ namespace Строка
 		uint
 		Длина_В_Байтах(readonly byte * readonly Строка_Uni_8)
 		{
-			return Фреймворк::strlen((ascii8 *)Строка_Uni_8);
+			return
+			Фреймворк::strlen((ascii8 *)Строка_Uni_8);
 		}
 	}
 
@@ -1952,7 +1962,8 @@ namespace Строка
 		uint
 		Длина_В_Символах(readonly uni_16_le * readonly Строка_Uni_16_Le)
 		{
-			return Фреймворк::wcslen(Строка_Uni_16_Le);
+			return
+			Фреймворк::wcslen(Строка_Uni_16_Le);
 		}
 
 
@@ -2128,7 +2139,8 @@ namespace Строка
 			readonly uni_16_le * readonly Строка_1
 		)
 		{
-			return not Одинаковые(Строка_0, Строка_1);
+			return
+			not Одинаковые(Строка_0, Строка_1);
 		}
 
 
@@ -2183,7 +2195,8 @@ namespace Строка
 
 
 
-			return Первое_Вхождение;
+			return
+			Первое_Вхождение;
 		}
 
 
@@ -2237,7 +2250,8 @@ namespace Строка
 
 
 
-			return Первое_Вхождение;
+			return
+			Первое_Вхождение;
 		}
 
 
@@ -2740,7 +2754,8 @@ namespace Строка
 
 
 
-			return Буфер;
+			return
+			Буфер;
 		}
 	}
 
@@ -2752,7 +2767,8 @@ namespace Строка
 		uint
 		Длина_В_Байтах(readonly ascii8 * readonly Строка_Ascii_8)
 		{
-			return Фреймворк::strlen(Строка_Ascii_8);
+			return
+			Фреймворк::strlen(Строка_Ascii_8);
 		}
 
 
@@ -2931,7 +2947,8 @@ namespace Строка
 			readonly ascii8 * readonly Строка_1
 		)
 		{
-			return not Одинаковые(Строка_0, Строка_1);
+			return
+			not Одинаковые(Строка_0, Строка_1);
 		}
 
 
@@ -2983,7 +3000,8 @@ namespace Строка
 
 
 
-			return Первое_Вхождение;
+			return
+			Первое_Вхождение;
 		}
 
 
@@ -3034,7 +3052,8 @@ namespace Строка
 
 
 
-			return Первое_Вхождение;
+			return
+			Первое_Вхождение;
 		}
 	}
 }
@@ -3073,7 +3092,8 @@ namespace Строка
 
 		if (Длина_Искомого == 0)
 		{
-			return (byte *)Область_Поиска;
+			return
+			(byte *)Область_Поиска;
 		}
 
 
@@ -3081,7 +3101,8 @@ namespace Строка
 
 		if (Длина_Области_Поиска < Длина_Искомого)
 		{
-			return null;
+			return
+			null;
 		}
 
 
@@ -3160,13 +3181,15 @@ namespace Строка
 
 
 
-			return (byte *)Текущий_Указатель;
+			return
+			(byte *)Текущий_Указатель;
 		}
 
 
 
 
-		return null;
+		return
+		null;
 	}
 
 #endif
@@ -3174,7 +3197,8 @@ namespace Строка
 
 
 
-namespace Память
+namespace
+Память
 {
 	proc
 	Обнулить
@@ -3320,7 +3344,8 @@ namespace Память
 
 		if (Длина == 0)
 		{
-			return true;
+			return
+			true;
 		}
 
 
@@ -3341,11 +3366,13 @@ namespace Память
 
 		if (Результат == 0)
 		{
-			return true;
+			return
+			true;
 		}
 		else
 		{
-			return false;
+			return
+			false;
 		}
 	}
 
