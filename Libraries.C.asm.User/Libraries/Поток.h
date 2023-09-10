@@ -35,7 +35,8 @@ namespace
 	/// Функция потока
 	/// </summary>
 	typedef
-	uint32 (*Функция_Потока)(generic * Аргумент);
+	uint32
+	(*Функция_Потока)(generic * Аргумент);
 
 
 

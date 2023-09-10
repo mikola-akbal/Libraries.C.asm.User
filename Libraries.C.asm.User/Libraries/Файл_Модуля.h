@@ -44,7 +44,9 @@ namespace
 	/// 
 	/// Например, L"C:\\Program Files\\Application\\library.dll".
 	/// </summary>
-	readonly uni_16_le * Путь();
+	readonly
+	uni_16_le *
+	Путь();
 
 
 
@@ -58,7 +60,9 @@ namespace
 	/// 
 	/// Например, L"C:\\Program Files\\Application\\".
 	/// </summary>
-	readonly uni_16_le * Папка();
+	readonly
+	uni_16_le *
+	Папка();
 
 
 
@@ -72,7 +76,9 @@ namespace
 	/// 
 	/// Например, L"library.dll".
 	/// </summary>
-	readonly uni_16_le * Имя();
+	readonly
+	uni_16_le *
+	Имя();
 
 
 
@@ -86,7 +92,9 @@ namespace
 	/// 
 	/// Например, L".dll".
 	/// </summary>
-	readonly uni_16_le * Расширение();
+	readonly
+	uni_16_le *
+	Расширение();
 
 
 
@@ -100,5 +108,7 @@ namespace
 	/// 
 	/// Например, L"library".
 	/// </summary>
-	readonly uni_16_le * Имя_Без_Расширения();
+	readonly
+	uni_16_le *
+	Имя_Без_Расширения();
 }

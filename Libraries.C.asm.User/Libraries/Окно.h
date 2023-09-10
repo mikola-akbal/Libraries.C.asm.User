@@ -108,7 +108,8 @@ namespace
 	proc
 	combo_box_add(Фреймворк::HWND combo_box, readonly uni_16_le * string, readonly uint32 value);
 
-	uint32 combo_box_count(Фреймворк::HWND combo_box);
+	uint32
+	combo_box_count(Фреймворк::HWND combo_box);
 
 	bool
 	combo_box_get_current_value(Фреймворк::HWND combo_box, uint32 * value);
@@ -123,7 +124,8 @@ namespace
 	combo_box_set_current_string(Фреймворк::HWND combo_box, readonly uni_16_le * string);
 
 	/* (-1) if no item selected */
-	int32 combo_box_get_current_index(Фреймворк::HWND combo_box);
+	int32
+	combo_box_get_current_index(Фреймворк::HWND combo_box);
 
 	proc
 	combo_box_set_current_index(Фреймворк::HWND combo_box, readonly int32 index);
@@ -149,10 +151,12 @@ namespace
 	bool
 	list_box_get_current_string(Фреймворк::HWND list_box, uni_16_le * string, readonly uint string_buffer_length);
 
-	uint32 list_box_count(Фреймворк::HWND list_box);
+	uint32
+	list_box_count(Фреймворк::HWND list_box);
 
 	/* (-1) if no item selected */
-	int32 list_box_get_current_index(Фреймворк::HWND list_box);
+	int32
+	list_box_get_current_index(Фреймворк::HWND list_box);
 
 	proc
 	list_box_set_current_index(Фреймворк::HWND list_box, readonly int32 index);

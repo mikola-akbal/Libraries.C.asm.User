@@ -254,9 +254,15 @@ namespace
 Сокет *
 Сокет::Создать
 (
-	readonly int32 Семья,
-	readonly int32 Тип,
-	readonly int32 Протокол
+	readonly
+	int32
+	Семья,
+	readonly
+	int32
+	Тип,
+	readonly
+	int32
+	Протокол
 )
 {
 	Инициализация::Выполнить_Если_Не_Сделана();
@@ -426,8 +432,11 @@ proc
 proc
 Сокет::Назначить_Локальный_Адрес_И_Порт
 (
-	readonly uint32 Адрес,
-	readonly uint16 Порт
+	readonly
+	uint32
+	Адрес,
+	readonly
+	uint16 Порт
 )
 {
 	if (Описатель == Недействительный_Описатель)
@@ -536,7 +545,9 @@ proc
 proc
 Сокет::Прослушивать_Входящие_Соединения
 (
-	readonly uint32 Максимальная_Длина_Очереди_Входящих_Соединений
+	readonly
+	uint32
+	Максимальная_Длина_Очереди_Входящих_Соединений
 )
 {
 	if (Описатель == Недействительный_Описатель)
@@ -711,8 +722,11 @@ proc
 proc
 Сокет::Установить_Соединение
 (
-	readonly uint32 Адрес,
-	readonly uint16 Порт
+	readonly
+	uint32
+	Адрес,
+	readonly
+	uint16 Порт
 )
 {
 	if (Описатель == Недействительный_Описатель)
@@ -926,8 +940,11 @@ proc
 proc
 Сокет::Отправить
 (
-	readonly byte * readonly Буфер,
-	readonly uint Длина
+	readonly
+	byte * readonly Буфер,
+	readonly
+	uint
+	Длина
 )
 {
 	if (Описатель == Недействительный_Описатель)
@@ -1211,7 +1228,9 @@ uint
 Сокет::Принять
 (
 	byte * readonly Буфер,
-	readonly uint Длина
+	readonly
+	uint
+	Длина
 )
 {
 	if (Описатель == Недействительный_Описатель)
@@ -1548,10 +1567,16 @@ uint
 proc
 Сокет::Отправить
 (
-	readonly uint32 Адрес,
-	readonly uint16 Порт,
-	readonly byte * readonly Датаграмма,
-	readonly uint Длина
+	readonly
+	uint32
+	Адрес,
+	readonly
+	uint16 Порт,
+	readonly
+	byte * readonly Датаграмма,
+	readonly
+	uint
+	Длина
 )
 {
 	if (Описатель == Недействительный_Описатель)
@@ -1728,10 +1753,13 @@ proc
 uint
 Сокет::Принять
 (
-	uint32 * readonly Адрес,
+	uint32
+	* readonly Адрес,
 	uint16 * readonly Порт,
 	byte * readonly Датаграмма,
-	readonly uint Длина
+	readonly
+	uint
+	Длина
 )
 {
 	if (Описатель == Недействительный_Описатель)
@@ -2033,7 +2061,8 @@ uint
 proc
 Сокет::Получить_Локальный_Адрес_И_Порт
 (
-	uint32 * readonly Адрес,
+	uint32
+	* readonly Адрес,
 	uint16 * readonly Порт
 )
 {
@@ -2189,7 +2218,8 @@ proc
 proc
 Сокет::Получить_Удалённый_Адрес_И_Порт
 (
-	uint32 * readonly Адрес,
+	uint32
+	* readonly Адрес,
 	uint16 * readonly Порт
 )
 {
