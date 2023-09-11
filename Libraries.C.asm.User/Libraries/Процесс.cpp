@@ -155,4 +155,14 @@ namespace
 			throw Исключение;
 		}
 	}
+
+
+
+
+	uint32
+	Id_Текущего()
+	{
+		return
+		Фреймворк::GetCurrentProcessId();
+	}
 }

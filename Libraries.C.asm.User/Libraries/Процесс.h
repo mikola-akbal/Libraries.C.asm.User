@@ -49,4 +49,13 @@ namespace
 		readonly uni_16_le * readonly Путь,
 		readonly uni_16_le * readonly Аргументы = null
 	);
+
+
+
+
+	/// <summary>
+	/// Возвращает Id текущего процесса
+	/// </summary>
+	uint32
+	Id_Текущего();
 }
