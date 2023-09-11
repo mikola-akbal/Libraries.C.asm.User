@@ -26,7 +26,7 @@ namespace
 Семафор
 {
 	Семафор::Описатель
-	Создать()
+	Создать(readonly uni_16_le * readonly Имя)
 	{
 		readonly
 		Фреймворк::HANDLE
@@ -36,7 +36,7 @@ namespace
 			NULL,		// [in, optional] LPSECURITY_ATTRIBUTES lpSemaphoreAttributes
 			1,			// [in]           LONG                  lInitialCount            -    Начальное число свободных "путей" Семафора
 			1,			// [in]           LONG                  lMaximumCount            -    Максимальное число "путей" Семафора
-			NULL		// [in, optional] LPCWSTR               lpName
+			Имя			// [in, optional] LPCWSTR               lpName
 		);
 
 
@@ -50,6 +50,8 @@ namespace
 
 			Исключение.GetLastError = Фреймворк::GetLastError();
 
+			Исключение.Параметры_Uni_16_Le[0] = Имя;
+
 			Исключение.Файл = __FILEW__;
 
 			Исключение.Номер_Строки = __LINE__;
@@ -62,6 +64,19 @@ namespace
 
 		return
 		Описатель;
+	}
+
+
+
+
+	Семафор::Описатель
+	Создать()
+	{
+		return
+		Создать
+		(
+			null		// readonly uni_16_le * readonly Имя
+		);
 	}
 
 
