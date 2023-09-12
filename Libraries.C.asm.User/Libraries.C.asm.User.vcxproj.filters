@@ -16,6 +16,9 @@
     <Filter Include="Libraries\Cpuid.amd64">
       <UniqueIdentifier>{40430fb2-86cc-4002-abb0-b926f38e043f}</UniqueIdentifier>
     </Filter>
+	<Filter Include="Программа">
+      <UniqueIdentifier>{ce2ff0f2-19a0-4aca-b65f-2d37dd9bf5d1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Libraries\Реестр.cpp">
@@ -98,6 +101,9 @@
     </ClCompile>
     <ClCompile Include="Libraries\Семафор.cpp">
       <Filter>Libraries</Filter>
+    </ClCompile>
+	<ClCompile Include="Libraries.C.asm.User.cpp">
+      <Filter>Программа</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
