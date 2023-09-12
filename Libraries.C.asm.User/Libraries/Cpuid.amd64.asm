@@ -1,4 +1,4 @@
-INCLUDE Cpuid.inc
+INCLUDE Cpuid.amd64.inc
 
 _DATA SEGMENT
 _DATA ENDS

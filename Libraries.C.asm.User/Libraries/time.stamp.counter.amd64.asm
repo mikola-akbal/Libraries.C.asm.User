@@ -1,4 +1,4 @@
-INCLUDE Libraries\Cpuid.amd64\Cpuid.inc
+INCLUDE Libraries\Cpuid.amd64.inc
 
 _DATA SEGMENT
 _DATA ENDS
