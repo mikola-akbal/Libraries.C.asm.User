@@ -41,6 +41,14 @@
     <ClCompile Include="Libraries\time.stamp.counter.cpp" />
     <ClCompile Include="Libraries\Исключение.cpp" />
     <ClCompile Include="Libraries\Семафор.cpp" />
+    <ClCompile Include="Libraries\Строка.Ascii_8.Добавить_В_Конец.cpp" />
+    <ClCompile Include="Libraries\Строка.Uni_16_Le.Длина_В_Символах.cpp" />
+    <ClCompile Include="Libraries\Строка.Uni_16_Le.Добавить_В_Конец.cpp" />
+    <ClCompile Include="Libraries\Строка.Uni_16_Le.Одинаковые.cpp" />
+    <ClCompile Include="Libraries\Строка.Uni_16_Le.Проверить_Корректность_Суррогатных_Пар.cpp" />
+    <ClCompile Include="Libraries\Строка.Uni_16_Le.Прочитать_Из_Файла.cpp" />
+    <ClCompile Include="Libraries\Строка.Uni_8.Длина_В_Байтах.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.cpp" />
     <ClCompile Include="Libraries\Флаг.cpp" />
     <ClCompile Include="Libraries\Сокет.cpp" />
     <ClCompile Include="Libraries\Строка.cpp" />
