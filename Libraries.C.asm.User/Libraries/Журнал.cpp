@@ -2059,23 +2059,6 @@ namespace
 
 
 
-	extern "C"
-	proc
-	journal_record(readonly ascii8 * readonly Строка)
-	{
-		try
-		{
-			Запись(Строка);
-		}
-		catch (...)
-		{
-			// Съедаем исключение
-		}
-	}
-
-
-
-
 	proc
 	Запись
 	(

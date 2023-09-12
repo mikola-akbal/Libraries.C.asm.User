@@ -20,16 +20,6 @@ namespace
 Журнал
 {
 	/// <summary>
-	/// Для ассемблерных модулей, которым требуется имя ASCII
-	/// </summary>
-	extern "C"
-	proc
-	journal_record(readonly ascii8 * readonly Строка);
-
-
-
-
-	/// <summary>
 	/// Записывает в Журнал информацию об Исключении
 	/// </summary>
 	proc
