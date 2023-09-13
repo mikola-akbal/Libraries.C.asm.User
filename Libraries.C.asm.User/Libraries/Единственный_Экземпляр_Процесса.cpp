@@ -100,7 +100,7 @@ namespace
 	uni_16_le *
 	readonly
 	Префикс =
-	L"The.Only.One.Process.Instance.Semaphore.";
+	L"The.Only.One.Process.Instance.";
 
 
 

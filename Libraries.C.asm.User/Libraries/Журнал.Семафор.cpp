@@ -114,7 +114,7 @@ uni_16_le *
 		uni_16_le *
 		readonly
 		Префикс =
-		L"Journal.Semaphore.";
+		L"Journal.";
 
 
 
