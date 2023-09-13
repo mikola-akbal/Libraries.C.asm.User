@@ -33,6 +33,10 @@
     <ClCompile Include="Libraries\Клавиша.cpp" />
     <ClCompile Include="Libraries\Окно.cpp" />
     <ClCompile Include="Libraries\Память.Найти.cpp" />
+    <ClCompile Include="Libraries\Память.Копировать.cpp" />
+    <ClCompile Include="Libraries\Память.Различается.cpp" />
+    <ClCompile Include="Libraries\Память.Одинаковая.cpp" />
+    <ClCompile Include="Libraries\Память.Обнулить.cpp" />
     <ClCompile Include="Libraries\Память.Освободить.cpp" />
     <ClCompile Include="Libraries\Память.Выделить.cpp" />
     <ClCompile Include="Libraries\Память.Выделить_С_Выравниванием.cpp" />
@@ -68,7 +72,6 @@
     <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Uint64.cpp" />
     <ClCompile Include="Libraries\Флаг.cpp" />
     <ClCompile Include="Libraries\Сокет.cpp" />
-    <ClCompile Include="Libraries\Строка.cpp" />
     <ClCompile Include="Libraries\Файл.cpp" />
     <ClCompile Include="Libraries\Файл_Модуля.cpp" />
     <ClCompile Include="Libraries\Файл_Процесса.cpp" />
