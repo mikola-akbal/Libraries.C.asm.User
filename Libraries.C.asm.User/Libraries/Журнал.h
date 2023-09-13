@@ -3,6 +3,24 @@
 
 
 
+namespace
+Фреймворк
+{
+	#ifndef Windows_H
+
+		#define Windows_H
+
+		// Исключение редко используемых компонентов из заголовков Windows
+		#define WIN32_LEAN_AND_MEAN
+
+		#include <windows.h>
+
+	#endif
+}
+
+
+
+
 #include "Generic.h"
 #include "Исключение.h"
 #include "Файл.h"
