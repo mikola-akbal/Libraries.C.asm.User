@@ -228,6 +228,12 @@
     <ClCompile Include="Libraries\Память.Различается.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
+    <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Адрес_IPv4.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Строка.Преобразование.Адрес_IPv4_В_Строку.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Libraries\time.stamp.counter.h">
