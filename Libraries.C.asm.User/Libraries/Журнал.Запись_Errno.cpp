@@ -1,6 +1,13 @@
 ﻿namespace
 Фреймворк
 {
+	#define _CRT_SECURE_NO_WARNINGS
+
+	#define _CRT_NON_CONFORMING_SWPRINTFS
+
+
+
+
 	#ifndef Windows_H
 
 		#define Windows_H
