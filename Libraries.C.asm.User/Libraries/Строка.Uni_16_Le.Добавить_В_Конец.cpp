@@ -14,6 +14,7 @@
 
 
 #include "Строка.h"
+#include "Память.h"
 
 
 

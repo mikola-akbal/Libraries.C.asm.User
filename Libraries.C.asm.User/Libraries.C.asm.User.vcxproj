@@ -32,7 +32,10 @@
     <ClCompile Include="Libraries\Журнал.cpp" />
     <ClCompile Include="Libraries\Клавиша.cpp" />
     <ClCompile Include="Libraries\Окно.cpp" />
-    <ClCompile Include="Libraries\Память.cpp" />
+    <ClCompile Include="Libraries\Память.Найти.cpp" />
+    <ClCompile Include="Libraries\Память.Освободить.cpp" />
+    <ClCompile Include="Libraries\Память.Выделить.cpp" />
+    <ClCompile Include="Libraries\Память.Выделить_С_Выравниванием.cpp" />
     <ClCompile Include="Libraries\Поток.cpp" />
     <ClCompile Include="Libraries\Процесс.cpp" />
     <ClCompile Include="Libraries\Псевдослучайный_Буфер.cpp" />
@@ -113,7 +116,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
     </MASM>
-    <MASM Include="Libraries\Строка.amd64.asm">
+    <MASM Include="Libraries\Память.amd64.asm">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
     </MASM>

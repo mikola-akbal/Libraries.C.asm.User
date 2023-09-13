@@ -1,2 +1,4 @@
 ﻿1) Хэш пути файла процесса - tolower case
 
+2) ascii8 => ascii7
+

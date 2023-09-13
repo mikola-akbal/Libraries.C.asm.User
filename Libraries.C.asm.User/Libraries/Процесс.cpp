@@ -17,6 +17,7 @@
 
 
 #include "Generic.h"
+#include "Память.h"
 #include "Строка.h"
 #include "Процесс.h"
 
