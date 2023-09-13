@@ -22,6 +22,17 @@
     <ClCompile Include="Libraries.C.asm.User.cpp" />
     <ClCompile Include="Libraries\Cpuid.cpp" />
     <ClCompile Include="Libraries\Interlocked.cpp" />
+    <ClCompile Include="Libraries\Журнал.Записать_Префикс_С_Временем_Id_Процесса_И_Id_Потока.cpp" />
+    <ClCompile Include="Libraries\Журнал.Записать_Строку.cpp" />
+    <ClCompile Include="Libraries\Журнал.Запись.cpp" />
+    <ClCompile Include="Libraries\Журнал.Запись_Исключение.cpp" />
+    <ClCompile Include="Libraries\Журнал.Запись_При_Занятом_Семафоре.cpp" />
+    <ClCompile Include="Libraries\Журнал.Инициализация.cpp" />
+    <ClCompile Include="Libraries\Журнал.Максимальная_Длина_Файла.cpp" />
+    <ClCompile Include="Libraries\Журнал.Маркер_Кодировки_Uni_8.cpp" />
+    <ClCompile Include="Libraries\Журнал.Семафор.cpp" />
+    <ClCompile Include="Libraries\Журнал.Старые_Записи.cpp" />
+    <ClCompile Include="Libraries\Журнал.Сформировать_Путь_Файла.cpp" />
     <ClCompile Include="Libraries\Замок.cpp" />
     <ClCompile Include="Libraries\Канал_Сообщений.cpp" />
     <ClCompile Include="Libraries\Буфер_Обмена.cpp" />
