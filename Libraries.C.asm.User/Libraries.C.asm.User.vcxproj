@@ -54,7 +54,15 @@
     <ClCompile Include="Libraries\Строка.Uni_16_Le.Прочитать_Из_Файла.cpp" />
     <ClCompile Include="Libraries\Строка.Uni_16_Le.Различаются.cpp" />
     <ClCompile Include="Libraries\Строка.Uni_8.Длина_В_Байтах.cpp" />
-    <ClCompile Include="Libraries\Строка.Преобразование.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Ascii_8_В_Uni_16_Le.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Ascii_8_В_Uni_8.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Порядок_Байтов.Поменять_На_Обратный.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Uni_16_Le_В_Ascii_8.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Uni_16_Le_В_Uni_8.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Int32.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Int64.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Uint32.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Uint64.cpp" />
     <ClCompile Include="Libraries\Флаг.cpp" />
     <ClCompile Include="Libraries\Сокет.cpp" />
     <ClCompile Include="Libraries\Строка.cpp" />
