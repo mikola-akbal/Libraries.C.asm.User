@@ -28,6 +28,7 @@
     <ClCompile Include="Libraries\Журнал.Запись.Внутренняя.cpp" />
     <ClCompile Include="Libraries\Журнал.Запись_Errno.cpp" />
     <ClCompile Include="Libraries\Журнал.Запись_Исключение.cpp" />
+    <ClCompile Include="Libraries\Журнал.Запись_Оконное_Сообщение.cpp" />
     <ClCompile Include="Libraries\Журнал.Запись_Описание_Ошибки.cpp" />
     <ClCompile Include="Libraries\Журнал.Запись_При_Занятом_Семафоре.cpp" />
     <ClCompile Include="Libraries\Журнал.Запись_Параметр.Интерфейсные.cpp" />

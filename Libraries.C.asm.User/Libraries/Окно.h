@@ -193,29 +193,3 @@ namespace
 	proc
 	Установить_Текст_Элемента_Диалога(Фреймворк::HWND Описатель_Диалога, int id, readonly uni_16_le * string);
 }
-
-
-
-
-/// <summary>
-/// Журнал
-/// </summary>
-/// 
-/// <remarks>
-/// Все интерфейсные функции Журнала должны съедать все исключения
-/// </remarks>
-namespace
-Журнал
-{
-	/// <summary>
-	/// Записывает в Журнал информацию об оконном сообщении
-	/// </summary>
-	proc
-	Запись_Оконное_Сообщение
-	(
-		readonly Фреймворк::HWND Описатель_Окна,
-		readonly Фреймворк::UINT Сообщение,
-		readonly Фреймворк::WPARAM wParam,
-		readonly Фреймворк::LPARAM lParam
-	);
-}
