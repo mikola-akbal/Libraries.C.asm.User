@@ -234,6 +234,9 @@
     <ClCompile Include="Libraries\Строка.Преобразование.Значение_Шестнадцатеричной_Цифры_В_Символ_Ascii_7.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
+    <ClCompile Include="Libraries\Строка.Ascii_7.Нормализовать.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Libraries\time.stamp.counter.h">

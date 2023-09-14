@@ -68,6 +68,7 @@
     <ClCompile Include="Libraries\Строка.Ascii_7.Длина_В_Байтах.cpp" />
     <ClCompile Include="Libraries\Строка.Ascii_7.Добавить_В_Конец.cpp" />
     <ClCompile Include="Libraries\Строка.Ascii_7.Найти_Первое_Вхождение.cpp" />
+    <ClCompile Include="Libraries\Строка.Ascii_7.Нормализовать.cpp" />
     <ClCompile Include="Libraries\Строка.Ascii_7.Одинаковые.cpp" />
     <ClCompile Include="Libraries\Строка.Ascii_7.Различаются.cpp" />
     <ClCompile Include="Libraries\Строка.Uni_16_Le.Длина_В_Символах.cpp" />
