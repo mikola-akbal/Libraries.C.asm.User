@@ -48,22 +48,21 @@ namespace
 
 
 		/// <summary>
-		/// Кодировка ASCII8
+		/// Кодировка ASCII7
 		/// </summary>
 		/// 
 		/// <remarks>
-		/// 8 бит - 1 байт.
-		/// 
-		/// Численное значение байта является кодом Unicode.
+		/// 8 бит, младшие 7 бит которого содержат код Unicode.
+		/// Старший бит должен быть равен 0.
 		/// 
 		/// Отличается от Microsoft C/C++ char тем, что не может содержать расширенные символы ASCII,
 		/// принадлежащие множеству кодовых таблиц.
 		/// 
-		/// Отличие от char в том, что кодировка ASCII8 имеет полную определённость.
+		/// Отличие от char в том, что кодировка ASCII7 имеет полную определённость.
 		/// </remarks>
 		readonly
 		uint8
-		Ascii_8 =
+		Ascii_7 =
 		2;
 
 
@@ -252,7 +251,7 @@ namespace
 	Uni_16_Le
 	{
 		/// <summary>
-		/// Маркер кодировки UTF-16 LE
+		/// Маркер кодировки UTF-16 LE в текстовом файле
 		/// </summary>
 		readonly
 		byte
@@ -552,6 +551,50 @@ namespace
 
 
 	/// <summary>
+	/// ASCII7
+	/// </summary>
+	namespace
+	Ascii_7
+	{
+		/// <summary>
+		/// Максимальное значение кода Unicode, которое может передавать ASCII7
+		/// </summary>
+		readonly
+		uint8
+		Максимальное_Значение_Кода =
+		0x7F;
+
+
+
+
+		/// <summary>
+		/// Маска полезной нагрузки байта ASCII7.
+		/// 
+		/// Полезной нагрузкой являются младшие 7 бит.
+		/// </summary>
+		readonly
+		byte
+		Маска_Полезной_Нагрузки =
+		0x7F;
+
+
+
+
+		/// <summary>
+		/// Маска нулевого бита байта ASCII7.
+		/// 
+		/// Старший бит байта должен быть равен 0.
+		/// </summary>
+		readonly
+		byte
+		Маска_Нулевого_Бита =
+		0x80;
+	}
+
+
+
+
+	/// <summary>
 	/// Исключение строки
 	/// </summary>
 	class
@@ -574,18 +617,18 @@ namespace
 	Преобразование
 	{
 		/// <summary>
-		/// Преобразует Ascii_8 в Uni_16_Le.
+		/// Преобразует Ascii_7 в Uni_16_Le.
 		/// 
 		/// В случае ошибки выбрасывает Исключение Строки.
 		/// </summary>
 		/// 
-		/// <param name="Входная_Строка_Ascii_8">Входная строка Ascii_8</param>
+		/// <param name="Входная_Строка_Ascii_7">Входная строка Ascii_7</param>
 		/// <param name="Выходной_Буфер_Uni_16_Le">Выходной буфер Uni_16_Le</param>
 		/// <param name="Длина_Выходного_Буфера_В_Символах">Длина выходного буфера в символах Uni_16_Le</param>
 		proc
-		Ascii_8_В_Uni_16_Le
+		Ascii_7_В_Uni_16_Le
 		(
-			readonly ascii8 * readonly Входная_Строка_Ascii_8,
+			readonly ascii7 * readonly Входная_Строка_Ascii_7,
 			uni_16_le * readonly Выходной_Буфер_Uni_16_Le,
 			readonly uint Длина_Выходного_Буфера_В_Символах
 		);
@@ -594,21 +637,21 @@ namespace
 
 
 		/// <summary>
-		/// Преобразует Uni_16_Le в Ascii_8.
+		/// Преобразует Uni_16_Le в Ascii_7.
 		/// 
-		/// Если значение символа Uni_16_Le больше 0xFF - выбрасывается Исключение Строки.
+		/// Если значение символа Uni_16_Le больше 0x7F - выбрасывает Исключение Строки.
 		/// 
 		/// В случае ошибки выбрасывает Исключение Строки.
 		/// </summary>
 		/// 
 		/// <param name="Входная_Строка_Uni_16_Le">Входная строка Uni_16_Le</param>
-		/// <param name="Выходной_Буфер_Ascii_8">Выходной буфер Ascii_8</param>
+		/// <param name="Выходной_Буфер_Ascii_7">Выходной буфер Ascii_7</param>
 		/// <param name="Длина_Выходного_Буфера_В_Байтах">Длина выходного буфера в байтах</param>
 		proc
-		Uni_16_Le_В_Ascii_8
+		Uni_16_Le_В_Ascii_7
 		(
 			readonly uni_16_le * readonly Входная_Строка_Uni_16_Le,
-			ascii8 * readonly Выходной_Буфер_Ascii_8,
+			ascii7 * readonly Выходной_Буфер_Ascii_7,
 			readonly uint Длина_Выходного_Буфера_В_Байтах
 		);
 
@@ -636,26 +679,6 @@ namespace
 
 
 		/// <summary>
-		/// Преобразует Ascii_8 в Uni_8.
-		/// 
-		/// В случае ошибки выбрасывает Исключение Строки.
-		/// </summary>
-		/// 
-		/// <param name="Входная_Строка_Ascii_8">Входная строка Ascii_8</param>
-		/// <param name="Выходной_Буфер_Uni_8">Выходной буфер Uni_8</param>
-		/// <param name="Длина_Выходного_Буфера_В_Байтах">Длина выходного буфера в байтах</param>
-		proc
-		Ascii_8_В_Uni_8
-		(
-			readonly ascii8 * readonly Входная_Строка_Ascii_8,
-			byte * readonly Выходной_Буфер_Uni_8,
-			readonly uint Длина_Выходного_Буфера_В_Байтах
-		);
-
-
-
-
-		/// <summary>
 		/// Преобразует строку в int32.
 		/// 
 		/// В случае ошибки выбрасывает Исключение Строки.
@@ -688,7 +711,7 @@ namespace
 		int32
 		Строка_В_Int32
 		(
-			readonly ascii8 * readonly Строка,
+			readonly ascii7 * readonly Строка,
 			readonly uint8 Основание
 		);
 
@@ -728,7 +751,7 @@ namespace
 		uint32
 		Строка_В_Uint32
 		(
-			readonly ascii8 * readonly Строка,
+			readonly ascii7 * readonly Строка,
 			readonly uint8 Основание
 		);
 
@@ -768,7 +791,7 @@ namespace
 		int64
 		Строка_В_Int64
 		(
-			readonly ascii8 * readonly Строка,
+			readonly ascii7 * readonly Строка,
 			readonly uint8 Основание
 		);
 
@@ -808,7 +831,7 @@ namespace
 		uint64
 		Строка_В_Uint64
 		(
-			readonly ascii8 * readonly Строка,
+			readonly ascii7 * readonly Строка,
 			readonly uint8 Основание
 		);
 
@@ -850,6 +873,23 @@ namespace
 
 
 		/// <summary>
+		/// Возвращает символ ascii7, соответствующий значению шестнадцатеричной цифры.
+		/// Значение должно быть в пределах 0...15.
+		/// </summary>
+		/// 
+		/// <param name="Значение">Значение шестнадцатеричной цифры: 0...15</param>
+		/// <param name="Регистр">Регистр букв: true - большие, false - маленькие</param>
+		ascii7
+		Значение_Шестнадцатеричной_Цифры_В_Символ_Ascii_7
+		(
+			readonly byte Значение,
+			readonly bool Регистр = true
+		);
+
+
+
+
+		/// <summary>
 		/// Преобразует строку в адрес IPv4
 		/// </summary>
 		/// 
@@ -860,7 +900,7 @@ namespace
 		/// Обычный порядок байтов.
 		/// </returns>
 		uint32
-		Строка_В_Адрес_IPv4(readonly ascii8 * readonly Строка);
+		Строка_В_Адрес_IPv4(readonly ascii7 * readonly Строка);
 
 
 
@@ -892,7 +932,7 @@ namespace
 		Адрес_IPv4_В_Строку
 		(
 			readonly uint32 Адрес,
-			ascii8 * readonly Буфер,
+			ascii7 * readonly Буфер,
 			readonly uint Длина_Буфера_В_Байтах
 		);
 
@@ -1073,13 +1113,13 @@ namespace
 	/// ASCII8
 	/// </summary>
 	namespace
-	Ascii_8
+	Ascii_7
 	{
 		/// <summary>
 		/// Возвращает длину строки ASCII8 в байтах, не считая завершающий нулевой байт
 		/// </summary>
 		uint
-		Длина_В_Байтах(readonly ascii8 * readonly Строка_Ascii_8);
+		Длина_В_Байтах(readonly ascii7 * readonly Строка_Ascii_7);
 
 
 
@@ -1092,9 +1132,9 @@ namespace
 		proc
 		Добавить_В_Конец
 		(
-			ascii8 * readonly Назначение,
+			ascii7 * readonly Назначение,
 			readonly uint Длина_Буфера_Назначения_В_Байтах,
-			readonly ascii8 * readonly Добавить_В_Конец
+			readonly ascii7 * readonly Добавить_В_Конец
 		);
 
 
@@ -1111,8 +1151,8 @@ namespace
 		bool
 		Одинаковые
 		(
-			readonly ascii8 * readonly Строка_0,
-			readonly ascii8 * readonly Строка_1
+			readonly ascii7 * readonly Строка_0,
+			readonly ascii7 * readonly Строка_1
 		);
 
 
@@ -1129,8 +1169,8 @@ namespace
 		bool
 		Различаются
 		(
-			readonly ascii8 * readonly Строка_0,
-			readonly ascii8 * readonly Строка_1
+			readonly ascii7 * readonly Строка_0,
+			readonly ascii7 * readonly Строка_1
 		);
 
 
@@ -1144,11 +1184,11 @@ namespace
 		/// В случае ошибки выбрасывает Исключение Строки.
 		/// </summary>
 		readonly
-		ascii8 *
+		ascii7 *
 		Найти_Первое_Вхождение
 		(
-			readonly ascii8 * readonly Строка,
-			readonly ascii8 * readonly Подстрока
+			readonly ascii7 * readonly Строка,
+			readonly ascii7 * readonly Подстрока
 		);
 
 
@@ -1161,11 +1201,11 @@ namespace
 		/// 
 		/// В случае ошибки выбрасывает Исключение Строки.
 		/// </summary>
-		ascii8 *
+		ascii7 *
 		Найти_Первое_Вхождение
 		(
-			ascii8 * readonly Строка,
-			readonly ascii8 * readonly Подстрока
+			ascii7 * readonly Строка,
+			readonly ascii7 * readonly Подстрока
 		);
 	}
 }
