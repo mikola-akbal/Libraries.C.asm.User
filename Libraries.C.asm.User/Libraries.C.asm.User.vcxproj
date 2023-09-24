@@ -81,6 +81,8 @@
     <ClCompile Include="Libraries\Строка.Uni_8.Длина_В_Байтах.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Ascii_7_В_Uni_16_Le.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Адрес_IPv4_В_Строку.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.В_Верхний_Регистр.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.В_Нижний_Регистр.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Порядок_Байтов.Поменять_На_Обратный.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Uni_16_Le_В_Ascii_7.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Uni_16_Le_В_Uni_8.cpp" />
