@@ -83,6 +83,7 @@
     <ClCompile Include="Libraries\Строка.Преобразование.Ascii_7_В_Uni_16_Le.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Адрес_IPv4_В_Строку.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Байтовый_Массив_В_Шестнадцатеричную_Строку.cpp" />
+    <ClCompile Include="Libraries\Строка.Преобразование.Байтовый_Массив_В_Шестнадцатеричную_Строку_Ascii_7.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.В_Верхний_Регистр.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.В_Нижний_Регистр.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Значение_Шестнадцатеричной_Цифры_В_Символ_Uni_16_Le.cpp" />
