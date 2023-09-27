@@ -1125,6 +1125,122 @@ namespace
 
 
 		/// <summary>
+		/// Соединяет строки UTF-16 LE.
+		/// 
+		/// В случае ошибки выбрасывает Исключение Строки.
+		/// </summary>
+		/// 
+		/// <param name="Добавляемые_Строки">
+		/// Указатель на массив указателей на строки.
+		/// Маркером конца массива является указатель, равный null.
+		/// </param>
+		proc
+		Соединить
+		(
+			uni_16_le * readonly Буфер,
+			readonly uint Длина_Буфера_В_Символах,
+			readonly uni_16_le * readonly * readonly Строки
+		);
+
+
+
+
+		/// <summary>
+		/// Соединяет строки UTF-16 LE.
+		/// 
+		/// В случае ошибки выбрасывает Исключение Строки.
+		/// </summary>
+		proc
+		Соединить
+		(
+			uni_16_le * readonly Буфер,
+			readonly uint Длина_Буфера_В_Символах,
+			readonly uni_16_le * readonly Строка_0,
+			readonly uni_16_le * readonly Строка_1
+		);
+
+
+
+
+		/// <summary>
+		/// Соединяет строки UTF-16 LE.
+		/// 
+		/// В случае ошибки выбрасывает Исключение Строки.
+		/// </summary>
+		proc
+		Соединить
+		(
+			uni_16_le * readonly Буфер,
+			readonly uint Длина_Буфера_В_Символах,
+			readonly uni_16_le * readonly Строка_0,
+			readonly uni_16_le * readonly Строка_1,
+			readonly uni_16_le * readonly Строка_2
+		);
+
+
+
+
+		/// <summary>
+		/// Соединяет строки UTF-16 LE.
+		/// 
+		/// В случае ошибки выбрасывает Исключение Строки.
+		/// </summary>
+		proc
+		Соединить
+		(
+			uni_16_le * readonly Буфер,
+			readonly uint Длина_Буфера_В_Символах,
+			readonly uni_16_le * readonly Строка_0,
+			readonly uni_16_le * readonly Строка_1,
+			readonly uni_16_le * readonly Строка_2,
+			readonly uni_16_le * readonly Строка_3
+		);
+
+
+
+
+		/// <summary>
+		/// Соединяет строки UTF-16 LE.
+		/// 
+		/// В случае ошибки выбрасывает Исключение Строки.
+		/// </summary>
+		proc
+		Соединить
+		(
+			uni_16_le * readonly Буфер,
+			readonly uint Длина_Буфера_В_Символах,
+			readonly uni_16_le * readonly Строка_0,
+			readonly uni_16_le * readonly Строка_1,
+			readonly uni_16_le * readonly Строка_2,
+			readonly uni_16_le * readonly Строка_3,
+			readonly uni_16_le * readonly Строка_4
+		);
+
+
+
+
+		/// <summary>
+		/// Соединяет строки UTF-16 LE.
+		/// 
+		/// В случае ошибки выбрасывает Исключение Строки.
+		/// </summary>
+		proc
+		Соединить
+		(
+			uni_16_le * readonly Буфер,
+			readonly uint Длина_Буфера_В_Символах,
+			readonly uni_16_le * readonly Строка_0,
+			readonly uni_16_le * readonly Строка_1,
+			readonly uni_16_le * readonly Строка_2,
+			readonly uni_16_le * readonly Строка_3,
+			readonly uni_16_le * readonly Строка_4,
+			readonly uni_16_le * readonly Строка_5
+		);
+
+
+
+
+		/// <summary>
 		/// Добавляет список строк UTF-16 LE в конец Назначения.
 		/// 
 		/// В случае ошибки выбрасывает Исключение Строки.
