@@ -1134,7 +1134,81 @@ namespace
 		(
 			uni_16_le * readonly Назначение,
 			readonly uint Длина_Буфера_Назначения_В_Символах,
-			readonly uni_16_le * readonly Добавить_В_Конец
+			readonly uni_16_le * readonly Добавляемая_Строка
+		);
+
+
+
+
+		/// <summary>
+		/// Добавляет строки UTF-16 LE в конец Назначения.
+		/// 
+		/// В случае ошибки выбрасывает Исключение Строки.
+		/// </summary>
+		proc
+		Добавить_В_Конец
+		(
+			uni_16_le * readonly Назначение,
+			readonly uint Длина_Буфера_Назначения_В_Символах,
+			readonly uni_16_le * readonly Добавляемая_Строка_0,
+			readonly uni_16_le * readonly Добавляемая_Строка_1
+		);
+
+
+
+
+		/// <summary>
+		/// Добавляет строки UTF-16 LE в конец Назначения.
+		/// 
+		/// В случае ошибки выбрасывает Исключение Строки.
+		/// </summary>
+		proc
+		Добавить_В_Конец
+		(
+			uni_16_le * readonly Назначение,
+			readonly uint Длина_Буфера_Назначения_В_Символах,
+			readonly uni_16_le * readonly Добавляемая_Строка_0,
+			readonly uni_16_le * readonly Добавляемая_Строка_1,
+			readonly uni_16_le * readonly Добавляемая_Строка_2
+		);
+
+
+
+
+		/// <summary>
+		/// Добавляет строки UTF-16 LE в конец Назначения.
+		/// 
+		/// В случае ошибки выбрасывает Исключение Строки.
+		/// </summary>
+		proc
+		Добавить_В_Конец
+		(
+			uni_16_le * readonly Назначение,
+			readonly uint Длина_Буфера_Назначения_В_Символах,
+			readonly uni_16_le * readonly Добавляемая_Строка_0,
+			readonly uni_16_le * readonly Добавляемая_Строка_1,
+			readonly uni_16_le * readonly Добавляемая_Строка_2,
+			readonly uni_16_le * readonly Добавляемая_Строка_3
+		);
+
+
+
+
+		/// <summary>
+		/// Добавляет строки UTF-16 LE в конец Назначения.
+		/// 
+		/// В случае ошибки выбрасывает Исключение Строки.
+		/// </summary>
+		proc
+		Добавить_В_Конец
+		(
+			uni_16_le * readonly Назначение,
+			readonly uint Длина_Буфера_Назначения_В_Символах,
+			readonly uni_16_le * readonly Добавляемая_Строка_0,
+			readonly uni_16_le * readonly Добавляемая_Строка_1,
+			readonly uni_16_le * readonly Добавляемая_Строка_2,
+			readonly uni_16_le * readonly Добавляемая_Строка_3,
+			readonly uni_16_le * readonly Добавляемая_Строка_4
 		);
 
 
@@ -1269,7 +1343,7 @@ namespace
 		(
 			ascii7 * readonly Назначение,
 			readonly uint Длина_Буфера_Назначения_В_Байтах,
-			readonly ascii7 * readonly Добавить_В_Конец
+			readonly ascii7 * readonly Добавляемая_Строка
 		);
 
 
