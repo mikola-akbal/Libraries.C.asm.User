@@ -24,19 +24,19 @@
     <ClCompile Include="Libraries\Interlocked.cpp" />
     <ClCompile Include="Libraries\Журнал.Записать_Префикс_С_Временем_Id_Процесса_И_Id_Потока.cpp" />
     <ClCompile Include="Libraries\Журнал.Записать_Строку.cpp" />
-    <ClCompile Include="Libraries\Журнал.Запись.Интерфейсные.cpp" />
     <ClCompile Include="Libraries\Журнал.Запись.Внутренняя.cpp" />
+    <ClCompile Include="Libraries\Журнал.Запись.Интерфейсные.cpp" />
+    <ClCompile Include="Libraries\Журнал.Запись_CommDlgExtendedError.cpp" />
     <ClCompile Include="Libraries\Журнал.Запись_Errno.cpp" />
     <ClCompile Include="Libraries\Журнал.Запись_Исключение.cpp" />
+    <ClCompile Include="Libraries\Журнал.Запись_Мнемоника_Ошибки.cpp" />
     <ClCompile Include="Libraries\Журнал.Запись_Оконное_Сообщение.cpp" />
     <ClCompile Include="Libraries\Журнал.Запись_Описание_Ошибки.cpp" />
-    <ClCompile Include="Libraries\Журнал.Запись_При_Занятом_Семафоре.cpp" />
     <ClCompile Include="Libraries\Журнал.Запись_Параметр.Интерфейсные.cpp" />
-    <ClCompile Include="Libraries\Журнал.Инициализация.cpp" />
+    <ClCompile Include="Libraries\Журнал.Запись_При_Занятом_Семафоре.cpp" />
+    <ClCompile Include="Libraries\Журнал.Исполнение_Только_Одним_Потоком.cpp" />
     <ClCompile Include="Libraries\Журнал.Максимальная_Длина_Файла.cpp" />
     <ClCompile Include="Libraries\Журнал.Маркер_Кодировки_Uni_8.cpp" />
-    <ClCompile Include="Libraries\Журнал.Запись_Мнемоника_Ошибки.cpp" />
-    <ClCompile Include="Libraries\Журнал.Семафор.cpp" />
     <ClCompile Include="Libraries\Журнал.Старые_Записи.cpp" />
     <ClCompile Include="Libraries\Журнал.Сформировать_Путь_Файла.cpp" />
     <ClCompile Include="Libraries\Замок.cpp" />
@@ -46,7 +46,6 @@
     <ClCompile Include="Libraries\Генератор_Криптографически_Сильных_Случайных_Чисел.cpp" />
     <ClCompile Include="Libraries\Генератор_Псевдослучайных_Чисел.cpp" />
     <ClCompile Include="Libraries\Единственный_Экземпляр_Процесса.cpp" />
-    <ClCompile Include="Libraries\Журнал.Запись_CommDlgExtendedError.cpp" />
     <ClCompile Include="Libraries\Клавиша.cpp" />
     <ClCompile Include="Libraries\Окно.cpp" />
     <ClCompile Include="Libraries\Память.Найти.cpp" />
@@ -65,6 +64,7 @@
     <ClCompile Include="Libraries\time.stamp.counter.cpp" />
     <ClCompile Include="Libraries\Исключение.cpp" />
     <ClCompile Include="Libraries\Семафор.cpp" />
+    <ClCompile Include="Libraries\Сокет.cpp" />
     <ClCompile Include="Libraries\Строка.Ascii_7.Длина_В_Байтах.cpp" />
     <ClCompile Include="Libraries\Строка.Ascii_7.Добавить_В_Конец.cpp" />
     <ClCompile Include="Libraries\Строка.Ascii_7.Найти_Первое_Вхождение.cpp" />
@@ -99,7 +99,6 @@
     <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Uint64.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Адрес_IPv4.cpp" />
     <ClCompile Include="Libraries\Флаг.cpp" />
-    <ClCompile Include="Libraries\Сокет.cpp" />
     <ClCompile Include="Libraries\Файл.cpp" />
     <ClCompile Include="Libraries\Файл_Модуля.cpp" />
     <ClCompile Include="Libraries\Файл_Процесса.cpp" />
@@ -108,6 +107,7 @@
     <ClInclude Include="Libraries\Cpuid.h" />
     <ClInclude Include="Libraries\Generic.h" />
     <ClInclude Include="Libraries\Interlocked.h" />
+    <ClInclude Include="Libraries\Журнал.h" />
     <ClInclude Include="Libraries\Замок.h" />
     <ClInclude Include="Libraries\Канал_Сообщений.h" />
     <ClInclude Include="Libraries\Буфер_Обмена.h" />
@@ -115,7 +115,6 @@
     <ClInclude Include="Libraries\Генератор_Криптографически_Сильных_Случайных_Чисел.h" />
     <ClInclude Include="Libraries\Генератор_Псевдослучайных_Чисел.h" />
     <ClInclude Include="Libraries\Единственный_Экземпляр_Процесса.h" />
-    <ClInclude Include="Libraries\Журнал.h" />
     <ClInclude Include="Libraries\Клавиша.h" />
     <ClInclude Include="Libraries\Окно.h" />
     <ClInclude Include="Libraries\Память.h" />
@@ -127,8 +126,8 @@
     <ClInclude Include="Libraries\time.stamp.counter.h" />
     <ClInclude Include="Libraries\Исключение.h" />
     <ClInclude Include="Libraries\Семафор.h" />
-    <ClInclude Include="Libraries\Флаг.h" />
     <ClInclude Include="Libraries\Сокет.h" />
+    <ClInclude Include="Libraries\Флаг.h" />
     <ClInclude Include="Libraries\Строка.h" />
     <ClInclude Include="Libraries\Файл.h" />
     <ClInclude Include="Libraries\Файл_Модуля.h" />
