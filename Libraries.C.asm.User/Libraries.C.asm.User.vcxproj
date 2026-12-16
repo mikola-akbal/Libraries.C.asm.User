@@ -98,7 +98,7 @@
     <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Uint32.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Uint64.cpp" />
     <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Адрес_IPv4.cpp" />
-    <ClCompile Include="Libraries\Флаг.cpp" />
+    <ClCompile Include="Libraries\Событие.cpp" />
     <ClCompile Include="Libraries\Файл.cpp" />
     <ClCompile Include="Libraries\Файл_Модуля.cpp" />
     <ClCompile Include="Libraries\Файл_Процесса.cpp" />
@@ -127,7 +127,7 @@
     <ClInclude Include="Libraries\Исключение.h" />
     <ClInclude Include="Libraries\Семафор.h" />
     <ClInclude Include="Libraries\Сокет.h" />
-    <ClInclude Include="Libraries\Флаг.h" />
+    <ClInclude Include="Libraries\Событие.h" />
     <ClInclude Include="Libraries\Строка.h" />
     <ClInclude Include="Libraries\Файл.h" />
     <ClInclude Include="Libraries\Файл_Модуля.h" />

@@ -54,7 +54,7 @@
     <ClCompile Include="Libraries\Процесс.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
-    <ClCompile Include="Libraries\Флаг.cpp">
+    <ClCompile Include="Libraries\Событие.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Буфер_Обмена.cpp">
@@ -298,7 +298,7 @@
     <ClInclude Include="Libraries\Процесс.h">
       <Filter>Libraries</Filter>
     </ClInclude>
-    <ClInclude Include="Libraries\Флаг.h">
+    <ClInclude Include="Libraries\Событие.h">
       <Filter>Libraries</Filter>
     </ClInclude>
     <ClInclude Include="Libraries\Буфер_Обмена.h">
