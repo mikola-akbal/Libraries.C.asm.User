@@ -189,9 +189,6 @@
     <ClCompile Include="Libraries\Журнал.Запись.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Запись.Интерфейсные.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
     <ClCompile Include="Libraries\Журнал.Запись_CommDlgExtendedError.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
@@ -208,9 +205,6 @@
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Журнал.Запись_Описание_Ошибки.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Запись_Параметр.Интерфейсные.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Журнал.Запись_При_Занятом_Семафоре.cpp">
@@ -259,6 +253,11 @@
       <Filter>Libraries</Filter>
     </ClCompile>
     <ClCompile Include="Libraries\Журнал.Записать_Строку_Uni_16_Le.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Запись.Строки.cpp" />
+    <ClCompile Include="Libraries\Журнал.Запись_Параметры.cpp" />
+    <ClCompile Include="Libraries\Журнал.Хранилище.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
   </ItemGroup>
@@ -389,7 +388,7 @@
     <ClInclude Include="Libraries\Журнал.Запись.h">
       <Filter>Libraries</Filter>
     </ClInclude>
-    <ClInclude Include="Libraries\Журнал.Запись_Описание_Ошибки.h">
+    <ClInclude Include="Libraries\Журнал.Хранилище.h">
       <Filter>Libraries</Filter>
     </ClInclude>
   </ItemGroup>
