@@ -257,9 +257,6 @@
     </ClCompile>
     <ClCompile Include="Libraries\Журнал.Запись.Строки.cpp" />
     <ClCompile Include="Libraries\Журнал.Запись_Параметры.cpp" />
-    <ClCompile Include="Libraries\Журнал.Хранилище.cpp">
-      <Filter>Libraries</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Libraries\time.stamp.counter.h">
@@ -386,9 +383,6 @@
       <Filter>Libraries</Filter>
     </ClInclude>
     <ClInclude Include="Libraries\Журнал.Запись.h">
-      <Filter>Libraries</Filter>
-    </ClInclude>
-    <ClInclude Include="Libraries\Журнал.Хранилище.h">
       <Filter>Libraries</Filter>
     </ClInclude>
   </ItemGroup>
