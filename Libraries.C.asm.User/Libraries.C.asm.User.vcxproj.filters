@@ -255,8 +255,12 @@
     <ClCompile Include="Libraries\Журнал.Записать_Строку_Uni_16_Le.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
-    <ClCompile Include="Libraries\Журнал.Запись.Строки.cpp" />
-    <ClCompile Include="Libraries\Журнал.Запись_Параметры.cpp" />
+    <ClCompile Include="Libraries\Журнал.Запись.Строки.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
+    <ClCompile Include="Libraries\Журнал.Запись_Параметры.cpp">
+      <Filter>Libraries</Filter>
+    </ClCompile>
     <ClCompile Include="Libraries\Строка.Преобразование.Строка_В_Uint16.cpp">
       <Filter>Libraries</Filter>
     </ClCompile>
