@@ -68,4 +68,13 @@ namespace
 	/// </summary>
 	uni_16_le *
 	Путь(readonly uint32 Id_Процесса);
+
+
+
+
+	/// <summary>
+	/// Возвращает разрядность (32 или 64) процесса с указанным Id
+	/// </summary>
+	uint8
+	Разрядность(readonly uint32 Id_Процесса);
 }
